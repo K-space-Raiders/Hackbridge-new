@@ -1,0 +1,147 @@
+"""Extract marked points from a linear line chart with a vision-language model."""
+
+import argparse
+import json
+import math
+from pathlib import Path
+import re
+import sys
+
+DEFAULT_MODEL = "mlx-community/Qwen2.5-VL-3B-Instruct-4bit"
+PROMPT = """Read this 2D line chart with linear axes. Return only one JSON object
+with this structure:
+{
+  "chart_type": "line",
+  "x_axis": {"name": null, "unit": null, "scale": "linear"},
+  "y_axis": {"name": null, "unit": null, "scale": "linear"},
+  "series": [{"name": null, "points": [{"x": null, "y": null}]}]
+}
+Use the axis labels and legend in the image. Separate axis units, if shown,
+from their names. List each visible marked data point once in its own series,
+in increasing x order. Follow the grid and ticks to read the coordinates.
+Use JSON numbers (without unit symbols) or null for unreadable values.
+Do not interpolate between markers or assume data outside the plot.
+Use an empty series array if there is no readable linear line chart.
+Do not include Markdown, explanations, or any other keys."""
+
+
+def object_field(value, required_keys, location):
+    if not isinstance(value, dict) or not required_keys <= value.keys():
+        raise ValueError(f"{location} must contain {', '.join(sorted(required_keys))}")
+    return value
+
+
+def nullable_text(value, location):
+    if value is not None and (not isinstance(value, str) or not value.strip()):
+        raise ValueError(f"{location} must be a non-empty string or null")
+    return value
+
+
+def nullable_number(value, location):
+    if value is None or type(value) is int:
+        return value
+    if isinstance(value, float) and math.isfinite(value):
+        return value
+    raise ValueError(f"{location} must be a finite JSON number or null")
+
+
+def parse_prediction(raw):
+    """Validate and project a model response onto the chart interface."""
+    text = raw.strip()
+    fence = re.fullmatch(r"```(?:json)?\s*\n(.*?)\n?```", text, re.I | re.S)
+    if fence:
+        text = fence.group(1)
+
+    chart = object_field(
+        json.loads(text), {"chart_type", "x_axis", "y_axis", "series"}, "chart"
+    )
+    if chart["chart_type"] != "line" or not isinstance(chart["series"], list):
+        raise ValueError("expected chart_type 'line' and a series array")
+
+    result = {"chart_type": "line"}
+    for key in ("x_axis", "y_axis"):
+        axis = object_field(chart[key], {"name", "unit", "scale"}, key)
+        if axis["scale"] != "linear":
+            raise ValueError(f"{key}.scale must be 'linear'")
+        result[key] = {
+            "name": nullable_text(axis["name"], f"{key}.name"),
+            "unit": nullable_text(axis["unit"], f"{key}.unit"),
+            "scale": "linear",
+        }
+
+    result["series"] = []
+    for index, value in enumerate(chart["series"]):
+        location = f"series[{index}]"
+        series = object_field(value, {"name", "points"}, location)
+        if not isinstance(series["points"], list):
+            raise ValueError(f"{location}.points must be an array")
+
+        points = []
+        for point_index, value in enumerate(series["points"]):
+            point_location = f"{location}.points[{point_index}]"
+            point = object_field(value, {"x", "y"}, point_location)
+            points.append({
+                "x": nullable_number(point["x"], f"{point_location}.x"),
+                "y": nullable_number(point["y"], f"{point_location}.y"),
+            })
+        result["series"].append({
+            "name": nullable_text(series["name"], f"{location}.name"),
+            "points": points,
+        })
+    return result
+
+
+def run_model(image_path, model_path, max_tokens):
+    from mlx_vlm import generate, load
+    from mlx_vlm.prompt_utils import apply_chat_template
+    from mlx_vlm.utils import load_config
+
+    model, processor = load(model_path)
+    prompt = apply_chat_template(processor, load_config(model_path), PROMPT, num_images=1)
+    generation = generate(
+        model, processor, prompt, image=[str(image_path)],
+        max_tokens=max_tokens, temperature=0.0, verbose=False,
+    )
+    return generation.text
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sources = parser.add_mutually_exclusive_group(required=True)
+    sources.add_argument("--image", type=Path, help="Local chart image")
+    sources.add_argument("--replay", type=Path, help="Validate previously saved model text")
+    parser.add_argument("--model", default=DEFAULT_MODEL, help="Model ID or local directory")
+    parser.add_argument("--max-tokens", type=int, default=1024)
+    parser.add_argument("--raw-output", type=Path, help="Save model text before validation")
+    parser.add_argument("--output", type=Path, help="Write chart JSON to this file")
+    args = parser.parse_args()
+
+    if args.max_tokens < 1:
+        parser.error("--max-tokens must be positive")
+    source = args.image or args.replay
+    paths = [path.resolve() for path in (source, args.raw_output, args.output) if path]
+    if len(paths) != len(set(paths)):
+        parser.error("input, raw output and JSON output must be distinct paths")
+    try:
+        if not source.is_file():
+            raise ValueError(f"input file not found: {source}")
+        raw = (
+            args.replay.read_text(encoding="utf-8")
+            if args.replay
+            else run_model(args.image, args.model, args.max_tokens)
+        )
+        if args.raw_output:
+            args.raw_output.write_text(raw, encoding="utf-8")
+        result = json.dumps(parse_prediction(raw), ensure_ascii=False, indent=2, allow_nan=False)
+        if args.output:
+            args.output.write_text(result + "\n", encoding="utf-8")
+        else:
+            print(result)
+    except (ImportError, OSError, RuntimeError, ValueError) as exc:
+        print(f"Chart extraction failed: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
