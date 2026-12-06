@@ -16,8 +16,10 @@ with this structure:
   "y_axis": {"name": null, "unit": null, "scale": "linear"},
   "series": [{"name": null, "points": [{"x": null, "y": null}]}]
 }
-Use the axis labels and legend in the image. Separate axis units, if shown,
-from their names. List each visible marked data point once in its own series,
+Use the axis labels and legend in the image. If an axis has a unit in
+parentheses or brackets, copy that unit into its "unit" field and remove it
+from "name". For example, "Voltage (mV)" has name "Voltage" and unit "mV".
+Use null when no unit is shown. List each visible marked data point once in its own series,
 in increasing x order. Follow the grid and ticks to read the coordinates.
 Use JSON numbers (without unit symbols) or null for unreadable values.
 Do not interpolate between markers or assume data outside the plot.
@@ -63,11 +65,14 @@ def parse_prediction(raw):
         axis = object_field(chart[key], {"name", "unit", "scale"}, key)
         if axis["scale"] != "linear":
             raise ValueError(f"{key}.scale must be 'linear'")
-        result[key] = {
-            "name": nullable_text(axis["name"], f"{key}.name"),
-            "unit": nullable_text(axis["unit"], f"{key}.unit"),
-            "scale": "linear",
-        }
+        name = nullable_text(axis["name"], f"{key}.name")
+        unit = nullable_text(axis["unit"], f"{key}.unit")
+        if name is not None and unit is None:
+            percent_label = re.fullmatch(r"(.+?)\s*(?:\(\s*%\s*\)|\[\s*%\s*\])", name.strip())
+            if percent_label:
+                name = percent_label.group(1).rstrip()
+                unit = "%"
+        result[key] = {"name": name, "unit": unit, "scale": "linear"}
 
     result["series"] = []
     for index, value in enumerate(chart["series"]):
