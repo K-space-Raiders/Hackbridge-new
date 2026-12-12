@@ -96,18 +96,32 @@ def parse_prediction(raw):
     return result
 
 
-def run_model(image_path, model_path, max_tokens):
+def load_predictor(model_path, max_tokens, min_image_side=0):
+    from PIL import Image
     from mlx_vlm import generate, load
     from mlx_vlm.prompt_utils import apply_chat_template
     from mlx_vlm.utils import load_config
 
     model, processor = load(model_path)
     prompt = apply_chat_template(processor, load_config(model_path), PROMPT, num_images=1)
-    generation = generate(
-        model, processor, prompt, image=[str(image_path)],
-        max_tokens=max_tokens, temperature=0.0, verbose=False,
-    )
-    return generation.text
+
+    def predict(image_path):
+        image = str(image_path)
+        if min_image_side:
+            with Image.open(image_path) as original:
+                width, height = original.size
+                short_side = min(width, height)
+                if short_side < min_image_side:
+                    scale = min_image_side / short_side
+                    size = (round(width * scale), round(height * scale))
+                    image = original.convert("RGB").resize(size, Image.Resampling.LANCZOS)
+        generation = generate(
+            model, processor, prompt, image=[image],
+            max_tokens=max_tokens, temperature=0.0, verbose=False,
+        )
+        return generation.text
+
+    return predict
 
 
 def main():
@@ -117,12 +131,15 @@ def main():
     sources.add_argument("--replay", type=Path, help="Validate previously saved model text")
     parser.add_argument("--model", default=DEFAULT_MODEL, help="Model ID or local directory")
     parser.add_argument("--max-tokens", type=int, default=1024)
+    parser.add_argument("--min-image-side", type=int, default=0, help="Upscale small images to this short side")
     parser.add_argument("--raw-output", type=Path, help="Save model text before validation")
     parser.add_argument("--output", type=Path, help="Write chart JSON to this file")
     args = parser.parse_args()
 
     if args.max_tokens < 1:
         parser.error("--max-tokens must be positive")
+    if args.min_image_side < 0:
+        parser.error("--min-image-side must be nonnegative")
     source = args.image or args.replay
     paths = [path.resolve() for path in (source, args.raw_output, args.output) if path]
     if len(paths) != len(set(paths)):
@@ -130,11 +147,11 @@ def main():
     try:
         if not source.is_file():
             raise ValueError(f"input file not found: {source}")
-        raw = (
-            args.replay.read_text(encoding="utf-8")
-            if args.replay
-            else run_model(args.image, args.model, args.max_tokens)
-        )
+        if args.replay:
+            raw = args.replay.read_text(encoding="utf-8")
+        else:
+            predict = load_predictor(args.model, args.max_tokens, args.min_image_side)
+            raw = predict(args.image)
         if args.raw_output:
             args.raw_output.write_text(raw, encoding="utf-8")
         result = json.dumps(parse_prediction(raw), ensure_ascii=False, indent=2, allow_nan=False)
