@@ -27,6 +27,21 @@ Use an empty series array if there is no readable linear line chart.
 Do not include Markdown, explanations, or any other keys."""
 
 
+MARKER_PROMPT = """Digitize the marker centres in this single-panel two-dimensional line plot.
+Use the tick spacing as a ruler. Recover BOTH coordinates of each marker,
+estimating values between tick labels if needed. The printed tick labels
+only calibrate the axes. They do not determine which x coordinates to output.
+Read each coloured or styled line as one series. A wrapped legend label
+belongs to the same series if it has only one associated legend symbol.
+Use the centre of a marker, ignoring the error-bar caps, statistical
+brackets and stars. Do not add points where there is no visible marker.
+Return one JSON object, with no prose, matching this example of structure:
+{"chart_type":"line","x_axis":{"name":"Distance","unit":"m","scale":"linear"},"y_axis":{"name":"Speed","unit":"m/s","scale":"linear"},"series":[{"name":"Red line","points":[{"x":2.5,"y":14.2}]}]}
+Replace all example labels and numbers with estimates from this image.
+Use null for the unit if no unit appears. Use null for a coordinate only
+if it cannot be estimated from the marker position and surrounding ticks."""
+
+
 def object_field(value, required_keys, location):
     if not isinstance(value, dict) or not required_keys <= value.keys():
         raise ValueError(f"{location} must contain {', '.join(sorted(required_keys))}")
@@ -96,16 +111,30 @@ def parse_prediction(raw):
     return result
 
 
-def load_predictor(model_path, max_tokens, min_image_side=0):
+def load_predictor(model_path, max_tokens, min_image_side=0, prompt_style="baseline"):
     from PIL import Image
     from mlx_vlm import generate, load
     from mlx_vlm.prompt_utils import apply_chat_template
     from mlx_vlm.utils import load_config
 
     model, processor = load(model_path)
-    prompt = apply_chat_template(processor, load_config(model_path), PROMPT, num_images=1)
+    config = load_config(model_path)
+    instruction = MARKER_PROMPT if prompt_style == "markers" else PROMPT
+    prompt = apply_chat_template(processor, config, instruction, num_images=1)
 
-    def predict(image_path):
+    def transcribe(image, text):
+        formatted = apply_chat_template(processor, config, text, num_images=1)
+        return generate(
+            model, processor, formatted, image=[image],
+            max_tokens=64, temperature=0.0, verbose=False,
+        ).text
+
+    def predict(image_path, calibration=None):
+        if calibration is not None:
+            from .geometry import digitize
+            chart, legend = digitize(image_path, calibration, transcribe)
+            chart["legend_replies"] = legend
+            return json.dumps(chart, ensure_ascii=False, allow_nan=False)
         image = str(image_path)
         if min_image_side:
             with Image.open(image_path) as original:
@@ -129,8 +158,10 @@ def main():
     sources = parser.add_mutually_exclusive_group(required=True)
     sources.add_argument("--image", type=Path, help="Local chart image")
     sources.add_argument("--replay", type=Path, help="Validate previously saved model text")
+    parser.add_argument("--calibration", type=Path, help="JSON with visible plot, axis and legend annotations")
     parser.add_argument("--model", default=DEFAULT_MODEL, help="Model ID or local directory")
     parser.add_argument("--max-tokens", type=int, default=1024)
+    parser.add_argument("--prompt-style", choices=("baseline", "markers"), default="baseline")
     parser.add_argument("--min-image-side", type=int, default=0, help="Upscale small images to this short side")
     parser.add_argument("--raw-output", type=Path, help="Save model text before validation")
     parser.add_argument("--output", type=Path, help="Write chart JSON to this file")
@@ -140,8 +171,10 @@ def main():
         parser.error("--max-tokens must be positive")
     if args.min_image_side < 0:
         parser.error("--min-image-side must be nonnegative")
+    if args.calibration is not None and (args.image is None or args.min_image_side):
+        parser.error("--calibration requires --image at its original size")
     source = args.image or args.replay
-    paths = [path.resolve() for path in (source, args.raw_output, args.output) if path]
+    paths = [path.resolve() for path in (source, args.calibration, args.raw_output, args.output) if path]
     if len(paths) != len(set(paths)):
         parser.error("input, raw output and JSON output must be distinct paths")
     try:
@@ -150,8 +183,15 @@ def main():
         if args.replay:
             raw = args.replay.read_text(encoding="utf-8")
         else:
-            predict = load_predictor(args.model, args.max_tokens, args.min_image_side)
-            raw = predict(args.image)
+            predict = load_predictor(
+                args.model, args.max_tokens, args.min_image_side, args.prompt_style
+            )
+            calibration = None
+            if args.calibration is not None:
+                calibration = json.loads(args.calibration.read_text(encoding="utf-8"))
+                if not isinstance(calibration, dict):
+                    raise ValueError("calibration must be a JSON object")
+            raw = predict(args.image, calibration)
         if args.raw_output:
             args.raw_output.write_text(raw, encoding="utf-8")
         result = json.dumps(parse_prediction(raw), ensure_ascii=False, indent=2, allow_nan=False)
