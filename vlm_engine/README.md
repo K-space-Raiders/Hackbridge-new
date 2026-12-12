@@ -60,3 +60,26 @@ python -m vlm_engine.evaluate "$suite_dir/samples" "$suite_dir/upscaled" --min-i
 | 低分辨率图（320×210） | 0/8 | 8/8 |
 
 低分辨率原图只输出一条无名曲线的四个点，无法按图例匹配。放大后两条曲线与轴字段均恢复。该结果来自三张合成样本。
+
+## 真实论文图表的读点模式
+
+没有人工标定时，可用 `--prompt-style markers` 启用实验提示词。它要求识别标记中心、忽略刻度与误差条，以及把同一个符号旁的折行图例读成一个名称。该选项适用于单图和批量推理。
+
+需要更高精度时，传入从原图标注的几何信息。模型逐条读取裁出的图例文字，像素算法只在绘图区寻找标记中心，再通过两个或更多线性刻度锚点换算坐标。标定时只参考图像中的绘图区、刻度与图例。
+
+```bash
+python -m vlm_engine.extract --image chart.png --calibration chart-calibration.json \
+  --raw-output chart-raw.json --output chart-prediction.json
+python -m vlm_engine.evaluate samples results --calibrations calibrations
+```
+
+批量模式从 `calibrations/<case>.json` 读取各图的标定。使用标定时输入为原始分辨率，因为锚点都是原图像素坐标，原点位于左上角。
+
+| 字段 | 内容 |
+| --- | --- |
+| `plot` | 绘图区 `[左, 上, 右, 下]`，裁掉坐标轴与刻度文字 |
+| `x_axis`、`y_axis` | 各含 `name`、`unit` 与 `ticks`。每个锚点是 `[像素位置, 刻度数值]` |
+| `series` | 每条曲线提供 `legend` 文字裁剪框、标记 `rgb` 与像素半径 `radius` |
+| 可选项 | `style` 为 `filled` 或 `hollow`，`color_tolerance` 为 RGB 距离阈值，`exclude` 为全图或当前曲线的排除框列表 |
+
+`legend` 裁框应包含一个图例项的全部文字，裁掉前面的示意符号。原始输出保留每条图例的模型回复。透明度低或不同曲线重叠时可能漏检。遇到空心符号和误差条时可能产生候选点误检。批量脚本中的默认评分仍按精确横坐标比较，评测包提供基于轴跨度的容差评分脚本。
