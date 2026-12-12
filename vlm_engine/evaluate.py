@@ -78,13 +78,17 @@ def main():
     parser.add_argument("output", type=Path, help="New output directory")
     parser.add_argument("--model", default=DEFAULT_MODEL, help="Model ID or local directory")
     parser.add_argument("--max-tokens", type=int, default=1024)
+    parser.add_argument("--prompt-style", choices=("baseline", "markers"), default="baseline")
     parser.add_argument("--min-image-side", type=int, default=0, help="Upscale small images to this short side")
+    parser.add_argument("--calibrations", type=Path, help="Directory of per-image <case>.json calibrations")
     parser.add_argument("--predictions", type=Path, help="Score existing <case>.json files")
     args = parser.parse_args()
     if args.max_tokens < 1:
         parser.error("--max-tokens must be positive")
     if args.min_image_side < 0:
         parser.error("--min-image-side must be nonnegative")
+    if args.calibrations is not None and (args.predictions is not None or args.min_image_side):
+        parser.error("--calibrations requires inference at the original image size")
     cases = sorted(args.samples.glob("*/expected.json"))
     if not cases:
         parser.error("samples must contain at least one <case>/expected.json")
@@ -97,7 +101,9 @@ def main():
         labeled = [(path.parent, *read_truth(path)) for path in cases]
         predict = None
         if args.predictions is None:
-            predict = load_predictor(args.model, args.max_tokens, args.min_image_side)
+            predict = load_predictor(
+                args.model, args.max_tokens, args.min_image_side, args.prompt_style
+            )
         args.output.mkdir(parents=True)
         predictions_dir = args.output / "predictions"
         predictions_dir.mkdir()
@@ -114,7 +120,13 @@ def main():
                     chart = folder / "chart.png"
                     if not chart.is_file():
                         raise ValueError(f"missing image {chart}")
-                    raw = predict(chart)
+                    calibration = None
+                    if args.calibrations is not None:
+                        path = args.calibrations / f"{folder.name}.json"
+                        calibration = json.loads(path.read_text(encoding="utf-8"))
+                        if not isinstance(calibration, dict):
+                            raise ValueError("calibration must be a JSON object")
+                    raw = predict(chart, calibration)
                     (raw_dir / f"{folder.name}.txt").write_text(raw, encoding="utf-8")
                 actual = parse_prediction(raw)
                 row.update(status="ok", **score(actual, expected, truth_points))
@@ -132,6 +144,8 @@ def main():
             "model": args.model if predict is not None else None,
             "max_tokens": args.max_tokens if predict is not None else None,
             "min_image_side": args.min_image_side if predict is not None else None,
+            "calibrated": args.calibrations is not None,
+            "prompt_style": args.prompt_style if predict is not None and args.calibrations is None else None,
             "cases": results,
             "scored_cases": len(passed),
             "failed_cases": len(results) - len(passed),
