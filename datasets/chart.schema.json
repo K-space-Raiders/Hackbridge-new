@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:graph2sci:schema:chart-record:1.0",
+  "title": "Graph2Sci line-chart record",
+  "type": "object",
+  "required": ["chart_type", "x_axis", "y_axis", "series"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "sample_id": {"type": "string"},
+    "chart_type": {"const": "line"},
+    "image_path": {"type": "string"},
+    "image_size": {
+      "type": "object",
+      "required": ["width", "height"],
+      "properties": {
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": true
+    },
+    "x_axis": {"$ref": "#/$defs/axis"},
+    "y_axis": {"$ref": "#/$defs/axis"},
+    "series": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/series"}
+    },
+    "conditions": {"type": "object"}
+  },
+  "$defs": {
+    "axis": {
+      "type": "object",
+      "required": ["name", "unit", "scale"],
+      "properties": {
+        "name": {"type": ["string", "null"]},
+        "unit": {"type": ["string", "null"]},
+        "scale": {"enum": ["linear", "log"]},
+        "value_range": {
+          "type": "array",
+          "items": {"type": "number"},
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "additionalProperties": true
+    },
+    "point": {
+      "type": "object",
+      "required": ["x", "y"],
+      "properties": {
+        "x": {"type": ["number", "null"]},
+        "y": {"type": ["number", "null"]},
+        "x_val": {"type": ["number", "null"]},
+        "y_val": {"type": ["number", "null"]},
+        "x_px": {"type": ["number", "null"], "minimum": 0},
+        "y_px": {"type": ["number", "null"], "minimum": 0}
+      },
+      "additionalProperties": true
+    },
+    "series": {
+      "type": "object",
+      "required": ["name", "points"],
+      "properties": {
+        "name": {"type": ["string", "null"]},
+        "points": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/point"}
+        },
+        "style": {"type": "object"},
+        "line_style": {"type": "string"},
+        "color_rgb": {
+          "type": "array",
+          "items": {"type": "integer", "minimum": 0, "maximum": 255},
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
