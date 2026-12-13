@@ -8,6 +8,7 @@ from statistics import mean
 import sys
 
 from .extract import DEFAULT_MODEL, load_predictor, parse_prediction
+from .scoring import COUNT_FIELDS, read_tolerances, score_tolerant
 
 
 def group_points(chart):
@@ -82,6 +83,10 @@ def main():
     parser.add_argument("--min-image-side", type=int, default=0, help="Upscale small images to this short side")
     parser.add_argument("--calibrations", type=Path, help="Directory of per-image <case>.json calibrations")
     parser.add_argument("--predictions", type=Path, help="Score existing <case>.json files")
+    parser.add_argument(
+        "--scoring-calibrations", type=Path,
+        help="Also score with x/y tolerances of 1%%/5%% of each case's labeled axis spans",
+    )
     args = parser.parse_args()
     if args.max_tokens < 1:
         parser.error("--max-tokens must be positive")
@@ -99,6 +104,12 @@ def main():
 
     try:
         labeled = [(path.parent, *read_truth(path)) for path in cases]
+        tolerances = {}
+        if args.scoring_calibrations is not None:
+            tolerances = {
+                folder.name: read_tolerances(args.scoring_calibrations / f"{folder.name}.json")
+                for folder, _, _ in labeled
+            }
         predict = None
         if args.predictions is None:
             predict = load_predictor(
@@ -133,6 +144,11 @@ def main():
                 write_json(predictions_dir / f"{folder.name}.json", actual)
             except (OSError, RuntimeError, ValueError) as exc:
                 row = {"case": folder.name, "status": "error", "error": str(exc)}
+            if folder.name in tolerances:
+                scored_chart = actual if row["status"] == "ok" else {"series": []}
+                row["tolerance_score"] = score_tolerant(
+                    scored_chart, truth_points, tolerances[folder.name],
+                )
             results.append(row)
 
         passed = [row for row in results if row["status"] == "ok"]
@@ -140,7 +156,7 @@ def main():
             "expected_points", "predicted_points", "matched_points", "exact_points",
             "missing_points", "extra_points", "ambiguous_points", "unreadable_y_points",
         )
-        write_json(args.output / "report.json", {
+        report = {
             "model": args.model if predict is not None else None,
             "max_tokens": args.max_tokens if predict is not None else None,
             "min_image_side": args.min_image_side if predict is not None else None,
@@ -152,7 +168,13 @@ def main():
             "scored_case_totals": {
                 metric: sum(row[metric] for row in passed) for metric in point_metrics
             },
-        })
+        }
+        if tolerances:
+            report["tolerance_totals"] = {
+                metric: sum(row["tolerance_score"][metric] for row in results)
+                for metric in COUNT_FIELDS
+            }
+        write_json(args.output / "report.json", report)
     except (ImportError, OSError, RuntimeError, ValueError) as exc:
         print(f"Evaluation failed: {exc}", file=sys.stderr)
         return 1
