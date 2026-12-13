@@ -82,4 +82,19 @@ python -m vlm_engine.evaluate samples results --calibrations calibrations
 | `series` | 每条曲线提供 `legend` 文字裁剪框、标记 `rgb` 与像素半径 `radius` |
 | 可选项 | `style` 为 `filled` 或 `hollow`，`color_tolerance` 为 RGB 距离阈值，`exclude` 为全图或当前曲线的排除框列表 |
 
-`legend` 裁框应包含一个图例项的全部文字，裁掉前面的示意符号。原始输出保留每条图例的模型回复。透明度低或不同曲线重叠时可能漏检。空心标记检测会检查轮廓是否从多个相对方向包围标记中心，并在约一个标记半径的同系列横向窗口内保留响应最高的候选点。横坐标非常接近的两个空心标记可能合并，严重遮挡也可能导致漏检。批量脚本中的默认评分仍按精确横坐标比较，评测包提供基于轴跨度的容差评分脚本。
+`legend` 裁框应包含一个图例项的全部文字，裁掉前面的示意符号。原始输出保留每条图例的模型回复。透明度低或不同曲线重叠时可能漏检。空心标记检测会检查轮廓是否从多个相对方向包围标记中心，并在约一个标记半径的同系列横向窗口内保留响应最高的候选点。横坐标非常接近的两个空心标记可能合并，严重遮挡也可能导致漏检。
+
+## 用同一套容差比较 CV 与 VLM
+
+已有预测时，将每张图的结果保存为 `<case>.json`。两组在同一份真值和标定上分别评分。
+
+```bash
+python -m vlm_engine.evaluate samples cv-score --predictions cv-results \
+  --scoring-calibrations calibrations
+python -m vlm_engine.evaluate samples vlm-score --predictions vlm-results \
+  --scoring-calibrations calibrations
+```
+
+标定目录里的 `<case>.json` 只需提供 `x_axis.ticks` 和 `y_axis.ticks`。已有几何标定文件可以直接复用。横坐标容差为标注刻度跨度的 1%，纵坐标容差为 5%。在同名曲线内，优先配对横坐标最接近的点，每个点最多用一次。配对完成后才检查纵坐标误差。
+
+每张图的 `tolerance_score` 包含实际容限、命中点数、未恢复点数和未匹配预测数，`tolerance_totals` 汇总点数。预测缺失或校验失败的图也计入真值分母。原有精确评分字段继续保留。该参数也能在推理时同时开启容差评分。
