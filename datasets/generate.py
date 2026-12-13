@@ -63,7 +63,7 @@ def _make_occlusions(
     boxes: list[dict[str, float]] = []
     for _ in range(rng.randint(1, 3)):
         width = rng.uniform(0.08, 0.18) * (right - left)
-        height = rng.uniform(0.06, 0.16) * (top - bottom)
+        height = rng.uniform(0.06, 0.16) * (bottom - top)
         x0 = rng.uniform(left, max(left, right - width))
         y0 = rng.uniform(top, max(top, bottom - height))
         boxes.append(

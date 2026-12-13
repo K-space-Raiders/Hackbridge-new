@@ -106,6 +106,7 @@ class AssignmentTests(unittest.TestCase):
             self.assertGreaterEqual(box["x0_px"], 10)
             self.assertLessEqual(box["x1_px"], 110)
             self.assertGreaterEqual(box["y0_px"], 20)
+            self.assertGreater(box["y1_px"], box["y0_px"])
             self.assertLessEqual(box["y1_px"], 120)
 
     def test_crossing_generator_crosses_every_curve_pair(self):
