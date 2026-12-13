@@ -66,7 +66,7 @@ def marker_pixels(pixels, marker, blocked):
     if style == "hollow":
         positive = (rr >= .63) & (rr <= 1.05)
         negative = rr < .48
-        threshold = .34
+        threshold = .49
     else:
         positive = rr <= .68
         negative = (rr >= 1.08) & (rr <= 1.48)
@@ -84,6 +84,22 @@ def marker_pixels(pixels, marker, blocked):
             dy = round(np.sin(angle) * radius * .7)
             support += padded[pad + dy:pad + dy + height, pad + dx:pad + dx + width]
         response[support < 6] = -1
+    else:
+        # A hollow marker surrounds the centre. Error-bar strokes and caps
+        # generally support only a subset of the ring's directions.
+        angles = np.mod(np.arctan2(yy, xx) + np.pi / 8, 2 * np.pi)
+        sectors = np.floor(angles / (np.pi / 4)).astype(np.uint8)
+        supported = []
+        for sector in range(8):
+            wedge = positive & (sectors == sector)
+            local_ink = cv2.filter2D(
+                mask, cv2.CV_32F, wedge / wedge.sum(), borderType=cv2.BORDER_CONSTANT
+            )
+            supported.append(local_ink >= .16)
+        support = np.sum(supported, axis=0)
+        opposite = np.sum(np.logical_and(supported[:4], supported[4:]), axis=0)
+        response[(support < 5) | (opposite < 2)] = -1
+        response += .025 * support
     response[blocked] = -1
     width = 2 * math.ceil(radius * 1.4) + 1
     peaks = response == cv2.dilate(response, np.ones((width, width), np.uint8))
@@ -92,7 +108,12 @@ def marker_pixels(pixels, marker, blocked):
     selected = []
     for idx in np.argsort(-response[yy, xx], kind="stable"):
         x, y = int(xx[idx]), int(yy[idx])
-        if all(max(abs(x - px), abs(y - py)) > radius * 1.4 for px, py in selected):
+        if style == "hollow":
+            # The top response in a narrow x band wins for a single-valued curve.
+            unique = all(abs(x - px) > radius * 1.4 for px, _ in selected)
+        else:
+            unique = all(max(abs(x - px), abs(y - py)) > radius * 1.4 for px, py in selected)
+        if unique:
             selected.append((x, y))
     return sorted(selected)
 
