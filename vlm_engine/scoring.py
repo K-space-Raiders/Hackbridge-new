@@ -37,16 +37,17 @@ def read_tolerances(path):
         raise ValueError(f"{path}: invalid scoring calibration: {exc}") from exc
 
 
-def score_tolerant(actual, truth_points, tolerances):
+def score_tolerant(actual, truth_points, tolerances, *, include_details=False):
     """Pair points on identically named curves by nearest x before scoring y."""
     x_tolerance, y_tolerance = tolerances
+    truth = [(name, x, y) for (name, x), y in truth_points.items()]
     by_curve = defaultdict(list)
-    for index, ((name, x), y) in enumerate(truth_points.items()):
-        by_curve[name].append((x, index, y))
+    for index, (name, x, _) in enumerate(truth):
+        by_curve[name].append((x, index))
     sorted_curves = {}
     for name, coordinates in by_curve.items():
         coordinates.sort()
-        sorted_curves[name] = ([x for x, _, _ in coordinates], coordinates)
+        sorted_curves[name] = ([x for x, _ in coordinates], coordinates)
 
     predictions = [
         (curve["name"], point["x"], point["y"])
@@ -59,23 +60,23 @@ def score_tolerant(actual, truth_points, tolerances):
         xs, coordinates = sorted_curves[name]
         lo = bisect_left(xs, x - x_tolerance)
         hi = bisect_right(xs, x + x_tolerance)
-        for truth_x, truth_index, truth_y in coordinates[lo:hi]:
+        for truth_x, truth_index in coordinates[lo:hi]:
             x_error = abs(x - truth_x)
             if x_error <= x_tolerance:
-                candidates.append((x_error, truth_index, prediction_index, truth_y, y))
+                candidates.append((x_error, truth_index, prediction_index))
 
-    used_truth, used_predictions = set(), set()
+    matches, used_predictions = {}, set()
     errors = []
-    for _, truth_index, prediction_index, truth_y, y in sorted(candidates):
-        if truth_index in used_truth or prediction_index in used_predictions:
+    for _, truth_index, prediction_index in sorted(candidates):
+        if truth_index in matches or prediction_index in used_predictions:
             continue
-        used_truth.add(truth_index)
+        matches[truth_index] = prediction_index
         used_predictions.add(prediction_index)
-        errors.append(abs(truth_y - y))
+        errors.append(abs(truth[truth_index][2] - predictions[prediction_index][2]))
 
     expected, predicted, matched = len(truth_points), len(predictions), len(errors)
     within = sum(error <= y_tolerance for error in errors)
-    return {
+    result = {
         "x_tolerance": x_tolerance,
         "y_tolerance": y_tolerance,
         "expected_points": expected,
@@ -86,3 +87,30 @@ def score_tolerant(actual, truth_points, tolerances):
         "unmatched_predictions": predicted - matched,
         "matched_y_mae": mean(errors) if errors else None,
     }
+
+    if include_details:
+        result["point_details"] = point_details(truth, predictions, matches, used_predictions, y_tolerance)
+    return result
+
+
+def point_details(truth, predictions, matches, used_predictions, y_tolerance):
+    expected = []
+    for index, (name, x, y) in enumerate(truth):
+        row = {"series": name, "expected": {"x": x, "y": y}}
+        if index in matches:
+            _, predicted_x, predicted_y = predictions[matches[index]]
+            delta_y = predicted_y - y
+            row.update(
+                status="within_tolerance" if abs(delta_y) <= y_tolerance else "outside_y_tolerance",
+                predicted={"x": predicted_x, "y": predicted_y},
+                delta={"x": predicted_x - x, "y": delta_y},
+            )
+        else:
+            row["status"] = "missing"
+        expected.append(row)
+    unmatched = [
+        {"series": name, "x": x, "y": y}
+        for index, (name, x, y) in enumerate(predictions)
+        if index not in used_predictions
+    ]
+    return {"expected": expected, "unmatched_predictions": unmatched}
