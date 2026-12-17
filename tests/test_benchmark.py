@@ -12,6 +12,7 @@ from evaluation.benchmark import (
     _hungarian,
     main as benchmark_main,
     match_series,
+    read_calibration_tolerances,
     score_sample,
 )
 
@@ -53,7 +54,9 @@ class AssignmentTests(unittest.TestCase):
             curve(None, [(0, 90), (50, 10), (100, 90)]),
             curve(None, [(0, 10), (50, 90), (100, 10)]),
         ]
-        matches, missing, extra = match_series(truth, prediction)
+        matches, missing, extra = match_series(
+            truth, prediction, strategy="geometry"
+        )
         self.assertEqual([(i, j) for i, j, _ in matches], [(0, 1), (1, 0)])
         self.assertEqual(missing, [])
         self.assertEqual(extra, [])
@@ -85,13 +88,97 @@ class AssignmentTests(unittest.TestCase):
         self.assertEqual(result["mean_pixel_reprojection_error_px"], 0)
         self.assertEqual(result["conditions"]["difficulty"], "clean")
 
-    def test_empty_series_is_reported_missing_not_matched(self):
-        truth = [curve("A", [(0, 0), (100, 100)])]
-        prediction = [{"name": "A", "points": []}]
+    def test_empty_cv_axis_text_is_normalized_to_json_null(self):
+        from evaluation.benchmark import normalize_chart
+
+        prediction = chart(
+            [
+                {
+                    "name": "",
+                    "legend_label": "Recovered legend",
+                    "points": [{"x_val": 1, "y_val": 2}],
+                }
+            ]
+        )
+        prediction["x_axis"]["name"] = ""
+        prediction["y_axis"]["unit"] = "  "
+
+        normalized = normalize_chart(prediction, "sample-1")
+
+        self.assertIsNone(normalized["x_axis"]["name"])
+        self.assertIsNone(normalized["y_axis"]["unit"])
+        self.assertEqual(normalized["series"][0]["name"], "Recovered legend")
+
+    def test_default_matching_requires_exact_series_names(self):
+        truth = [curve("Expected label", [(0, 10), (100, 90)])]
+        prediction = [curve("OCR typo", [(0, 10), (100, 90)])]
+
         matches, missing, extra = match_series(truth, prediction)
+
         self.assertEqual(matches, [])
         self.assertEqual(missing, [0])
         self.assertEqual(extra, [0])
+        self.assertEqual(
+            len(match_series(truth, prediction, strategy="geometry")[0]), 1
+        )
+
+    def test_null_valued_outputs_count_as_unmatched_predictions(self):
+        truth = chart([curve("A", [(0, 10), (100, 90)])])
+        prediction = chart(
+            [
+                {
+                    "name": "A",
+                    "points": [
+                        {"x": 0, "y": 10},
+                        {"x": 100, "y": None},
+                    ],
+                }
+            ]
+        )
+
+        result = score_sample(truth, prediction, "sample-1")
+
+        self.assertEqual(result["predicted_points"], 2)
+        self.assertEqual(result["matched_points"], 1)
+        self.assertEqual(result["within_tolerance"], 1)
+        self.assertEqual(result["unrecovered_points"], 1)
+        self.assertEqual(result["unmatched_predictions"], 1)
+
+    def test_calibration_tolerances_use_labeled_tick_spans(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            calibration_path = Path(temporary) / "sample-1.json"
+            calibration_path.write_text(
+                json.dumps(
+                    {
+                        "x_axis": {"ticks": [[10, 0], [210, 100]]},
+                        "y_axis": {"ticks": [[210, 0], [10, 200]]},
+                    }
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                read_calibration_tolerances(calibration_path), (1.0, 10.0)
+            )
+
+    def test_empty_series_is_reported_missing_not_matched(self):
+        truth = [curve("A", [(0, 0), (100, 100)])]
+        prediction = [{"name": "A", "points": []}]
+        matches, missing, extra = match_series(
+            truth, prediction, strategy="geometry"
+        )
+        self.assertEqual(matches, [])
+        self.assertEqual(missing, [0])
+        self.assertEqual(extra, [0])
+
+    def test_exact_name_matches_series_even_when_it_has_no_numeric_points(self):
+        truth = [curve("A", [(0, 0), (100, 100)])]
+        prediction = [{"name": "A", "points": []}]
+
+        matches, missing, extra = match_series(truth, prediction)
+
+        self.assertEqual([(i, j) for i, j, _ in matches], [(0, 0)])
+        self.assertEqual(missing, [])
+        self.assertEqual(extra, [])
 
     def test_dataset_split_counts_cover_all_samples(self):
         self.assertEqual(_split_counts(60), {"train": 42, "validation": 9, "test": 9})
@@ -135,6 +222,17 @@ class AssignmentTests(unittest.TestCase):
             truth = chart([curve("A", [(0, 10), (100, 90)])], {"difficulty": "clean"})
             truth["sample_id"] = "sample-1"
             (sample / "expected.json").write_text(json.dumps(truth), encoding="utf-8")
+            calibration_dir = root / "calibrations"
+            calibration_dir.mkdir()
+            (calibration_dir / "sample-1.json").write_text(
+                json.dumps(
+                    {
+                        "x_axis": {"ticks": [[0, 0], [100, 100]]},
+                        "y_axis": {"ticks": [[100, 0], [0, 100]]},
+                    }
+                ),
+                encoding="utf-8",
+            )
             prediction_path = root / "predictions.jsonl"
             prediction_path.write_text(json.dumps(truth) + "\n", encoding="utf-8")
             report_path = root / "report.json"
@@ -142,6 +240,8 @@ class AssignmentTests(unittest.TestCase):
                 "benchmark",
                 "--samples",
                 str(root / "samples"),
+                "--calibrations",
+                str(calibration_dir),
                 "--predictions",
                 f"baseline={prediction_path}",
                 "--output",

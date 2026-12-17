@@ -29,7 +29,7 @@ Graph2Sci 是一个 AI for Science 黑客松项目。它从科研论文的折线
 | --- | --- | --- |
 | CV 几何提取 | [cv_engine](cv_engine/) | 已合入 `main`，支持坐标标定、曲线提取、JSON 输出和重投影 |
 | VLM 解析 | [vlm_engine](vlm_engine/) | 已合入 `main`，支持自动提示词、人工辅助标定、批量推理和逐点评测 |
-| 数据集与跨方法评测 | [datasets](datasets/) · [evaluation](evaluation/) | 合成图生成、共享 JSON Schema 和跨方法评测框架在 [PR #3](https://github.com/K-space-Raiders/Hackbridge-new/pull/3) |
+| 数据集与跨方法评测 | [datasets](datasets/) · [evaluation](evaluation/) | 合成图生成、共享 JSON Schema 和跨方法评测框架在 [PR #6](https://github.com/K-space-Raiders/Hackbridge-new/pull/6) |
 | 可信重建 | [verification](verification/) | 待完成双路配对、分歧标记和局部复核 |
 | 科研应用与演示 | [science](science/) · [app](app/) | 待完成结论复核示例和端到端界面 |
 

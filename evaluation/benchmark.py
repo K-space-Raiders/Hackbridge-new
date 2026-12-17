@@ -26,14 +26,31 @@ def _number(value: Any) -> float | None:
 
 
 def _label(series: dict[str, Any]) -> str | None:
-    value = series.get("name", series.get("label", series.get("legend_label")))
-    return value.strip() if isinstance(value, str) and value.strip() else None
+    for key in ("name", "label", "legend_label"):
+        value = series.get(key)
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+    return None
 
 
 def _point_xy(point: dict[str, Any]) -> tuple[float | None, float | None]:
     x = _number(point.get("x", point.get("x_val")))
     y = _number(point.get("y", point.get("y_val")))
     return x, y
+
+
+def _normalize_axis(chart: dict[str, Any], key: str) -> dict[str, Any]:
+    axis = chart.get(key, {})
+    if not isinstance(axis, dict):
+        raise ValueError(f"{key} must be a JSON object")
+    normalized = dict(axis)
+    for field in ("name", "unit"):
+        value = normalized.get(field)
+        if isinstance(value, str) and not value.strip():
+            # The CV extractor emits "" when OCR cannot read a label; the
+            # shared chart contract uses null for an unreadable value.
+            normalized[field] = None
+    return normalized
 
 
 def normalize_chart(chart: Any, sample_id: str) -> dict[str, Any]:
@@ -86,8 +103,8 @@ def normalize_chart(chart: Any, sample_id: str) -> dict[str, Any]:
     return {
         "sample_id": chart.get("sample_id", sample_id),
         "chart_type": chart.get("chart_type", "line"),
-        "x_axis": chart.get("x_axis", {}),
-        "y_axis": chart.get("y_axis", {}),
+        "x_axis": _normalize_axis(chart, "x_axis"),
+        "y_axis": _normalize_axis(chart, "y_axis"),
         "conditions": chart.get("conditions", {}),
         "series": normalized,
     }
@@ -243,9 +260,14 @@ def _hungarian(costs: list[list[float]]) -> list[tuple[int, int]]:
 
 
 def match_series(
-    truth_series: list[dict[str, Any]], predicted_series: list[dict[str, Any]]
+    truth_series: list[dict[str, Any]],
+    predicted_series: list[dict[str, Any]],
+    *,
+    strategy: str = "name",
 ) -> tuple[list[tuple[int, int, float]], list[int], list[int]]:
-    """Match complete trajectories globally; local crossing points cannot swap curves."""
+    """Match series globally, defaulting to exact legend names like the main scorer."""
+    if strategy not in {"name", "geometry"}:
+        raise ValueError("series matching strategy must be 'name' or 'geometry'")
     truth_points = [point for series in truth_series for point in _valid_points(series)]
     if not truth_points:
         truth_points = [(0.0, 0.0), (1.0, 1.0)]
@@ -262,9 +284,21 @@ def match_series(
     matrix = [[0.0] * size for _ in range(size)]
     for i in range(truth_count):
         for j in range(pred_count):
-            matrix[i][j] = _series_cost(
+            cost = _series_cost(
                 truth_series[i], predicted_series[j], x_span, y_span
             )
+            if strategy == "name":
+                if (
+                    _label(truth_series[i]) is None
+                    or _label(truth_series[i]) != _label(predicted_series[j])
+                ):
+                    cost = SERIES_MATCH_LIMIT + 1.0
+                else:
+                    # Exact labels identify the curve even when its coordinates
+                    # are badly read or entirely unreadable, matching main's
+                    # name-first scoring behavior.
+                    cost = min(cost, UNMATCHED_COST - 1e-6)
+            matrix[i][j] = cost
         for j in range(pred_count, size):
             matrix[i][j] = UNMATCHED_COST
     for i in range(truth_count, size):
@@ -276,7 +310,18 @@ def match_series(
     assignments = _hungarian(matrix)
     matches = []
     for i, j in assignments:
-        if i < truth_count and j < pred_count and matrix[i][j] < SERIES_MATCH_LIMIT:
+        if (
+            i < truth_count
+            and j < pred_count
+            and matrix[i][j] < SERIES_MATCH_LIMIT
+            and (
+                strategy == "geometry"
+                or (
+                    _label(truth_series[i]) is not None
+                    and _label(truth_series[i]) == _label(predicted_series[j])
+                )
+            )
+        ):
             matches.append((i, j, matrix[i][j]))
     used_truth = {i for i, _, _ in matches}
     used_pred = {j for _, j, _ in matches}
@@ -306,6 +351,8 @@ def _align_points(
     for i in range(1, n + 1):
         for j in range(1, m + 1):
             x_cost = abs(truth[i - 1][0] - prediction[j - 1][0]) / max(x_tolerance, 1e-9)
+            if x_cost > 1.0:
+                x_cost = math.inf
             options = (
                 (dp[i - 1][j - 1] + x_cost, "match"),
                 (dp[i - 1][j] + gap, "truth"),
@@ -349,23 +396,55 @@ def _numeric_span(chart: dict[str, Any], coordinate: str) -> float:
     return max(max(values) - min(values), 1e-9) if values else 1.0
 
 
+def read_calibration_tolerances(path: Path) -> tuple[float, float]:
+    """Read the project-standard 1% x / 5% y tolerances from tick anchors."""
+    calibration = json.loads(path.read_text(encoding="utf-8"))
+    tolerances = []
+    for axis_name, fraction in (
+        ("x_axis", X_TOLERANCE_FRACTION),
+        ("y_axis", Y_TOLERANCE_FRACTION),
+    ):
+        axis = calibration.get(axis_name)
+        ticks = axis.get("ticks") if isinstance(axis, dict) else None
+        if not isinstance(ticks, list) or len(ticks) < 2:
+            raise ValueError(f"{axis_name}.ticks needs at least two [pixel, value] anchors")
+        values = []
+        for tick in ticks:
+            if not isinstance(tick, list) or len(tick) != 2:
+                raise ValueError(f"{axis_name}.ticks entries must be [pixel, value]")
+            value = _number(tick[1])
+            if value is None:
+                raise ValueError(f"{axis_name}.ticks values must be finite numbers")
+            values.append(value)
+        span = max(values) - min(values)
+        if span <= 0:
+            raise ValueError(f"{axis_name}.ticks needs a nonzero value span")
+        tolerances.append(span * fraction)
+    return tolerances[0], tolerances[1]
+
+
 def score_sample(
-    truth: dict[str, Any], prediction: dict[str, Any], sample_id: str
+    truth: dict[str, Any],
+    prediction: dict[str, Any],
+    sample_id: str,
+    tolerances: tuple[float, float] | None = None,
+    series_matching: str = "name",
 ) -> dict[str, Any]:
     truth = normalize_chart(truth, sample_id)
     prediction = normalize_chart(prediction, sample_id)
     x_span = _numeric_span(truth, "x")
     y_span = _numeric_span(truth, "y")
-    x_tolerance = x_span * X_TOLERANCE_FRACTION
-    y_tolerance = y_span * Y_TOLERANCE_FRACTION
+    x_tolerance, y_tolerance = tolerances or (
+        x_span * X_TOLERANCE_FRACTION,
+        y_span * Y_TOLERANCE_FRACTION,
+    )
     matches, missing_series, extra_series = match_series(
-        truth["series"], prediction["series"]
+        truth["series"], prediction["series"], strategy=series_matching
     )
 
     expected_points = sum(len(_valid_points(series)) for series in truth["series"])
-    predicted_points = sum(
-        len(_valid_points(series)) for series in prediction["series"]
-    )
+    # Count every emitted point, including unreadable null-valued predictions.
+    predicted_points = sum(len(series["points"]) for series in prediction["series"])
     aligned: list[dict[str, Any]] = []
     pixel_errors = []
     label_matches = 0
@@ -447,6 +526,7 @@ def score_sample(
     return {
         "sample_id": sample_id,
         "status": "ok",
+        "series_matching": series_matching,
         "conditions": truth.get("conditions", {}),
         "expected_series": len(truth["series"]),
         "predicted_series": len(prediction["series"]),
@@ -619,7 +699,10 @@ def _condition_groups(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def evaluate_method(
-    sample_paths: list[Path], prediction_path: Path
+    sample_paths: list[Path],
+    prediction_path: Path,
+    calibration_directory: Path | None = None,
+    series_matching: str = "name",
 ) -> dict[str, Any]:
     predictions = _find_predictions(prediction_path)
     rows = []
@@ -660,7 +743,19 @@ def evaluate_method(
             )
             continue
         try:
-            rows.append(score_sample(truth, predicted, sample_id))
+            tolerances = None
+            if calibration_directory is not None:
+                calibration_path = calibration_directory / f"{sample_id}.json"
+                tolerances = read_calibration_tolerances(calibration_path)
+            rows.append(
+                score_sample(
+                    truth,
+                    predicted,
+                    sample_id,
+                    tolerances,
+                    series_matching,
+                )
+            )
         except (TypeError, ValueError, KeyError) as exc:
             rows.append(
                 {
@@ -719,6 +814,17 @@ def main() -> int:
         help="Prediction folder or JSONL file; repeat for baselines and ablations",
     )
     parser.add_argument("--output", type=Path, default=Path("evaluation-report.json"))
+    parser.add_argument(
+        "--calibrations",
+        type=Path,
+        help="Per-sample axis tick anchors; applies the project 1%%/5%% tolerances",
+    )
+    parser.add_argument(
+        "--series-matching",
+        choices=("name", "geometry"),
+        default="name",
+        help="Match series by exact legend name (main scorer default) or trajectory geometry",
+    )
     args = parser.parse_args()
     sample_paths = sorted(args.samples.rglob("expected.json"))
     if not sample_paths:
@@ -731,14 +837,20 @@ def main() -> int:
             name, raw_path = specification.split("=", 1)
             if not name or name in methods:
                 raise ValueError(f"invalid or duplicate method name: {name}")
-            methods[name] = evaluate_method(sample_paths, Path(raw_path))
+            methods[name] = evaluate_method(
+                sample_paths, Path(raw_path), args.calibrations, args.series_matching
+            )
         report = {
             "schema_version": "1.0",
             "dataset_root": str(args.samples),
             "sample_count": len(sample_paths),
+            "series_matching": args.series_matching,
             "tolerances": {
                 "x_fraction_of_axis_span": X_TOLERANCE_FRACTION,
                 "y_fraction_of_axis_span": Y_TOLERANCE_FRACTION,
+                "source": "calibration tick anchors"
+                if args.calibrations is not None
+                else "ground-truth axis value range or point span",
             },
             "methods": methods,
         }
