@@ -87,7 +87,12 @@ def main():
         "--scoring-calibrations", type=Path,
         help="Also score with x/y tolerances of 1%%/5%% of each case's labeled axis spans",
     )
+    parser.add_argument(
+        "--point-details", action="store_true", help="Include point-level tolerance diagnostics",
+    )
     args = parser.parse_args()
+    if args.point_details and args.scoring_calibrations is None:
+        parser.error("--point-details requires --scoring-calibrations")
     if args.max_tokens < 1:
         parser.error("--max-tokens must be positive")
     if args.min_image_side < 0:
@@ -148,6 +153,7 @@ def main():
                 scored_chart = actual if row["status"] == "ok" else {"series": []}
                 row["tolerance_score"] = score_tolerant(
                     scored_chart, truth_points, tolerances[folder.name],
+                    include_details=args.point_details,
                 )
             results.append(row)
 

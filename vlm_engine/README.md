@@ -98,3 +98,10 @@ python -m vlm_engine.evaluate samples vlm-score --predictions vlm-results \
 标定目录里的 `<case>.json` 只需提供 `x_axis.ticks` 和 `y_axis.ticks`。已有几何标定文件可以直接复用。横坐标容差为标注刻度跨度的 1%，纵坐标容差为 5%。在同名曲线内，优先配对横坐标最接近的点，每个点最多用一次。配对完成后才检查纵坐标误差。
 
 每张图的 `tolerance_score` 包含实际容限、命中点数、未恢复点数和未匹配预测数，`tolerance_totals` 汇总点数。预测缺失或校验失败的图也计入真值分母。原有精确评分字段继续保留。该参数也能在推理时同时开启容差评分。
+
+加入 `--point-details` 后，每张图报告中的 `tolerance_score.point_details` 会列出每个真值点和未匹配的预测。配对成功时，`delta` 记录预测值减真值的横纵坐标偏差。状态 `within_tolerance`、`outside_y_tolerance` 和 `missing` 分别表示点在容差内、配对后纵坐标超出容差和缺少配对点。预测读取失败的样本保留错误信息，并将该图的真值点标为缺失。
+
+```bash
+python -m vlm_engine.evaluate samples cv-details --predictions cv-results \
+  --scoring-calibrations calibrations --point-details
+```
