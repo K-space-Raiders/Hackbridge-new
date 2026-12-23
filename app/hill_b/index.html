@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graph2Sci · Hill 5B</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div>
+        <p class="brand">Graph2Sci</p>
+        <h1>科研图表核验</h1>
+        <p class="subtitle">Hill 等，eLife 2019 · 图 5B</p>
+      </div>
+      <dl class="metrics">
+        <div><dt>两路对齐</dt><dd id="aligned-count">—</dd></div>
+        <div><dt>待复核</dt><dd id="disputed-count">—</dd></div>
+      </dl>
+    </header>
+    <p id="error" class="error" role="alert" hidden></p>
+    <div class="workspace" id="workspace" hidden>
+      <section class="evidence" aria-label="图表证据">
+        <article class="panel">
+          <div class="panel-title"><h2>论文原图</h2><p>点击图中标记查看读数</p></div>
+          <div class="source-frame" id="source-frame">
+            <img src="chart.png" width="472" height="368" alt="Hill 等论文图 5B，电流与放电次数的双曲线图">
+            <div id="markers" class="markers"></div>
+          </div>
+          <div class="legend" aria-label="标记图例">
+            <span><i class="dot aligned"></i>两路对齐</span>
+            <span><i class="dot disputed"></i>待复核</span>
+            <span><i class="dot projected"></i>反投影位置</span>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="panel-title"><h2>恢复曲线</h2><p>仅绘制两路对齐点</p></div>
+          <canvas id="recovered" role="img" aria-label="按电流绘制通过核验的 Gfap Smo CKO 放电次数。通过记录列表可读取每个点。"></canvas>
+          <div class="legend"><span><i class="dot aligned"></i><span id="recovered-series"></span></span></div>
+        </article>
+      </section>
+      <section class="panel inspection" aria-labelledby="inspect-title">
+        <div class="panel-title"><h2 id="inspect-title">核验记录</h2></div>
+        <div id="details" class="details" aria-live="polite" aria-atomic="true"></div>
+        <div class="filters" aria-label="筛选记录">
+          <button type="button" data-filter="disputed" aria-pressed="true">待复核</button>
+          <button type="button" data-filter="aligned" aria-pressed="false">两路对齐</button>
+        </div>
+        <ul id="records" class="records" aria-label="读数记录"></ul>
+      </section>
+    </div>
+    <footer>原图裁自 Hill 等的图 5B。<a href="https://doi.org/10.7554/eLife.45545">论文</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+  </main>
+</body>
+</html>
