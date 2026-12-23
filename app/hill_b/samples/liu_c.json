@@ -1,0 +1,477 @@
+{
+  "image": "samples/liu_c.jpg",
+  "size": {
+    "width": 508,
+    "height": 455
+  },
+  "axis": {
+    "x_axis": {
+      "name": "days",
+      "unit": null,
+      "scale": "linear",
+      "range": [
+        10,
+        45
+      ]
+    },
+    "y_axis": {
+      "name": "tumor volume",
+      "unit": "mm³",
+      "scale": "linear",
+      "range": [
+        0,
+        3000
+      ]
+    }
+  },
+  "credit": "原图裁自图 1C",
+  "doi": "https://doi.org/10.7554/eLife.62209",
+  "license": "CC BY 4.0",
+  "runs": {
+    "assisted": {
+      "report": {
+        "chart_type": "line",
+        "source": "verification",
+        "tolerances": {
+          "x": 0.35000000000000003,
+          "x_source": "calibration",
+          "y": 150.0,
+          "y_source": "calibration"
+        },
+        "warnings": [],
+        "sample_id": "liu_c",
+        "image_size": {
+          "width": 508,
+          "height": 455
+        },
+        "x_axis": {
+          "name": "days",
+          "unit": null,
+          "scale": "linear"
+        },
+        "y_axis": {
+          "name": "tumor volume",
+          "unit": "mm³",
+          "scale": "linear"
+        },
+        "series": [],
+        "aligned_points": [],
+        "disputed_points": [
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 0,
+              "name": "AdCas9",
+              "x": 29.150943,
+              "x_px": null,
+              "y": 501.74216,
+              "y_px": null
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 1,
+              "name": "AdCas9",
+              "x": 36.194969,
+              "x_px": null,
+              "y": 1254.355401,
+              "y_px": null
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 2,
+              "name": "AdCas9",
+              "x": 43.238994,
+              "x_px": null,
+              "y": 2236.933798,
+              "y_px": null
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 0,
+              "name": "AdUpf1",
+              "x": 12.971698,
+              "x_px": null,
+              "y": 188.15331,
+              "y_px": null
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 1,
+              "name": "AdUpf1",
+              "x": 21.996855,
+              "x_px": null,
+              "y": 355.400697,
+              "y_px": null
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 2,
+              "name": "AdUpf1",
+              "x": 29.040881,
+              "x_px": null,
+              "y": 627.1777,
+              "y_px": null
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 3,
+              "name": "AdUpf1",
+              "x": 36.084906,
+              "x_px": null,
+              "y": 1567.944251,
+              "y_px": null
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 4,
+              "name": "AdUpf1",
+              "x": 43.128931,
+              "x_px": null,
+              "y": 2770.034843,
+              "y_px": null
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          }
+        ],
+        "summary": {
+          "cv_points": 0,
+          "vlm_points": 8,
+          "aligned": 0,
+          "disputed": 8,
+          "by_reason": {
+            "series_unmatched": 8
+          }
+        }
+      },
+      "cv": {
+        "state": "failed",
+        "reason": "坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+      },
+      "vlm": {
+        "state": "ok",
+        "reason": "已生成预测。"
+      }
+    },
+    "automatic": {
+      "report": {
+        "chart_type": "line",
+        "source": "verification",
+        "tolerances": {
+          "x": 0.35000000000000003,
+          "x_source": "calibration",
+          "y": 150.0,
+          "y_source": "calibration"
+        },
+        "warnings": [
+          {
+            "axis": "x_axis",
+            "cv_unit": null,
+            "vlm_unit": "n.s."
+          },
+          {
+            "axis": "y_axis",
+            "cv_unit": "mm³",
+            "vlm_unit": "n.s."
+          }
+        ],
+        "sample_id": "liu_c",
+        "image_size": {
+          "width": 508,
+          "height": 455
+        },
+        "x_axis": {
+          "name": "days",
+          "unit": "n.s.",
+          "scale": "linear"
+        },
+        "y_axis": {
+          "name": "tumor volume (mm³)",
+          "unit": "n.s.",
+          "scale": "linear"
+        },
+        "series": [],
+        "aligned_points": [],
+        "disputed_points": [
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 0,
+              "name": "AdUpf1",
+              "x": 10,
+              "x_px": null,
+              "y": 200,
+              "y_px": null
+            },
+            "reason_code": "unit_mismatch",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 1,
+              "name": "AdUpf1",
+              "x": 15,
+              "x_px": null,
+              "y": 300,
+              "y_px": null
+            },
+            "reason_code": "unit_mismatch",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 2,
+              "name": "AdUpf1",
+              "x": 20,
+              "x_px": null,
+              "y": 400,
+              "y_px": null
+            },
+            "reason_code": "unit_mismatch",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 3,
+              "name": "AdUpf1",
+              "x": 25,
+              "x_px": null,
+              "y": 500,
+              "y_px": null
+            },
+            "reason_code": "unit_mismatch",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 4,
+              "name": "AdUpf1",
+              "x": 30,
+              "x_px": null,
+              "y": 600,
+              "y_px": null
+            },
+            "reason_code": "unit_mismatch",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 5,
+              "name": "AdUpf1",
+              "x": 35,
+              "x_px": null,
+              "y": 700,
+              "y_px": null
+            },
+            "reason_code": "unit_mismatch",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 6,
+              "name": "AdUpf1",
+              "x": 40,
+              "x_px": null,
+              "y": 800,
+              "y_px": null
+            },
+            "reason_code": "unit_mismatch",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 7,
+              "name": "AdUpf1",
+              "x": 45,
+              "x_px": null,
+              "y": 900,
+              "y_px": null
+            },
+            "reason_code": "unit_mismatch",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 0,
+              "name": "AdCas9",
+              "x": 10,
+              "x_px": null,
+              "y": 100,
+              "y_px": null
+            },
+            "reason_code": "unit_mismatch",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 1,
+              "name": "AdCas9",
+              "x": 15,
+              "x_px": null,
+              "y": 200,
+              "y_px": null
+            },
+            "reason_code": "unit_mismatch",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 2,
+              "name": "AdCas9",
+              "x": 20,
+              "x_px": null,
+              "y": 300,
+              "y_px": null
+            },
+            "reason_code": "unit_mismatch",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 3,
+              "name": "AdCas9",
+              "x": 25,
+              "x_px": null,
+              "y": 400,
+              "y_px": null
+            },
+            "reason_code": "unit_mismatch",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 4,
+              "name": "AdCas9",
+              "x": 30,
+              "x_px": null,
+              "y": 500,
+              "y_px": null
+            },
+            "reason_code": "unit_mismatch",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 5,
+              "name": "AdCas9",
+              "x": 35,
+              "x_px": null,
+              "y": 600,
+              "y_px": null
+            },
+            "reason_code": "unit_mismatch",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 6,
+              "name": "AdCas9",
+              "x": 40,
+              "x_px": null,
+              "y": 700,
+              "y_px": null
+            },
+            "reason_code": "unit_mismatch",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 7,
+              "name": "AdCas9",
+              "x": 45,
+              "x_px": null,
+              "y": 800,
+              "y_px": null
+            },
+            "reason_code": "unit_mismatch",
+            "reason": "CV 本次无可配对读数。坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+          }
+        ],
+        "summary": {
+          "cv_points": 0,
+          "vlm_points": 16,
+          "aligned": 0,
+          "disputed": 16,
+          "by_reason": {
+            "unit_mismatch": 16
+          }
+        }
+      },
+      "cv": {
+        "state": "failed",
+        "reason": "坐标轴标定需要至少两个刻度，本次没有读出可用刻度，未生成预测。"
+      },
+      "vlm": {
+        "state": "ok",
+        "reason": "已生成预测。"
+      }
+    }
+  }
+}

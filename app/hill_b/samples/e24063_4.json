@@ -1,0 +1,1272 @@
+{
+  "image": "samples/e24063_4.jpg",
+  "size": {
+    "width": 1800,
+    "height": 1399
+  },
+  "axis": {
+    "x_axis": {
+      "name": "Sample Time",
+      "unit": "d",
+      "scale": "linear",
+      "range": [
+        0,
+        3
+      ]
+    },
+    "y_axis": {
+      "name": "Concentration",
+      "unit": "pg/female/hr",
+      "scale": "linear",
+      "range": [
+        0,
+        250
+      ]
+    }
+  },
+  "credit": "原图来自图 4",
+  "doi": "https://doi.org/10.7554/eLife.24063",
+  "license": "CC0 1.0",
+  "runs": {
+    "assisted": {
+      "report": {
+        "chart_type": "line",
+        "source": "verification",
+        "tolerances": {
+          "x": 0.03,
+          "x_source": "calibration",
+          "y": 12.5,
+          "y_source": "calibration"
+        },
+        "warnings": [
+          {
+            "axis": "x_axis",
+            "cv_unit": null,
+            "vlm_unit": "d"
+          },
+          {
+            "axis": "y_axis",
+            "cv_unit": null,
+            "vlm_unit": "pg/female/hr"
+          }
+        ],
+        "sample_id": "e24063_4",
+        "image_size": {
+          "width": 1800,
+          "height": 1399
+        },
+        "x_axis": {
+          "name": "Sample Time",
+          "unit": "d",
+          "scale": "linear"
+        },
+        "y_axis": {
+          "name": "Concentration",
+          "unit": "pg/female/hr",
+          "scale": "linear"
+        },
+        "series": [],
+        "aligned_points": [],
+        "disputed_points": [
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 0,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 271.17,
+              "y": 21.2406,
+              "y_px": 1013.93
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 1,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 274.93,
+              "y": 110.6423,
+              "y_px": 664.41
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 2,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 294.46,
+              "y": 101.4352,
+              "y_px": 700.4
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 3,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 530.5,
+              "y": 68.8467,
+              "y_px": 827.81
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 4,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 714.53,
+              "y": 84.0251,
+              "y_px": 768.47
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 5,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 747.49,
+              "y": 72.7731,
+              "y_px": 812.46
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 6,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 767.38,
+              "y": 70.0316,
+              "y_px": 823.18
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 7,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 805.53,
+              "y": 70.6945,
+              "y_px": 820.59
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 8,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 811.04,
+              "y": 70.2823,
+              "y_px": 822.2
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 9,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 996.5,
+              "y": 66.5287,
+              "y_px": 836.88
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 10,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1180.28,
+              "y": 135.6236,
+              "y_px": 566.74
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 11,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1192.27,
+              "y": 120.2312,
+              "y_px": 626.92
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 12,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1214.29,
+              "y": 82.2797,
+              "y_px": 775.29
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 13,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1231.24,
+              "y": 74.623,
+              "y_px": 805.23
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 14,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1259.08,
+              "y": 135.0165,
+              "y_px": 569.11
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 15,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1295.81,
+              "y": 180.7969,
+              "y_px": 390.13
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 16,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1332.55,
+              "y": 157.2215,
+              "y_px": 482.3
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 17,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1345.5,
+              "y": 132.072,
+              "y_px": 580.62
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 18,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1351.07,
+              "y": 154.8551,
+              "y_px": 491.55
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 19,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1361.44,
+              "y": 140.7775,
+              "y_px": 546.59
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 20,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1366.07,
+              "y": 135.8213,
+              "y_px": 565.97
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 21,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1389.5,
+              "y": 121.1695,
+              "y_px": 623.25
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 22,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1395.53,
+              "y": 102.5465,
+              "y_px": 696.06
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 23,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1681.56,
+              "y": 2.9215,
+              "y_px": 1085.56
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 24,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1685.24,
+              "y": 3.0182,
+              "y_px": 1085.18
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 25,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1693.22,
+              "y": 4.0038,
+              "y_px": 1081.32
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 1,
+              "point_index": 0,
+              "name": "GGA",
+              "x": 1.0,
+              "x_px": 270.5,
+              "y": 167.248,
+              "y_px": 443.1
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 1,
+              "point_index": 1,
+              "name": "GGA",
+              "x": 1.0,
+              "x_px": 274.85,
+              "y": 164.7916,
+              "y_px": 452.7
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 1,
+              "point_index": 2,
+              "name": "GGA",
+              "x": 1.0,
+              "x_px": 279.4,
+              "y": 173.6425,
+              "y_px": 418.1
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 1,
+              "point_index": 3,
+              "name": "GGA",
+              "x": 1.0,
+              "x_px": 1244.5,
+              "y": 64.2587,
+              "y_px": 845.75
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 1,
+              "point_index": 4,
+              "name": "GGA",
+              "x": 1.0,
+              "x_px": 1668.08,
+              "y": 4.7164,
+              "y_px": 1078.54
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 2,
+              "point_index": 0,
+              "name": "GGOH",
+              "x": 1.0,
+              "x_px": 275.5,
+              "y": 184.8584,
+              "y_px": 374.25
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 2,
+              "point_index": 1,
+              "name": "GGOH",
+              "x": 1.0,
+              "x_px": 308.3,
+              "y": 174.1986,
+              "y_px": 415.93
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 2,
+              "point_index": 2,
+              "name": "GGOH",
+              "x": 1.0,
+              "x_px": 1217.56,
+              "y": 35.1711,
+              "y_px": 959.47
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 2,
+              "point_index": 3,
+              "name": "GGOH",
+              "x": 1.0,
+              "x_px": 1229.21,
+              "y": 59.1695,
+              "y_px": 865.65
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 2,
+              "point_index": 4,
+              "name": "GGOH",
+              "x": 1.0,
+              "x_px": 1235.45,
+              "y": 51.9557,
+              "y_px": 893.85
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 0,
+              "name": "MA",
+              "x": -0.004298,
+              "x_px": null,
+              "y": 155.721393,
+              "y_px": null
+            },
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 0,
+              "name": "GGA",
+              "x": 0.023639,
+              "x_px": null,
+              "y": 172.38806,
+              "y_px": null
+            },
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 1,
+              "name": "GGA",
+              "x": 0.975645,
+              "x_px": null,
+              "y": 88.059701,
+              "y_px": null
+            },
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 2,
+              "name": "GGA",
+              "x": 2.000716,
+              "x_px": null,
+              "y": 19.154229,
+              "y_px": null
+            },
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 2,
+              "point_index": 0,
+              "name": "GGOH",
+              "x": -0.012894,
+              "x_px": null,
+              "y": -0.746269,
+              "y_px": null
+            },
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 2,
+              "point_index": 1,
+              "name": "GGOH",
+              "x": 0.98639,
+              "x_px": null,
+              "y": 56.965174,
+              "y_px": null
+            },
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 2,
+              "point_index": 2,
+              "name": "GGOH",
+              "x": 1.985673,
+              "x_px": null,
+              "y": 77.114428,
+              "y_px": null
+            },
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 2,
+              "point_index": 3,
+              "name": "GGOH",
+              "x": 2.987106,
+              "x_px": null,
+              "y": 5.223881,
+              "y_px": null
+            },
+            "reason_code": "invalid_mapping",
+            "reason": "CV 标定映射无效，无法从像素恢复有效坐标"
+          }
+        ],
+        "summary": {
+          "cv_points": 36,
+          "vlm_points": 8,
+          "aligned": 0,
+          "disputed": 44,
+          "by_reason": {
+            "invalid_mapping": 44
+          }
+        }
+      },
+      "cv": {
+        "state": "failed",
+        "reason": "横轴标定斜率为零，重投影失败。数值文件中的候选点仅供复核。"
+      },
+      "vlm": {
+        "state": "ok",
+        "reason": "已生成预测。"
+      }
+    },
+    "automatic": {
+      "report": {
+        "chart_type": "line",
+        "source": "verification",
+        "tolerances": {
+          "x": 0.03,
+          "x_source": "calibration",
+          "y": 12.5,
+          "y_source": "calibration"
+        },
+        "warnings": [
+          {
+            "axis": "x_axis",
+            "cv_unit": null,
+            "vlm_unit": "d"
+          },
+          {
+            "axis": "y_axis",
+            "cv_unit": null,
+            "vlm_unit": "pg/female/hr"
+          }
+        ],
+        "sample_id": "e24063_4",
+        "image_size": {
+          "width": 1800,
+          "height": 1399
+        },
+        "x_axis": {
+          "name": "Sample Time",
+          "unit": "d",
+          "scale": "linear"
+        },
+        "y_axis": {
+          "name": "Concentration",
+          "unit": "pg/female/hr",
+          "scale": "linear"
+        },
+        "series": [],
+        "aligned_points": [],
+        "disputed_points": [
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 0,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 271.17,
+              "y": 21.2406,
+              "y_px": 1013.93
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 1,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 274.93,
+              "y": 110.6423,
+              "y_px": 664.41
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 2,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 294.46,
+              "y": 101.4352,
+              "y_px": 700.4
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 3,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 530.5,
+              "y": 68.8467,
+              "y_px": 827.81
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 4,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 714.53,
+              "y": 84.0251,
+              "y_px": 768.47
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 5,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 747.49,
+              "y": 72.7731,
+              "y_px": 812.46
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 6,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 767.38,
+              "y": 70.0316,
+              "y_px": 823.18
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 7,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 805.53,
+              "y": 70.6945,
+              "y_px": 820.59
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 8,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 811.04,
+              "y": 70.2823,
+              "y_px": 822.2
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 9,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 996.5,
+              "y": 66.5287,
+              "y_px": 836.88
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 10,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1180.28,
+              "y": 135.6236,
+              "y_px": 566.74
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 11,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1192.27,
+              "y": 120.2312,
+              "y_px": 626.92
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 12,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1214.29,
+              "y": 82.2797,
+              "y_px": 775.29
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 13,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1231.24,
+              "y": 74.623,
+              "y_px": 805.23
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 14,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1259.08,
+              "y": 135.0165,
+              "y_px": 569.11
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 15,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1295.81,
+              "y": 180.7969,
+              "y_px": 390.13
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 16,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1332.55,
+              "y": 157.2215,
+              "y_px": 482.3
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 17,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1345.5,
+              "y": 132.072,
+              "y_px": 580.62
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 18,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1351.07,
+              "y": 154.8551,
+              "y_px": 491.55
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 19,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1361.44,
+              "y": 140.7775,
+              "y_px": 546.59
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 20,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1366.07,
+              "y": 135.8213,
+              "y_px": 565.97
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 21,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1389.5,
+              "y": 121.1695,
+              "y_px": 623.25
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 22,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1395.53,
+              "y": 102.5465,
+              "y_px": 696.06
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 23,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1681.56,
+              "y": 2.9215,
+              "y_px": 1085.56
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 24,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1685.24,
+              "y": 3.0182,
+              "y_px": 1085.18
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 0,
+              "point_index": 25,
+              "name": "MA",
+              "x": 1.0,
+              "x_px": 1693.22,
+              "y": 4.0038,
+              "y_px": 1081.32
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 1,
+              "point_index": 0,
+              "name": "GGA",
+              "x": 1.0,
+              "x_px": 270.5,
+              "y": 167.248,
+              "y_px": 443.1
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 1,
+              "point_index": 1,
+              "name": "GGA",
+              "x": 1.0,
+              "x_px": 274.85,
+              "y": 164.7916,
+              "y_px": 452.7
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 1,
+              "point_index": 2,
+              "name": "GGA",
+              "x": 1.0,
+              "x_px": 279.4,
+              "y": 173.6425,
+              "y_px": 418.1
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 1,
+              "point_index": 3,
+              "name": "GGA",
+              "x": 1.0,
+              "x_px": 1244.5,
+              "y": 64.2587,
+              "y_px": 845.75
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 1,
+              "point_index": 4,
+              "name": "GGA",
+              "x": 1.0,
+              "x_px": 1668.08,
+              "y": 4.7164,
+              "y_px": 1078.54
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 2,
+              "point_index": 0,
+              "name": "GGOH",
+              "x": 1.0,
+              "x_px": 275.5,
+              "y": 184.8584,
+              "y_px": 374.25
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 2,
+              "point_index": 1,
+              "name": "GGOH",
+              "x": 1.0,
+              "x_px": 308.3,
+              "y": 174.1986,
+              "y_px": 415.93
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 2,
+              "point_index": 2,
+              "name": "GGOH",
+              "x": 1.0,
+              "x_px": 1217.56,
+              "y": 35.1711,
+              "y_px": 959.47
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 2,
+              "point_index": 3,
+              "name": "GGOH",
+              "x": 1.0,
+              "x_px": 1229.21,
+              "y": 59.1695,
+              "y_px": 865.65
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          },
+          {
+            "cv": {
+              "series_index": 2,
+              "point_index": 4,
+              "name": "GGOH",
+              "x": 1.0,
+              "x_px": 1235.45,
+              "y": 51.9557,
+              "y_px": 893.85
+            },
+            "vlm": null,
+            "reason_code": "invalid_mapping",
+            "reason": "自动 VLM 本次无可配对读数。模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。 CV 标定映射无效，无法从像素恢复有效坐标"
+          }
+        ],
+        "summary": {
+          "cv_points": 36,
+          "vlm_points": 0,
+          "aligned": 0,
+          "disputed": 36,
+          "by_reason": {
+            "invalid_mapping": 36
+          }
+        }
+      },
+      "cv": {
+        "state": "failed",
+        "reason": "横轴标定斜率为零，重投影失败。数值文件中的候选点仅供复核。"
+      },
+      "vlm": {
+        "state": "failed",
+        "reason": "模型返回了 JSON 数组，提取器要求单个图表对象，未生成可用预测。"
+      }
+    }
+  }
+}

@@ -1,0 +1,526 @@
+{
+  "image": "samples/e47188_6e.jpg",
+  "size": {
+    "width": 570,
+    "height": 534
+  },
+  "axis": {
+    "x_axis": {
+      "name": "post-surgery day",
+      "unit": null,
+      "scale": "linear",
+      "range": [
+        5,
+        12
+      ]
+    },
+    "y_axis": {
+      "name": "SNR",
+      "unit": "a.u.",
+      "scale": "linear",
+      "range": [
+        3,
+        6
+      ]
+    }
+  },
+  "credit": "原图裁自图 6E",
+  "doi": "https://doi.org/10.7554/eLife.47188",
+  "license": "CC BY 4.0",
+  "runs": {
+    "assisted": {
+      "report": {
+        "chart_type": "line",
+        "source": "verification",
+        "tolerances": {
+          "x": 0.07,
+          "x_source": "calibration",
+          "y": 0.15000000000000002,
+          "y_source": "calibration"
+        },
+        "warnings": [
+          {
+            "axis": "y_axis",
+            "cv_unit": null,
+            "vlm_unit": "a.u."
+          }
+        ],
+        "sample_id": "e47188_6e",
+        "image_size": {
+          "width": 570,
+          "height": 534
+        },
+        "x_axis": {
+          "name": "post-surgery day",
+          "unit": null,
+          "scale": "linear"
+        },
+        "y_axis": {
+          "name": "SNR",
+          "unit": "a.u.",
+          "scale": "linear"
+        },
+        "series": [],
+        "aligned_points": [],
+        "disputed_points": [
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 0,
+              "name": "first implant",
+              "x": 5.031891,
+              "x_px": 88.2,
+              "y": 5.878963,
+              "y_px": 125.64,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 1,
+              "name": "first implant",
+              "x": 6.036446,
+              "x_px": 151.59,
+              "y": 5.092219,
+              "y_px": 216.27,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 2,
+              "name": "first implant",
+              "x": 10.038724,
+              "x_px": 404.17,
+              "y": 5.585014,
+              "y_px": 159.5,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 3,
+              "name": "first implant",
+              "x": 11.04328,
+              "x_px": 467.56,
+              "y": 5.066282,
+              "y_px": 219.26,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 4,
+              "name": "first implant",
+              "x": 12.047836,
+              "x_px": 530.96,
+              "y": 3.657061,
+              "y_px": 381.61,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 0,
+              "name": "re-implant",
+              "x": 5.015945,
+              "x_px": 87.19,
+              "y": 5.403458,
+              "y_px": 180.42,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 1,
+              "name": "re-implant",
+              "x": 6.020501,
+              "x_px": 150.59,
+              "y": 4.530259,
+              "y_px": 281.01,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 2,
+              "name": "re-implant",
+              "x": 7.056948,
+              "x_px": 215.99,
+              "y": 4.45245,
+              "y_px": 289.98,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 3,
+              "name": "re-implant",
+              "x": 8.045558,
+              "x_px": 278.38,
+              "y": 4.902017,
+              "y_px": 238.19,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 4,
+              "name": "re-implant",
+              "x": 9.050114,
+              "x_px": 341.78,
+              "y": 4.409222,
+              "y_px": 294.96,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          }
+        ],
+        "summary": {
+          "cv_points": 0,
+          "vlm_points": 10,
+          "aligned": 0,
+          "disputed": 10,
+          "by_reason": {
+            "series_unmatched": 10
+          }
+        }
+      },
+      "cv": {
+        "state": "empty",
+        "reason": "生成了 JSON，但没有识别出任何曲线点。"
+      },
+      "vlm": {
+        "state": "ok",
+        "reason": "已生成预测。"
+      }
+    },
+    "automatic": {
+      "report": {
+        "chart_type": "line",
+        "source": "verification",
+        "tolerances": {
+          "x": 0.07,
+          "x_source": "calibration",
+          "y": 0.15000000000000002,
+          "y_source": "calibration"
+        },
+        "warnings": [],
+        "sample_id": "e47188_6e",
+        "image_size": {
+          "width": 570,
+          "height": 534
+        },
+        "x_axis": {
+          "name": "post-surgery day",
+          "unit": null,
+          "scale": "linear"
+        },
+        "y_axis": {
+          "name": "SNR (a.u.)",
+          "unit": null,
+          "scale": "linear"
+        },
+        "series": [],
+        "aligned_points": [],
+        "disputed_points": [
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 0,
+              "name": "first implant",
+              "x": 5,
+              "x_px": 86.18,
+              "y": 5.9,
+              "y_px": 123.22,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 1,
+              "name": "first implant",
+              "x": 6,
+              "x_px": 149.29,
+              "y": 5.2,
+              "y_px": 203.86,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 2,
+              "name": "first implant",
+              "x": 7,
+              "x_px": 212.4,
+              "y": 4.8,
+              "y_px": 249.94,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 3,
+              "name": "first implant",
+              "x": 8,
+              "x_px": 275.51,
+              "y": 5.1,
+              "y_px": 215.38,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 4,
+              "name": "first implant",
+              "x": 9,
+              "x_px": 338.62,
+              "y": 5.3,
+              "y_px": 192.34,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 5,
+              "name": "first implant",
+              "x": 10,
+              "x_px": 401.72,
+              "y": 5.7,
+              "y_px": 146.26,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 6,
+              "name": "first implant",
+              "x": 11,
+              "x_px": 464.83,
+              "y": 5.3,
+              "y_px": 192.34,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 0,
+              "point_index": 7,
+              "name": "first implant",
+              "x": 12,
+              "x_px": 527.94,
+              "y": 3.8,
+              "y_px": 365.14,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 0,
+              "name": "re-implant",
+              "x": 5,
+              "x_px": 86.18,
+              "y": 5.9,
+              "y_px": 123.22,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 1,
+              "name": "re-implant",
+              "x": 6,
+              "x_px": 149.29,
+              "y": 5.2,
+              "y_px": 203.86,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 2,
+              "name": "re-implant",
+              "x": 7,
+              "x_px": 212.4,
+              "y": 4.8,
+              "y_px": 249.94,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 3,
+              "name": "re-implant",
+              "x": 8,
+              "x_px": 275.51,
+              "y": 5.1,
+              "y_px": 215.38,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 4,
+              "name": "re-implant",
+              "x": 9,
+              "x_px": 338.62,
+              "y": 5.3,
+              "y_px": 192.34,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 5,
+              "name": "re-implant",
+              "x": 10,
+              "x_px": 401.72,
+              "y": 5.7,
+              "y_px": 146.26,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 6,
+              "name": "re-implant",
+              "x": 11,
+              "x_px": 464.83,
+              "y": 5.3,
+              "y_px": 192.34,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          },
+          {
+            "cv": null,
+            "vlm": {
+              "series_index": 1,
+              "point_index": 7,
+              "name": "re-implant",
+              "x": 12,
+              "x_px": 527.94,
+              "y": 3.8,
+              "y_px": 365.14,
+              "projected": true
+            },
+            "reason_code": "series_unmatched",
+            "reason": "CV 本次无可配对读数。生成了 JSON，但没有识别出任何曲线点。"
+          }
+        ],
+        "summary": {
+          "cv_points": 0,
+          "vlm_points": 16,
+          "aligned": 0,
+          "disputed": 16,
+          "by_reason": {
+            "series_unmatched": 16
+          }
+        }
+      },
+      "cv": {
+        "state": "empty",
+        "reason": "生成了 JSON，但没有识别出任何曲线点。"
+      },
+      "vlm": {
+        "state": "ok",
+        "reason": "已生成预测。"
+      }
+    }
+  }
+}
