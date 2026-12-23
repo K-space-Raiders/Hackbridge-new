@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Graph2Sci · Hill 5B</title>
+  <title>Graph2Sci · 论文图表核验</title>
   <link rel="stylesheet" href="styles.css">
   <script src="demo.js" defer></script>
 </head>
@@ -13,20 +13,31 @@
       <div>
         <p class="brand">Graph2Sci</p>
         <h1>科研图表核验</h1>
-        <p class="subtitle">Hill 等，eLife 2019 · 图 5B</p>
+        <p class="subtitle" id="sample-title"></p>
       </div>
       <dl class="metrics">
         <div><dt>两路对齐</dt><dd id="aligned-count">—</dd></div>
         <div><dt>待复核</dt><dd id="disputed-count">—</dd></div>
       </dl>
     </header>
+    <div class="controls">
+      <label>论文样本 <select id="sample-select" disabled></select></label>
+      <label>VLM 模式
+        <select id="mode-select">
+          <option value="assisted">人工辅助标定</option>
+          <option value="automatic">自动读图</option>
+        </select>
+      </label>
+    </div>
+    <p id="loading" role="status">正在读取样本…</p>
+    <div class="path-statuses" id="path-statuses" aria-live="polite" hidden></div>
     <p id="error" class="error" role="alert" hidden></p>
     <div class="workspace" id="workspace" hidden>
       <section class="evidence" aria-label="图表证据">
         <article class="panel">
           <div class="panel-title"><h2>论文原图</h2><p>点击图中标记查看读数</p></div>
           <div class="source-frame" id="source-frame">
-            <img src="chart.png" width="472" height="368" alt="Hill 等论文图 5B，电流与放电次数的双曲线图">
+            <img id="source-image" alt="论文原图">
             <div id="markers" class="markers"></div>
           </div>
           <div class="legend" aria-label="标记图例">
@@ -37,8 +48,9 @@
         </article>
         <article class="panel">
           <div class="panel-title"><h2>恢复曲线</h2><p>仅绘制两路对齐点</p></div>
-          <canvas id="recovered" role="img" aria-label="按电流绘制通过核验的 Gfap Smo CKO 放电次数。通过记录列表可读取每个点。"></canvas>
-          <div class="legend"><span><i class="dot aligned"></i><span id="recovered-series"></span></span></div>
+          <canvas id="recovered" role="img" aria-label="恢复曲线。可通过核验记录列表读取每个点。"></canvas>
+          <p id="empty-curve" class="empty-state" hidden>本次没有两路对齐点。可在核验记录中查看单路读数和分歧原因。</p>
+          <div class="legend" id="recovered-series"></div>
         </article>
       </section>
       <section class="panel inspection" aria-labelledby="inspect-title">
@@ -51,7 +63,7 @@
         <ul id="records" class="records" aria-label="读数记录"></ul>
       </section>
     </div>
-    <footer>原图裁自 Hill 等的图 5B。<a href="https://doi.org/10.7554/eLife.45545">论文</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+    <footer id="credit"></footer>
   </main>
 </body>
 </html>
