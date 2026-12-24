@@ -7,7 +7,7 @@ from pathlib import Path
 from statistics import mean
 import sys
 
-from .extract import DEFAULT_MODEL, load_predictor, parse_prediction
+from .extract import DEFAULT_MODEL, PROMPT_STYLES, load_predictor, parse_prediction
 from .scoring import COUNT_FIELDS, read_tolerances, score_tolerant
 
 
@@ -79,7 +79,7 @@ def main():
     parser.add_argument("output", type=Path, help="New output directory")
     parser.add_argument("--model", default=DEFAULT_MODEL, help="Model ID or local directory")
     parser.add_argument("--max-tokens", type=int, default=1024)
-    parser.add_argument("--prompt-style", choices=("baseline", "markers"), default="baseline")
+    parser.add_argument("--prompt-style", choices=PROMPT_STYLES, default="baseline")
     parser.add_argument("--min-image-side", type=int, default=0, help="Upscale small images to this short side")
     parser.add_argument("--calibrations", type=Path, help="Directory of per-image <case>.json calibrations")
     parser.add_argument("--predictions", type=Path, help="Score existing <case>.json files")

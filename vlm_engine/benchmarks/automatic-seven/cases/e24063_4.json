@@ -1,0 +1,245 @@
+{
+  "before": {
+    "prediction": null,
+    "raw_reply": "```json\n[\n\t{\"chart_type\": \"line\", \"x_axis\": {\"name\": \"Sample Time (d)\", \"unit\": \"d\", \"scale\": \"linear\"}, \"y_axis\": {\"name\": \"Concentration (pg/female/hr)\", \"unit\": \"pg/female/hr\", \"scale\": \"linear\"}, \"series\": [{\"name\": \"MA\", \"points\": [{\"x\": 0, \"y\": 155}]}]}\n]\n```",
+    "error": "chart must contain chart_type, series, x_axis, y_axis",
+    "point_details": {
+      "expected": [
+        {
+          "series": "MA",
+          "expected": {
+            "x": 0,
+            "y": 155.49999986728628
+          },
+          "status": "missing"
+        },
+        {
+          "series": "MA",
+          "expected": {
+            "x": 1,
+            "y": 119.62499984449025
+          },
+          "status": "missing"
+        },
+        {
+          "series": "MA",
+          "expected": {
+            "x": 2,
+            "y": 76.93749984347458
+          },
+          "status": "missing"
+        },
+        {
+          "series": "MA",
+          "expected": {
+            "x": 3,
+            "y": 6.9507796790061445
+          },
+          "status": "missing"
+        },
+        {
+          "series": "GGA",
+          "expected": {
+            "x": 0,
+            "y": 178.74999996576253
+          },
+          "status": "missing"
+        },
+        {
+          "series": "GGA",
+          "expected": {
+            "x": 1,
+            "y": 82.31249997766042
+          },
+          "status": "missing"
+        },
+        {
+          "series": "GGA",
+          "expected": {
+            "x": 2,
+            "y": 19.374999964058983
+          },
+          "status": "missing"
+        },
+        {
+          "series": "GGA",
+          "expected": {
+            "x": 3,
+            "y": 0.8622131898717672
+          },
+          "status": "missing"
+        },
+        {
+          "series": "GGOH",
+          "expected": {
+            "x": 0,
+            "y": 0.0
+          },
+          "status": "missing"
+        },
+        {
+          "series": "GGOH",
+          "expected": {
+            "x": 1,
+            "y": 56.83169573377813
+          },
+          "status": "missing"
+        },
+        {
+          "series": "GGOH",
+          "expected": {
+            "x": 2,
+            "y": 77.68471006844999
+          },
+          "status": "missing"
+        },
+        {
+          "series": "GGOH",
+          "expected": {
+            "x": 3,
+            "y": 6.263201091970777
+          },
+          "status": "missing"
+        }
+      ],
+      "unmatched_predictions": []
+    }
+  },
+  "after": {
+    "prediction": {
+      "chart_type": "line",
+      "x_axis": {
+        "name": "Sample Time",
+        "unit": "d",
+        "scale": "linear"
+      },
+      "y_axis": {
+        "name": "Concentration",
+        "unit": "pg/female/hr",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "MA",
+          "points": [
+            {
+              "x": 0,
+              "y": 155
+            }
+          ]
+        }
+      ]
+    },
+    "raw_reply": "{\"chart_type\": \"line\", \"x_axis\": {\"name\": \"Sample Time\", \"unit\": \"d\", \"scale\": \"linear\"}, \"y_axis\": {\"name\": \"Concentration\", \"unit\": \"pg/female/hr\", \"scale\": \"linear\"}, \"series\": [{\"name\": \"MA\", \"points\": [{\"x\": 0, \"y\": 155}]}], \"layout_reply\": \"```json\\n{\\n  \\\"x_axis\\\": {\\n    \\\"name\\\": \\\"Sample Time (d)\\\",\\n    \\\"unit\\\": null,\\n    \\\"ticks\\\": []\\n  },\\n  \\\"y_axis\\\": {\\n    \\\"name\\\": null,\\n    \\\"unit\\\": null,\\n    \\\"ticks\\\": []\\n  },\\n  \\\"legend\\\": [\\n    \\\"MA\\\",\\n    \\\"GGA\\\",\\n    \\\"GGOH\\\"\\n  ]\\n}\\n```\", \"point_reply\": \"```json\\n[\\n\\t{\\\"chart_type\\\": \\\"line\\\", \\\"x_axis\\\": {\\\"name\\\": \\\"Sample Time (d)\\\", \\\"unit\\\": \\\"d\\\", \\\"scale\\\": \\\"linear\\\"}, \\\"y_axis\\\": {\\\"name\\\": \\\"Concentration (pg/female/hr)\\\", \\\"unit\\\": \\\"pg/female/hr\\\", \\\"scale\\\": \\\"linear\\\"}, \\\"series\\\": [{\\\"name\\\": \\\"MA\\\", \\\"points\\\": [{\\\"x\\\": 0, \\\"y\\\": 155}]}]}\\n]\\n```\"}",
+    "error": null,
+    "point_details": {
+      "expected": [
+        {
+          "series": "MA",
+          "expected": {
+            "x": 0,
+            "y": 155.49999986728628
+          },
+          "status": "within_tolerance",
+          "predicted": {
+            "x": 0,
+            "y": 155
+          },
+          "delta": {
+            "x": 0,
+            "y": -0.4999998672862773
+          }
+        },
+        {
+          "series": "MA",
+          "expected": {
+            "x": 1,
+            "y": 119.62499984449025
+          },
+          "status": "missing"
+        },
+        {
+          "series": "MA",
+          "expected": {
+            "x": 2,
+            "y": 76.93749984347458
+          },
+          "status": "missing"
+        },
+        {
+          "series": "MA",
+          "expected": {
+            "x": 3,
+            "y": 6.9507796790061445
+          },
+          "status": "missing"
+        },
+        {
+          "series": "GGA",
+          "expected": {
+            "x": 0,
+            "y": 178.74999996576253
+          },
+          "status": "missing"
+        },
+        {
+          "series": "GGA",
+          "expected": {
+            "x": 1,
+            "y": 82.31249997766042
+          },
+          "status": "missing"
+        },
+        {
+          "series": "GGA",
+          "expected": {
+            "x": 2,
+            "y": 19.374999964058983
+          },
+          "status": "missing"
+        },
+        {
+          "series": "GGA",
+          "expected": {
+            "x": 3,
+            "y": 0.8622131898717672
+          },
+          "status": "missing"
+        },
+        {
+          "series": "GGOH",
+          "expected": {
+            "x": 0,
+            "y": 0.0
+          },
+          "status": "missing"
+        },
+        {
+          "series": "GGOH",
+          "expected": {
+            "x": 1,
+            "y": 56.83169573377813
+          },
+          "status": "missing"
+        },
+        {
+          "series": "GGOH",
+          "expected": {
+            "x": 2,
+            "y": 77.68471006844999
+          },
+          "status": "missing"
+        },
+        {
+          "series": "GGOH",
+          "expected": {
+            "x": 3,
+            "y": 6.263201091970777
+          },
+          "status": "missing"
+        }
+      ],
+      "unmatched_predictions": []
+    }
+  }
+}
