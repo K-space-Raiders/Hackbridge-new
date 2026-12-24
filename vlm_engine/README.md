@@ -65,6 +65,8 @@ python -m vlm_engine.evaluate "$suite_dir/samples" "$suite_dir/upscaled" --min-i
 
 没有人工标定时，可用 `--prompt-style markers` 启用实验提示词。它要求识别标记中心、忽略刻度与误差条，以及把同一个符号旁的折行图例读成一个名称。该选项适用于单图和批量推理。
 
+`--prompt-style staged` 是另一种自动模式。第一次模型调用读取轴标题、单位、刻度和按符号归组的图例，第二次根据原图和初读结果估计可见标记的坐标。它不需要人工标定文件。参见 [七图复测](benchmarks/automatic-seven/README.md)，默认提示词不变。
+
 需要更高精度时，传入从原图标注的几何信息。模型逐条读取裁出的图例文字，像素算法只在绘图区寻找标记中心，再通过两个或更多线性刻度锚点换算坐标。标定时只参考图像中的绘图区、刻度与图例。
 
 ```bash

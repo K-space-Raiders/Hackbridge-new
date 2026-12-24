@@ -1,0 +1,580 @@
+{
+  "before": {
+    "prediction": {
+      "chart_type": "line",
+      "x_axis": {
+        "name": "post-surgery day",
+        "unit": null,
+        "scale": "linear"
+      },
+      "y_axis": {
+        "name": "SNR (a.u.)",
+        "unit": null,
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "first implant",
+          "points": [
+            {
+              "x": 5,
+              "y": 5.9
+            },
+            {
+              "x": 6,
+              "y": 5.2
+            },
+            {
+              "x": 7,
+              "y": 4.8
+            },
+            {
+              "x": 8,
+              "y": 5.1
+            },
+            {
+              "x": 9,
+              "y": 5.3
+            },
+            {
+              "x": 10,
+              "y": 5.7
+            },
+            {
+              "x": 11,
+              "y": 5.3
+            },
+            {
+              "x": 12,
+              "y": 3.8
+            }
+          ]
+        },
+        {
+          "name": "re-implant",
+          "points": [
+            {
+              "x": 5,
+              "y": 5.9
+            },
+            {
+              "x": 6,
+              "y": 5.2
+            },
+            {
+              "x": 7,
+              "y": 4.8
+            },
+            {
+              "x": 8,
+              "y": 5.1
+            },
+            {
+              "x": 9,
+              "y": 5.3
+            },
+            {
+              "x": 10,
+              "y": 5.7
+            },
+            {
+              "x": 11,
+              "y": 5.3
+            },
+            {
+              "x": 12,
+              "y": 3.8
+            }
+          ]
+        }
+      ]
+    },
+    "raw_reply": "```json\n{\n  \"chart_type\": \"line\",\n  \"x_axis\": {\n    \"name\": \"post-surgery day\",\n    \"unit\": null,\n    \"scale\": \"linear\"\n  },\n  \"y_axis\": {\n    \"name\": \"SNR (a.u.)\",\n    \"unit\": null,\n    \"scale\": \"linear\"\n  },\n  \"series\": [\n    {\n      \"name\": \"first implant\",\n      \"points\": [\n        {\n          \"x\": 5,\n          \"y\": 5.9\n        },\n        {\n          \"x\": 6,\n          \"y\": 5.2\n        },\n        {\n          \"x\": 7,\n          \"y\": 4.8\n        },\n        {\n          \"x\": 8,\n          \"y\": 5.1\n        },\n        {\n          \"x\": 9,\n          \"y\": 5.3\n        },\n        {\n          \"x\": 10,\n          \"y\": 5.7\n        },\n        {\n          \"x\": 11,\n          \"y\": 5.3\n        },\n        {\n          \"x\": 12,\n          \"y\": 3.8\n        }\n      ]\n    },\n    {\n      \"name\": \"re-implant\",\n      \"points\": [\n        {\n          \"x\": 5,\n          \"y\": 5.9\n        },\n        {\n          \"x\": 6,\n          \"y\": 5.2\n        },\n        {\n          \"x\": 7,\n          \"y\": 4.8\n        },\n        {\n          \"x\": 8,\n          \"y\": 5.1\n        },\n        {\n          \"x\": 9,\n          \"y\": 5.3\n        },\n        {\n          \"x\": 10,\n          \"y\": 5.7\n        },\n        {\n          \"x\": 11,\n          \"y\": 5.3\n        },\n        {\n          \"x\": 12,\n          \"y\": 3.8\n        }\n      ]\n    }\n  ]\n}\n```",
+    "error": null,
+    "point_details": {
+      "expected": [
+        {
+          "series": "first implant",
+          "expected": {
+            "x": 5,
+            "y": 5.8691
+          },
+          "status": "within_tolerance",
+          "predicted": {
+            "x": 5,
+            "y": 5.9
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.030899999999999928
+          }
+        },
+        {
+          "series": "first implant",
+          "expected": {
+            "x": 6,
+            "y": 5.0848
+          },
+          "status": "within_tolerance",
+          "predicted": {
+            "x": 6,
+            "y": 5.2
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.11519999999999975
+          }
+        },
+        {
+          "series": "first implant",
+          "expected": {
+            "x": 10,
+            "y": 5.5767
+          },
+          "status": "within_tolerance",
+          "predicted": {
+            "x": 10,
+            "y": 5.7
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.12330000000000041
+          }
+        },
+        {
+          "series": "first implant",
+          "expected": {
+            "x": 11,
+            "y": 5.06
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 11,
+            "y": 5.3
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.2400000000000002
+          }
+        },
+        {
+          "series": "first implant",
+          "expected": {
+            "x": 12,
+            "y": 3.6551
+          },
+          "status": "within_tolerance",
+          "predicted": {
+            "x": 12,
+            "y": 3.8
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.1448999999999998
+          }
+        },
+        {
+          "series": "re-implant",
+          "expected": {
+            "x": 5,
+            "y": 5.4003
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 5,
+            "y": 5.9
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.4997000000000007
+          }
+        },
+        {
+          "series": "re-implant",
+          "expected": {
+            "x": 6,
+            "y": 4.52
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 6,
+            "y": 5.2
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.6800000000000006
+          }
+        },
+        {
+          "series": "re-implant",
+          "expected": {
+            "x": 7,
+            "y": 4.4478
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 7,
+            "y": 4.8
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.35219999999999985
+          }
+        },
+        {
+          "series": "re-implant",
+          "expected": {
+            "x": 8,
+            "y": 4.901
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 8,
+            "y": 5.1
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.19899999999999984
+          }
+        },
+        {
+          "series": "re-implant",
+          "expected": {
+            "x": 9,
+            "y": 4.399
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 9,
+            "y": 5.3
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.9009999999999998
+          }
+        }
+      ],
+      "unmatched_predictions": [
+        {
+          "series": "first implant",
+          "x": 7,
+          "y": 4.8
+        },
+        {
+          "series": "first implant",
+          "x": 8,
+          "y": 5.1
+        },
+        {
+          "series": "first implant",
+          "x": 9,
+          "y": 5.3
+        },
+        {
+          "series": "re-implant",
+          "x": 10,
+          "y": 5.7
+        },
+        {
+          "series": "re-implant",
+          "x": 11,
+          "y": 5.3
+        },
+        {
+          "series": "re-implant",
+          "x": 12,
+          "y": 3.8
+        }
+      ]
+    }
+  },
+  "after": {
+    "prediction": {
+      "chart_type": "line",
+      "x_axis": {
+        "name": "post-surgery day",
+        "unit": null,
+        "scale": "linear"
+      },
+      "y_axis": {
+        "name": "SNR",
+        "unit": "a.u.",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "first implant",
+          "points": [
+            {
+              "x": 5,
+              "y": 5.9
+            },
+            {
+              "x": 6,
+              "y": 5.2
+            },
+            {
+              "x": 7,
+              "y": 4.8
+            },
+            {
+              "x": 8,
+              "y": 5.1
+            },
+            {
+              "x": 9,
+              "y": 5.3
+            },
+            {
+              "x": 10,
+              "y": 5.7
+            },
+            {
+              "x": 11,
+              "y": 5.5
+            },
+            {
+              "x": 12,
+              "y": 3.8
+            }
+          ]
+        },
+        {
+          "name": "re-implant",
+          "points": [
+            {
+              "x": 5,
+              "y": 5.9
+            },
+            {
+              "x": 6,
+              "y": 5.2
+            },
+            {
+              "x": 7,
+              "y": 4.8
+            },
+            {
+              "x": 8,
+              "y": 5.1
+            },
+            {
+              "x": 9,
+              "y": 5.3
+            },
+            {
+              "x": 10,
+              "y": 5.7
+            },
+            {
+              "x": 11,
+              "y": 5.5
+            },
+            {
+              "x": 12,
+              "y": 3.8
+            }
+          ]
+        }
+      ]
+    },
+    "raw_reply": "{\"chart_type\": \"line\", \"x_axis\": {\"name\": \"post-surgery day\", \"unit\": null, \"scale\": \"linear\"}, \"y_axis\": {\"name\": \"SNR (a.u.)\", \"unit\": null, \"scale\": \"linear\"}, \"series\": [{\"name\": \"first implant\", \"points\": [{\"x\": 5, \"y\": 5.9}, {\"x\": 6, \"y\": 5.2}, {\"x\": 7, \"y\": 4.8}, {\"x\": 8, \"y\": 5.1}, {\"x\": 9, \"y\": 5.3}, {\"x\": 10, \"y\": 5.7}, {\"x\": 11, \"y\": 5.5}, {\"x\": 12, \"y\": 3.8}]}, {\"name\": \"re-implant\", \"points\": [{\"x\": 5, \"y\": 5.9}, {\"x\": 6, \"y\": 5.2}, {\"x\": 7, \"y\": 4.8}, {\"x\": 8, \"y\": 5.1}, {\"x\": 9, \"y\": 5.3}, {\"x\": 10, \"y\": 5.7}, {\"x\": 11, \"y\": 5.5}, {\"x\": 12, \"y\": 3.8}]}], \"layout_reply\": \"```json\\n{\\n  \\\"x_axis\\\": {\\n    \\\"name\\\": \\\"post-surgery day\\\",\\n    \\\"unit\\\": null,\\n    \\\"ticks\\\": []\\n  },\\n  \\\"y_axis\\\": {\\n    \\\"name\\\": \\\"SNR (a.u.)\\\",\\n    \\\"unit\\\": null,\\n    \\\"ticks\\\": []\\n  },\\n  \\\"legend\\\": [\\n    \\\"first implant\\\",\\n    \\\"re-implant\\\"\\n  ]\\n}\\n```\", \"point_reply\": \"```json\\n{\\n  \\\"chart_type\\\": \\\"line\\\",\\n  \\\"x_axis\\\": {\\n    \\\"name\\\": \\\"post-surgery day\\\",\\n    \\\"unit\\\": null,\\n    \\\"scale\\\": \\\"linear\\\"\\n  },\\n  \\\"y_axis\\\": {\\n    \\\"name\\\": \\\"SNR (a.u.)\\\",\\n    \\\"unit\\\": null,\\n    \\\"scale\\\": \\\"linear\\\"\\n  },\\n  \\\"series\\\": [\\n    {\\n      \\\"name\\\": \\\"first implant\\\",\\n      \\\"points\\\": [\\n        {\\\"x\\\": 5, \\\"y\\\": 5.9},\\n        {\\\"x\\\": 6, \\\"y\\\": 5.2},\\n        {\\\"x\\\": 7, \\\"y\\\": 4.8},\\n        {\\\"x\\\": 8, \\\"y\\\": 5.1},\\n        {\\\"x\\\": 9, \\\"y\\\": 5.3},\\n        {\\\"x\\\": 10, \\\"y\\\": 5.7},\\n        {\\\"x\\\": 11, \\\"y\\\": 5.5},\\n        {\\\"x\\\": 12, \\\"y\\\": 3.8}\\n      ]\\n    },\\n    {\\n      \\\"name\\\": \\\"re-implant\\\",\\n      \\\"points\\\": [\\n        {\\\"x\\\": 5, \\\"y\\\": 5.9},\\n        {\\\"x\\\": 6, \\\"y\\\": 5.2},\\n        {\\\"x\\\": 7, \\\"y\\\": 4.8},\\n        {\\\"x\\\": 8, \\\"y\\\": 5.1},\\n        {\\\"x\\\": 9, \\\"y\\\": 5.3},\\n        {\\\"x\\\": 10, \\\"y\\\": 5.7},\\n        {\\\"x\\\": 11, \\\"y\\\": 5.5},\\n        {\\\"x\\\": 12, \\\"y\\\": 3.8}\\n      ]\\n    }\\n  ]\\n}\\n```\"}",
+    "error": null,
+    "point_details": {
+      "expected": [
+        {
+          "series": "first implant",
+          "expected": {
+            "x": 5,
+            "y": 5.8691
+          },
+          "status": "within_tolerance",
+          "predicted": {
+            "x": 5,
+            "y": 5.9
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.030899999999999928
+          }
+        },
+        {
+          "series": "first implant",
+          "expected": {
+            "x": 6,
+            "y": 5.0848
+          },
+          "status": "within_tolerance",
+          "predicted": {
+            "x": 6,
+            "y": 5.2
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.11519999999999975
+          }
+        },
+        {
+          "series": "first implant",
+          "expected": {
+            "x": 10,
+            "y": 5.5767
+          },
+          "status": "within_tolerance",
+          "predicted": {
+            "x": 10,
+            "y": 5.7
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.12330000000000041
+          }
+        },
+        {
+          "series": "first implant",
+          "expected": {
+            "x": 11,
+            "y": 5.06
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 11,
+            "y": 5.5
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.4400000000000004
+          }
+        },
+        {
+          "series": "first implant",
+          "expected": {
+            "x": 12,
+            "y": 3.6551
+          },
+          "status": "within_tolerance",
+          "predicted": {
+            "x": 12,
+            "y": 3.8
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.1448999999999998
+          }
+        },
+        {
+          "series": "re-implant",
+          "expected": {
+            "x": 5,
+            "y": 5.4003
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 5,
+            "y": 5.9
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.4997000000000007
+          }
+        },
+        {
+          "series": "re-implant",
+          "expected": {
+            "x": 6,
+            "y": 4.52
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 6,
+            "y": 5.2
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.6800000000000006
+          }
+        },
+        {
+          "series": "re-implant",
+          "expected": {
+            "x": 7,
+            "y": 4.4478
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 7,
+            "y": 4.8
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.35219999999999985
+          }
+        },
+        {
+          "series": "re-implant",
+          "expected": {
+            "x": 8,
+            "y": 4.901
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 8,
+            "y": 5.1
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.19899999999999984
+          }
+        },
+        {
+          "series": "re-implant",
+          "expected": {
+            "x": 9,
+            "y": 4.399
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 9,
+            "y": 5.3
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.9009999999999998
+          }
+        }
+      ],
+      "unmatched_predictions": [
+        {
+          "series": "first implant",
+          "x": 7,
+          "y": 4.8
+        },
+        {
+          "series": "first implant",
+          "x": 8,
+          "y": 5.1
+        },
+        {
+          "series": "first implant",
+          "x": 9,
+          "y": 5.3
+        },
+        {
+          "series": "re-implant",
+          "x": 10,
+          "y": 5.7
+        },
+        {
+          "series": "re-implant",
+          "x": 11,
+          "y": 5.5
+        },
+        {
+          "series": "re-implant",
+          "x": 12,
+          "y": 3.8
+        }
+      ]
+    }
+  }
+}

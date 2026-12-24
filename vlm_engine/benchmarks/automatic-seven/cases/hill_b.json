@@ -1,0 +1,858 @@
+{
+  "before": {
+    "prediction": {
+      "chart_type": "line",
+      "x_axis": {
+        "name": "Injecteded current",
+        "unit": "pA",
+        "scale": "linear"
+      },
+      "y_axis": {
+        "name": "Spikes",
+        "unit": null,
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "WT",
+          "points": [
+            {
+              "x": 100,
+              "y": 30
+            },
+            {
+              "x": 200,
+              "y": 40
+            },
+            {
+              "x": 300,
+              "y": 50
+            },
+            {
+              "x": 400,
+              "y": 60
+            },
+            {
+              "x": 500,
+              "y": 70
+            },
+            {
+              "x": 600,
+              "y": 65
+            }
+          ]
+        },
+        {
+          "name": "Gfap",
+          "points": [
+            {
+              "x": 100,
+              "y": 15
+            },
+            {
+              "x": 200,
+              "y": 30
+            },
+            {
+              "x": 300,
+              "y": 45
+            },
+            {
+              "x": 400,
+              "y": 60
+            },
+            {
+              "x": 500,
+              "y": 75
+            },
+            {
+              "x": 600,
+              "y": 80
+            }
+          ]
+        },
+        {
+          "name": "Smo CKO",
+          "points": [
+            {
+              "x": 100,
+              "y": 10
+            },
+            {
+              "x": 200,
+              "y": 20
+            },
+            {
+              "x": 300,
+              "y": 30
+            },
+            {
+              "x": 400,
+              "y": 40
+            },
+            {
+              "x": 500,
+              "y": 50
+            },
+            {
+              "x": 600,
+              "y": 60
+            }
+          ]
+        }
+      ]
+    },
+    "raw_reply": "```json\n{\n  \"chart_type\": \"line\",\n  \"x_axis\": {\n    \"name\": \"Injecteded current\",\n    \"unit\": \"pA\",\n    \"scale\": \"linear\"\n  },\n  \"y_axis\": {\n    \"name\": \"Spikes\",\n    \"unit\": null,\n    \"scale\": \"linear\"\n  },\n  \"series\": [\n    {\n      \"name\": \"WT\",\n      \"points\": [\n        {\n          \"x\": 100,\n          \"y\": 30\n        },\n        {\n          \"x\": 200,\n          \"y\": 40\n        },\n        {\n          \"x\": 300,\n          \"y\": 50\n        },\n        {\n          \"x\": 400,\n          \"y\": 60\n        },\n        {\n          \"x\": 500,\n          \"y\": 70\n        },\n        {\n          \"x\": 600,\n          \"y\": 65\n        }\n      ]\n    },\n    {\n      \"name\": \"Gfap\",\n      \"points\": [\n        {\n          \"x\": 100,\n          \"y\": 15\n        },\n        {\n          \"x\": 200,\n          \"y\": 30\n        },\n        {\n          \"x\": 300,\n          \"y\": 45\n        },\n        {\n          \"x\": 400,\n          \"y\": 60\n        },\n        {\n          \"x\": 500,\n          \"y\": 75\n        },\n        {\n          \"x\": 600,\n          \"y\": 80\n        }\n      ]\n    },\n    {\n      \"name\": \"Smo CKO\",\n      \"points\": [\n        {\n          \"x\": 100,\n          \"y\": 10\n        },\n        {\n          \"x\": 200,\n          \"y\": 20\n        },\n        {\n          \"x\": 300,\n          \"y\": 30\n        },\n        {\n          \"x\": 400,\n          \"y\": 40\n        },\n        {\n          \"x\": 500,\n          \"y\": 50\n        },\n        {\n          \"x\": 600,\n          \"y\": 60\n        }\n      ]\n    }\n  ]\n}\n```",
+    "error": null,
+    "point_details": {
+      "expected": [
+        {
+          "series": "WT",
+          "expected": {
+            "x": 50,
+            "y": 0.18181818181818182
+          },
+          "status": "missing"
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 100,
+            "y": 3.8181818181818183
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 100,
+            "y": 30
+          },
+          "delta": {
+            "x": 0,
+            "y": 26.18181818181818
+          }
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 150,
+            "y": 9.363636363636363
+          },
+          "status": "missing"
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 200,
+            "y": 16.454545454545453
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 200,
+            "y": 40
+          },
+          "delta": {
+            "x": 0,
+            "y": 23.545454545454547
+          }
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 250,
+            "y": 23.181818181818183
+          },
+          "status": "missing"
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 300,
+            "y": 30.0
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 300,
+            "y": 50
+          },
+          "delta": {
+            "x": 0,
+            "y": 20.0
+          }
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 350,
+            "y": 32.90909090909091
+          },
+          "status": "missing"
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 400,
+            "y": 35.09090909090909
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 400,
+            "y": 60
+          },
+          "delta": {
+            "x": 0,
+            "y": 24.909090909090907
+          }
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 450,
+            "y": 35.90909090909091
+          },
+          "status": "missing"
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 500,
+            "y": 37.18181818181818
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 500,
+            "y": 70
+          },
+          "delta": {
+            "x": 0,
+            "y": 32.81818181818182
+          }
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 550,
+            "y": 35.45454545454545
+          },
+          "status": "missing"
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 600,
+            "y": 32.0
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 600,
+            "y": 65
+          },
+          "delta": {
+            "x": 0,
+            "y": 33.0
+          }
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 650,
+            "y": 34.27272727272727
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 50,
+            "y": 2.857142857142857
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 100,
+            "y": 7.428571428571429
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 150,
+            "y": 20.428571428571427
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 200,
+            "y": 29.571428571428573
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 250,
+            "y": 38.42857142857143
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 300,
+            "y": 45.57142857142857
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 350,
+            "y": 51.57142857142857
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 400,
+            "y": 57.0
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 450,
+            "y": 61.0
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 500,
+            "y": 63.714285714285715
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 550,
+            "y": 66.14285714285714
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 600,
+            "y": 67.85714285714286
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 650,
+            "y": 64.71428571428571
+          },
+          "status": "missing"
+        }
+      ],
+      "unmatched_predictions": [
+        {
+          "series": "Gfap",
+          "x": 100,
+          "y": 15
+        },
+        {
+          "series": "Gfap",
+          "x": 200,
+          "y": 30
+        },
+        {
+          "series": "Gfap",
+          "x": 300,
+          "y": 45
+        },
+        {
+          "series": "Gfap",
+          "x": 400,
+          "y": 60
+        },
+        {
+          "series": "Gfap",
+          "x": 500,
+          "y": 75
+        },
+        {
+          "series": "Gfap",
+          "x": 600,
+          "y": 80
+        },
+        {
+          "series": "Smo CKO",
+          "x": 100,
+          "y": 10
+        },
+        {
+          "series": "Smo CKO",
+          "x": 200,
+          "y": 20
+        },
+        {
+          "series": "Smo CKO",
+          "x": 300,
+          "y": 30
+        },
+        {
+          "series": "Smo CKO",
+          "x": 400,
+          "y": 40
+        },
+        {
+          "series": "Smo CKO",
+          "x": 500,
+          "y": 50
+        },
+        {
+          "series": "Smo CKO",
+          "x": 600,
+          "y": 60
+        }
+      ]
+    }
+  },
+  "after": {
+    "prediction": {
+      "chart_type": "line",
+      "x_axis": {
+        "name": "Injecteded current",
+        "unit": "pA",
+        "scale": "linear"
+      },
+      "y_axis": {
+        "name": "Spikes",
+        "unit": "spikes",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "WT",
+          "points": [
+            {
+              "x": 100,
+              "y": 30
+            },
+            {
+              "x": 200,
+              "y": 40
+            },
+            {
+              "x": 300,
+              "y": 50
+            },
+            {
+              "x": 400,
+              "y": 60
+            },
+            {
+              "x": 500,
+              "y": 70
+            },
+            {
+              "x": 600,
+              "y": 80
+            }
+          ]
+        },
+        {
+          "name": "Gfap",
+          "points": [
+            {
+              "x": 100,
+              "y": 10
+            },
+            {
+              "x": 200,
+              "y": 20
+            },
+            {
+              "x": 300,
+              "y": 30
+            },
+            {
+              "x": 400,
+              "y": 40
+            },
+            {
+              "x": 500,
+              "y": 50
+            },
+            {
+              "x": 600,
+              "y": 60
+            }
+          ]
+        },
+        {
+          "name": "Smo CKO",
+          "points": [
+            {
+              "x": 100,
+              "y": 15
+            },
+            {
+              "x": 200,
+              "y": 25
+            },
+            {
+              "x": 300,
+              "y": 35
+            },
+            {
+              "x": 400,
+              "y": 45
+            },
+            {
+              "x": 500,
+              "y": 55
+            },
+            {
+              "x": 600,
+              "y": 65
+            }
+          ]
+        }
+      ]
+    },
+    "raw_reply": "{\"chart_type\": \"line\", \"x_axis\": {\"name\": \"Injecteded current (pA)\", \"unit\": \"pA\", \"scale\": \"linear\"}, \"y_axis\": {\"name\": \"Spikes\", \"unit\": \"spikes\", \"scale\": \"linear\"}, \"series\": [{\"name\": \"WT\", \"points\": [{\"x\": 100, \"y\": 30}, {\"x\": 200, \"y\": 40}, {\"x\": 300, \"y\": 50}, {\"x\": 400, \"y\": 60}, {\"x\": 500, \"y\": 70}, {\"x\": 600, \"y\": 80}]}, {\"name\": \"Gfap\", \"points\": [{\"x\": 100, \"y\": 10}, {\"x\": 200, \"y\": 20}, {\"x\": 300, \"y\": 30}, {\"x\": 400, \"y\": 40}, {\"x\": 500, \"y\": 50}, {\"x\": 600, \"y\": 60}]}, {\"name\": \"Smo CKO\", \"points\": [{\"x\": 100, \"y\": 15}, {\"x\": 200, \"y\": 25}, {\"x\": 300, \"y\": 35}, {\"x\": 400, \"y\": 45}, {\"x\": 500, \"y\": 55}, {\"x\": 600, \"y\": 65}]}], \"layout_reply\": \"```json\\n{\\n  \\\"x_axis\\\": {\\n    \\\"name\\\": \\\"Injecteded current (pA)\\\",\\n    \\\"unit\\\": null,\\n    \\\"ticks\\\": []\\n  },\\n  \\\"y_axis\\\": {\\n    \\\"name\\\": \\\"Spikes\\\",\\n    \\\"unit\\\": null,\\n    \\\"ticks\\\": []\\n  },\\n  \\\"legend\\\": [\\n    \\\"WT\\\",\\n    \\\"Gfap\\\",\\n    \\\"Smo CKO\\\"\\n  ]\\n}\\n```\", \"point_reply\": \"```json\\n{\\n  \\\"chart_type\\\": \\\"line\\\",\\n  \\\"x_axis\\\": {\\n    \\\"name\\\": \\\"Injecteded current (pA)\\\",\\n    \\\"unit\\\": \\\"pA\\\",\\n    \\\"scale\\\": \\\"linear\\\"\\n  },\\n  \\\"y_axis\\\": {\\n    \\\"name\\\": \\\"Spikes\\\",\\n    \\\"unit\\\": \\\"spikes\\\",\\n    \\\"scale\\\": \\\"linear\\\"\\n  },\\n  \\\"series\\\": [\\n    {\\n      \\\"name\\\": \\\"WT\\\",\\n      \\\"points\\\": [\\n        {\\\"x\\\": 100, \\\"y\\\": 30},\\n        {\\\"x\\\": 200, \\\"y\\\": 40},\\n        {\\\"x\\\": 300, \\\"y\\\": 50},\\n        {\\\"x\\\": 400, \\\"y\\\": 60},\\n        {\\\"x\\\": 500, \\\"y\\\": 70},\\n        {\\\"x\\\": 600, \\\"y\\\": 80}\\n      ]\\n    },\\n    {\\n      \\\"name\\\": \\\"Gfap\\\",\\n      \\\"points\\\": [\\n        {\\\"x\\\": 100, \\\"y\\\": 10},\\n        {\\\"x\\\": 200, \\\"y\\\": 20},\\n        {\\\"x\\\": 300, \\\"y\\\": 30},\\n        {\\\"x\\\": 400, \\\"y\\\": 40},\\n        {\\\"x\\\": 500, \\\"y\\\": 50},\\n        {\\\"x\\\": 600, \\\"y\\\": 60}\\n      ]\\n    },\\n    {\\n      \\\"name\\\": \\\"Smo CKO\\\",\\n      \\\"points\\\": [\\n        {\\\"x\\\": 100, \\\"y\\\": 15},\\n        {\\\"x\\\": 200, \\\"y\\\": 25},\\n        {\\\"x\\\": 300, \\\"y\\\": 35},\\n        {\\\"x\\\": 400, \\\"y\\\": 45},\\n        {\\\"x\\\": 500, \\\"y\\\": 55},\\n        {\\\"x\\\": 600, \\\"y\\\": 65}\\n      ]\\n    }\\n  ]\\n}\\n```\"}",
+    "error": null,
+    "point_details": {
+      "expected": [
+        {
+          "series": "WT",
+          "expected": {
+            "x": 50,
+            "y": 0.18181818181818182
+          },
+          "status": "missing"
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 100,
+            "y": 3.8181818181818183
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 100,
+            "y": 30
+          },
+          "delta": {
+            "x": 0,
+            "y": 26.18181818181818
+          }
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 150,
+            "y": 9.363636363636363
+          },
+          "status": "missing"
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 200,
+            "y": 16.454545454545453
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 200,
+            "y": 40
+          },
+          "delta": {
+            "x": 0,
+            "y": 23.545454545454547
+          }
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 250,
+            "y": 23.181818181818183
+          },
+          "status": "missing"
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 300,
+            "y": 30.0
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 300,
+            "y": 50
+          },
+          "delta": {
+            "x": 0,
+            "y": 20.0
+          }
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 350,
+            "y": 32.90909090909091
+          },
+          "status": "missing"
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 400,
+            "y": 35.09090909090909
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 400,
+            "y": 60
+          },
+          "delta": {
+            "x": 0,
+            "y": 24.909090909090907
+          }
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 450,
+            "y": 35.90909090909091
+          },
+          "status": "missing"
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 500,
+            "y": 37.18181818181818
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 500,
+            "y": 70
+          },
+          "delta": {
+            "x": 0,
+            "y": 32.81818181818182
+          }
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 550,
+            "y": 35.45454545454545
+          },
+          "status": "missing"
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 600,
+            "y": 32.0
+          },
+          "status": "outside_y_tolerance",
+          "predicted": {
+            "x": 600,
+            "y": 80
+          },
+          "delta": {
+            "x": 0,
+            "y": 48.0
+          }
+        },
+        {
+          "series": "WT",
+          "expected": {
+            "x": 650,
+            "y": 34.27272727272727
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 50,
+            "y": 2.857142857142857
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 100,
+            "y": 7.428571428571429
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 150,
+            "y": 20.428571428571427
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 200,
+            "y": 29.571428571428573
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 250,
+            "y": 38.42857142857143
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 300,
+            "y": 45.57142857142857
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 350,
+            "y": 51.57142857142857
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 400,
+            "y": 57.0
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 450,
+            "y": 61.0
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 500,
+            "y": 63.714285714285715
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 550,
+            "y": 66.14285714285714
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 600,
+            "y": 67.85714285714286
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Gfap Smo CKO",
+          "expected": {
+            "x": 650,
+            "y": 64.71428571428571
+          },
+          "status": "missing"
+        }
+      ],
+      "unmatched_predictions": [
+        {
+          "series": "Gfap",
+          "x": 100,
+          "y": 10
+        },
+        {
+          "series": "Gfap",
+          "x": 200,
+          "y": 20
+        },
+        {
+          "series": "Gfap",
+          "x": 300,
+          "y": 30
+        },
+        {
+          "series": "Gfap",
+          "x": 400,
+          "y": 40
+        },
+        {
+          "series": "Gfap",
+          "x": 500,
+          "y": 50
+        },
+        {
+          "series": "Gfap",
+          "x": 600,
+          "y": 60
+        },
+        {
+          "series": "Smo CKO",
+          "x": 100,
+          "y": 15
+        },
+        {
+          "series": "Smo CKO",
+          "x": 200,
+          "y": 25
+        },
+        {
+          "series": "Smo CKO",
+          "x": 300,
+          "y": 35
+        },
+        {
+          "series": "Smo CKO",
+          "x": 400,
+          "y": 45
+        },
+        {
+          "series": "Smo CKO",
+          "x": 500,
+          "y": 55
+        },
+        {
+          "series": "Smo CKO",
+          "x": 600,
+          "y": 65
+        }
+      ]
+    }
+  }
+}

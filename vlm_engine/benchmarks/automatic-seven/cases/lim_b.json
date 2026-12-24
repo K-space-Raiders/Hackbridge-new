@@ -1,0 +1,652 @@
+{
+  "before": {
+    "prediction": {
+      "chart_type": "line",
+      "x_axis": {
+        "name": "Days post-treatment",
+        "unit": null,
+        "scale": "linear"
+      },
+      "y_axis": {
+        "name": "BioTracker Fluorescence (normalized to day 0)",
+        "unit": null,
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "No treatment control",
+          "points": [
+            {
+              "x": 0,
+              "y": null
+            },
+            {
+              "x": 1,
+              "y": null
+            },
+            {
+              "x": 2,
+              "y": null
+            },
+            {
+              "x": 3,
+              "y": null
+            },
+            {
+              "x": 4,
+              "y": null
+            },
+            {
+              "x": 5,
+              "y": null
+            },
+            {
+              "x": 6,
+              "y": null
+            }
+          ]
+        },
+        {
+          "name": "Mock transfection",
+          "points": [
+            {
+              "x": 0,
+              "y": null
+            },
+            {
+              "x": 1,
+              "y": null
+            },
+            {
+              "x": 2,
+              "y": null
+            },
+            {
+              "x": 3,
+              "y": null
+            },
+            {
+              "x": 4,
+              "y": null
+            },
+            {
+              "x": 5,
+              "y": null
+            },
+            {
+              "x": 6,
+              "y": null
+            }
+          ]
+        },
+        {
+          "name": "Mock + Staurosporine",
+          "points": [
+            {
+              "x": 0,
+              "y": null
+            },
+            {
+              "x": 1,
+              "y": null
+            },
+            {
+              "x": 2,
+              "y": null
+            },
+            {
+              "x": 3,
+              "y": null
+            },
+            {
+              "x": 4,
+              "y": null
+            },
+            {
+              "x": 5,
+              "y": null
+            },
+            {
+              "x": 6,
+              "y": null
+            }
+          ]
+        }
+      ]
+    },
+    "raw_reply": "```json\n{\n  \"chart_type\": \"line\",\n  \"x_axis\": {\n    \"name\": \"Days post-treatment\",\n    \"unit\": null,\n    \"scale\": \"linear\"\n  },\n  \"y_axis\": {\n    \"name\": \"BioTracker Fluorescence (normalized to day 0)\",\n    \"unit\": null,\n    \"scale\": \"linear\"\n  },\n  \"series\": [\n    {\n      \"name\": \"No treatment control\",\n      \"points\": [\n        {\"x\": 0, \"y\": null},\n        {\"x\": 1, \"y\": null},\n        {\"x\": 2, \"y\": null},\n        {\"x\": 3, \"y\": null},\n        {\"x\": 4, \"y\": null},\n        {\"x\": 5, \"y\": null},\n        {\"x\": 6, \"y\": null}\n      ]\n    },\n    {\n      \"name\": \"Mock transfection\",\n      \"points\": [\n        {\"x\": 0, \"y\": null},\n        {\"x\": 1, \"y\": null},\n        {\"x\": 2, \"y\": null},\n        {\"x\": 3, \"y\": null},\n        {\"x\": 4, \"y\": null},\n        {\"x\": 5, \"y\": null},\n        {\"x\": 6, \"y\": null}\n      ]\n    },\n    {\n      \"name\": \"Mock + Staurosporine\",\n      \"points\": [\n        {\"x\": 0, \"y\": null},\n        {\"x\": 1, \"y\": null},\n        {\"x\": 2, \"y\": null},\n        {\"x\": 3, \"y\": null},\n        {\"x\": 4, \"y\": null},\n        {\"x\": 5, \"y\": null},\n        {\"x\": 6, \"y\": null}\n      ]\n    }\n  ]\n}\n```",
+    "error": null,
+    "point_details": {
+      "expected": [
+        {
+          "series": "No treatment control",
+          "expected": {
+            "x": 1,
+            "y": 0.915394
+          },
+          "status": "missing"
+        },
+        {
+          "series": "No treatment control",
+          "expected": {
+            "x": 2,
+            "y": 0.9194306666666666
+          },
+          "status": "missing"
+        },
+        {
+          "series": "No treatment control",
+          "expected": {
+            "x": 3,
+            "y": 0.8562776666666666
+          },
+          "status": "missing"
+        },
+        {
+          "series": "No treatment control",
+          "expected": {
+            "x": 5,
+            "y": 0.8112020000000001
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Mock transfection",
+          "expected": {
+            "x": 1,
+            "y": 1.2943906666666667
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Mock transfection",
+          "expected": {
+            "x": 2,
+            "y": 1.3097903333333334
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Mock transfection",
+          "expected": {
+            "x": 3,
+            "y": 1.2410483333333333
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Mock transfection",
+          "expected": {
+            "x": 5,
+            "y": 1.3595356666666667
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Mock + Staurosporine",
+          "expected": {
+            "x": 1,
+            "y": 0.6500513333333333
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Mock + Staurosporine",
+          "expected": {
+            "x": 2,
+            "y": 0.25703766666666666
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Mock + Staurosporine",
+          "expected": {
+            "x": 3,
+            "y": 0.15671666666666667
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Mock + Staurosporine",
+          "expected": {
+            "x": 5,
+            "y": 0.13102333333333335
+          },
+          "status": "missing"
+        }
+      ],
+      "unmatched_predictions": [
+        {
+          "series": "No treatment control",
+          "x": 0,
+          "y": null
+        },
+        {
+          "series": "No treatment control",
+          "x": 1,
+          "y": null
+        },
+        {
+          "series": "No treatment control",
+          "x": 2,
+          "y": null
+        },
+        {
+          "series": "No treatment control",
+          "x": 3,
+          "y": null
+        },
+        {
+          "series": "No treatment control",
+          "x": 4,
+          "y": null
+        },
+        {
+          "series": "No treatment control",
+          "x": 5,
+          "y": null
+        },
+        {
+          "series": "No treatment control",
+          "x": 6,
+          "y": null
+        },
+        {
+          "series": "Mock transfection",
+          "x": 0,
+          "y": null
+        },
+        {
+          "series": "Mock transfection",
+          "x": 1,
+          "y": null
+        },
+        {
+          "series": "Mock transfection",
+          "x": 2,
+          "y": null
+        },
+        {
+          "series": "Mock transfection",
+          "x": 3,
+          "y": null
+        },
+        {
+          "series": "Mock transfection",
+          "x": 4,
+          "y": null
+        },
+        {
+          "series": "Mock transfection",
+          "x": 5,
+          "y": null
+        },
+        {
+          "series": "Mock transfection",
+          "x": 6,
+          "y": null
+        },
+        {
+          "series": "Mock + Staurosporine",
+          "x": 0,
+          "y": null
+        },
+        {
+          "series": "Mock + Staurosporine",
+          "x": 1,
+          "y": null
+        },
+        {
+          "series": "Mock + Staurosporine",
+          "x": 2,
+          "y": null
+        },
+        {
+          "series": "Mock + Staurosporine",
+          "x": 3,
+          "y": null
+        },
+        {
+          "series": "Mock + Staurosporine",
+          "x": 4,
+          "y": null
+        },
+        {
+          "series": "Mock + Staurosporine",
+          "x": 5,
+          "y": null
+        },
+        {
+          "series": "Mock + Staurosporine",
+          "x": 6,
+          "y": null
+        }
+      ]
+    }
+  },
+  "after": {
+    "prediction": {
+      "chart_type": "line",
+      "x_axis": {
+        "name": "Days post-treatment",
+        "unit": null,
+        "scale": "linear"
+      },
+      "y_axis": {
+        "name": "BioTracker Fluorescence (normalized to day 0)",
+        "unit": null,
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "No treatment control",
+          "points": [
+            {
+              "x": 0,
+              "y": null
+            },
+            {
+              "x": 1,
+              "y": null
+            },
+            {
+              "x": 2,
+              "y": null
+            },
+            {
+              "x": 3,
+              "y": null
+            },
+            {
+              "x": 4,
+              "y": null
+            },
+            {
+              "x": 5,
+              "y": null
+            },
+            {
+              "x": 6,
+              "y": null
+            }
+          ]
+        },
+        {
+          "name": "Mock transfection",
+          "points": [
+            {
+              "x": 0,
+              "y": null
+            },
+            {
+              "x": 1,
+              "y": null
+            },
+            {
+              "x": 2,
+              "y": null
+            },
+            {
+              "x": 3,
+              "y": null
+            },
+            {
+              "x": 4,
+              "y": null
+            },
+            {
+              "x": 5,
+              "y": null
+            },
+            {
+              "x": 6,
+              "y": null
+            }
+          ]
+        },
+        {
+          "name": "Mock + Staurosporine",
+          "points": [
+            {
+              "x": 0,
+              "y": null
+            },
+            {
+              "x": 1,
+              "y": null
+            },
+            {
+              "x": 2,
+              "y": null
+            },
+            {
+              "x": 3,
+              "y": null
+            },
+            {
+              "x": 4,
+              "y": null
+            },
+            {
+              "x": 5,
+              "y": null
+            },
+            {
+              "x": 6,
+              "y": null
+            }
+          ]
+        }
+      ]
+    },
+    "raw_reply": "{\"chart_type\": \"line\", \"x_axis\": {\"name\": \"Days post-treatment\", \"unit\": null, \"scale\": \"linear\"}, \"y_axis\": {\"name\": \"BioTracker Fluorescence (normalized to day 0)\", \"unit\": null, \"scale\": \"linear\"}, \"series\": [{\"name\": \"No treatment control\", \"points\": [{\"x\": 0, \"y\": null}, {\"x\": 1, \"y\": null}, {\"x\": 2, \"y\": null}, {\"x\": 3, \"y\": null}, {\"x\": 4, \"y\": null}, {\"x\": 5, \"y\": null}, {\"x\": 6, \"y\": null}]}, {\"name\": \"Mock transfection\", \"points\": [{\"x\": 0, \"y\": null}, {\"x\": 1, \"y\": null}, {\"x\": 2, \"y\": null}, {\"x\": 3, \"y\": null}, {\"x\": 4, \"y\": null}, {\"x\": 5, \"y\": null}, {\"x\": 6, \"y\": null}]}, {\"name\": \"Mock + Staurosporine\", \"points\": [{\"x\": 0, \"y\": null}, {\"x\": 1, \"y\": null}, {\"x\": 2, \"y\": null}, {\"x\": 3, \"y\": null}, {\"x\": 4, \"y\": null}, {\"x\": 5, \"y\": null}, {\"x\": 6, \"y\": null}]}], \"fallback_reply\": \"```json\\n{\\n  \\\"chart_type\\\": \\\"line\\\",\\n  \\\"x_axis\\\": {\\n    \\\"name\\\": \\\"Days post-treatment\\\",\\n    \\\"unit\\\": null,\\n    \\\"scale\\\": \\\"linear\\\"\\n  },\\n  \\\"y_axis\\\": {\\n    \\\"name\\\": \\\"BioTracker Fluorescence (normalized to day 0)\\\",\\n    \\\"unit\\\": null,\\n    \\\"scale\\\": \\\"linear\\\"\\n  },\\n  \\\"series\\\": [\\n    {\\n      \\\"name\\\": \\\"No treatment control\\\",\\n      \\\"points\\\": [\\n        {\\\"x\\\": 0, \\\"y\\\": null},\\n        {\\\"x\\\": 1, \\\"y\\\": null},\\n        {\\\"x\\\": 2, \\\"y\\\": null},\\n        {\\\"x\\\": 3, \\\"y\\\": null},\\n        {\\\"x\\\": 4, \\\"y\\\": null},\\n        {\\\"x\\\": 5, \\\"y\\\": null},\\n        {\\\"x\\\": 6, \\\"y\\\": null}\\n      ]\\n    },\\n    {\\n      \\\"name\\\": \\\"Mock transfection\\\",\\n      \\\"points\\\": [\\n        {\\\"x\\\": 0, \\\"y\\\": null},\\n        {\\\"x\\\": 1, \\\"y\\\": null},\\n        {\\\"x\\\": 2, \\\"y\\\": null},\\n        {\\\"x\\\": 3, \\\"y\\\": null},\\n        {\\\"x\\\": 4, \\\"y\\\": null},\\n        {\\\"x\\\": 5, \\\"y\\\": null},\\n        {\\\"x\\\": 6, \\\"y\\\": null}\\n      ]\\n    },\\n    {\\n      \\\"name\\\": \\\"Mock + Staurosporine\\\",\\n      \\\"points\\\": [\\n        {\\\"x\\\": 0, \\\"y\\\": null},\\n        {\\\"x\\\": 1, \\\"y\\\": null},\\n        {\\\"x\\\": 2, \\\"y\\\": null},\\n        {\\\"x\\\": 3, \\\"y\\\": null},\\n        {\\\"x\\\": 4, \\\"y\\\": null},\\n        {\\\"x\\\": 5, \\\"y\\\": null},\\n        {\\\"x\\\": 6, \\\"y\\\": null}\\n      ]\\n    }\\n  ]\\n}\\n```\", \"layout_reply\": \"```json\\n{\\n  \\\"x_axis\\\": {\\n    \\\"name\\\": \\\"Days post-treatment\\\",\\n    \\\"unit\\\": null,\\n    \\\"ticks\\\": []\\n  },\\n  \\\"y_axis\\\": {\\n    \\\"name\\\": \\\"BioTracker Fluorescence (normalized to day 0)\\\",\\n    \\\"unit\\\": null,\\n    \\\"ticks\\\": []\\n  },\\n  \\\"legend\\\": [\\n    \\\"No treatment control\\\",\\n    \\\"Mock transfection\\\",\\n    \\\"Mock + Staurosporine\\\"\\n  ]\\n}\\n```\", \"point_reply\": \"```json\\n{\\n  \\\"chart_type\\\": \\\"line\\\",\\n  \\\"x_axis\\\": {\\n    \\\"name\\\": \\\"Days post-treatment\\\",\\n    \\\"unit\\\": null,\\n    \\\"scale\\\": \\\"linear\\\"\\n  },\\n  \\\"y_axis\\\": {\\n    \\\"name\\\": \\\"BioTracker Fluorescence (normalized to day 0)\\\",\\n    \\\"unit\\\": null,\\n    \\\"scale\\\": \\\"linear\\\"\\n  },\\n  \\\"series\\\": [\\n    {\\n      \\\"name\\\": \\\"No treatment control\\\",\\n      \\\"points\\\": [\\n        {\\\"x\\\": 0, \\\"y\\\": null},\\n        {\\\"x\\\": 1, \\\"y\\\": null},\\n        {\\\"x\\\": 2, \\\"y\\\": null},\\n        {\\\"x\\\": 3, \\\"y\\\": null},\\n        {\\\"x\\\": 4, \\\"y\\\": null},\\n        {\\\"x\\\": 5, \\\"y\\\": null},\\n        {\\\"x\\\": 6, \\\"y\\\": null}\\n      ]\\n    },\\n    {\\n      \\\"name\\\": \\\"Mock transfection\\\",\\n      \\\"points\\\": [\\n        {\\\"x\\\": 0, \\\"y\\\": null},\\n        {\\\"x\\\": 1, \\\"y\\\": null},\\n        {\\\"x\\\": 2, \\\"y\\\": null},\\n        {\\\"x\\\": 3, \\\"y\\\": null},\\n        {\\\"x\\\": 4, \\\"y\\\": null},\\n        {\\\"x\\\": 5, \\\"y\\\": null},\\n        {\\\"x\\\": 6, \\\"y\\\": null}\\n      ]\\n    },\\n    {\\n      \\\"name\\\": \\\"Mock + Staurosporine\\\",\\n      \\\"points\\\": [\\n        {\\\"x\\\": 0, \\\"y\\\": null},\\n        {\\\"x\\\": 1, \\\"y\\\": null},\\n        {\\\"x\\\": 2, \\\"y\\\": null},\\n        {\\\"x\\\": 3, \\\"y\\\": null},\\n        {\\\"x\\\": 4, \\\"y\\\": null},\\n        {\\\"x\\\": 5, \\\"y\\\": null},\\n        {\\\"x\\\": 6, \\\"y\\\": null}\\n      ]\\n    }\\n  ]\\n}\\n```\"}",
+    "error": null,
+    "point_details": {
+      "expected": [
+        {
+          "series": "No treatment control",
+          "expected": {
+            "x": 1,
+            "y": 0.915394
+          },
+          "status": "missing"
+        },
+        {
+          "series": "No treatment control",
+          "expected": {
+            "x": 2,
+            "y": 0.9194306666666666
+          },
+          "status": "missing"
+        },
+        {
+          "series": "No treatment control",
+          "expected": {
+            "x": 3,
+            "y": 0.8562776666666666
+          },
+          "status": "missing"
+        },
+        {
+          "series": "No treatment control",
+          "expected": {
+            "x": 5,
+            "y": 0.8112020000000001
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Mock transfection",
+          "expected": {
+            "x": 1,
+            "y": 1.2943906666666667
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Mock transfection",
+          "expected": {
+            "x": 2,
+            "y": 1.3097903333333334
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Mock transfection",
+          "expected": {
+            "x": 3,
+            "y": 1.2410483333333333
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Mock transfection",
+          "expected": {
+            "x": 5,
+            "y": 1.3595356666666667
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Mock + Staurosporine",
+          "expected": {
+            "x": 1,
+            "y": 0.6500513333333333
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Mock + Staurosporine",
+          "expected": {
+            "x": 2,
+            "y": 0.25703766666666666
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Mock + Staurosporine",
+          "expected": {
+            "x": 3,
+            "y": 0.15671666666666667
+          },
+          "status": "missing"
+        },
+        {
+          "series": "Mock + Staurosporine",
+          "expected": {
+            "x": 5,
+            "y": 0.13102333333333335
+          },
+          "status": "missing"
+        }
+      ],
+      "unmatched_predictions": [
+        {
+          "series": "No treatment control",
+          "x": 0,
+          "y": null
+        },
+        {
+          "series": "No treatment control",
+          "x": 1,
+          "y": null
+        },
+        {
+          "series": "No treatment control",
+          "x": 2,
+          "y": null
+        },
+        {
+          "series": "No treatment control",
+          "x": 3,
+          "y": null
+        },
+        {
+          "series": "No treatment control",
+          "x": 4,
+          "y": null
+        },
+        {
+          "series": "No treatment control",
+          "x": 5,
+          "y": null
+        },
+        {
+          "series": "No treatment control",
+          "x": 6,
+          "y": null
+        },
+        {
+          "series": "Mock transfection",
+          "x": 0,
+          "y": null
+        },
+        {
+          "series": "Mock transfection",
+          "x": 1,
+          "y": null
+        },
+        {
+          "series": "Mock transfection",
+          "x": 2,
+          "y": null
+        },
+        {
+          "series": "Mock transfection",
+          "x": 3,
+          "y": null
+        },
+        {
+          "series": "Mock transfection",
+          "x": 4,
+          "y": null
+        },
+        {
+          "series": "Mock transfection",
+          "x": 5,
+          "y": null
+        },
+        {
+          "series": "Mock transfection",
+          "x": 6,
+          "y": null
+        },
+        {
+          "series": "Mock + Staurosporine",
+          "x": 0,
+          "y": null
+        },
+        {
+          "series": "Mock + Staurosporine",
+          "x": 1,
+          "y": null
+        },
+        {
+          "series": "Mock + Staurosporine",
+          "x": 2,
+          "y": null
+        },
+        {
+          "series": "Mock + Staurosporine",
+          "x": 3,
+          "y": null
+        },
+        {
+          "series": "Mock + Staurosporine",
+          "x": 4,
+          "y": null
+        },
+        {
+          "series": "Mock + Staurosporine",
+          "x": 5,
+          "y": null
+        },
+        {
+          "series": "Mock + Staurosporine",
+          "x": 6,
+          "y": null
+        }
+      ]
+    }
+  }
+}
