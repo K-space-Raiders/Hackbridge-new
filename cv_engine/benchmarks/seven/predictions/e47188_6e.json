@@ -1,0 +1,264 @@
+{
+  "schema_version": "1.0",
+  "chart_type": "line",
+  "source": "cv_path",
+  "image_path": "samples/e47188_6e.jpg",
+  "image_size": {
+    "width": 570,
+    "height": 534
+  },
+  "title": "",
+  "plot_area": {
+    "x_min": 66,
+    "y_min": 109,
+    "x_max": 569,
+    "y_max": 458
+  },
+  "x_axis": {
+    "name": "post-surgery day",
+    "unit": null,
+    "scale": "linear"
+  },
+  "y_axis": {
+    "name": "SNR",
+    "unit": "a.u.",
+    "scale": "linear"
+  },
+  "axes": {
+    "x": {
+      "axis": "x",
+      "label": "post-surgery day",
+      "scale": "linear",
+      "ticks": [
+        {
+          "value": 5.0,
+          "px": 93.0,
+          "py": 458.0,
+          "raw_text": "5"
+        },
+        {
+          "value": 6.0,
+          "px": 157.0,
+          "py": 458.0,
+          "raw_text": "6"
+        },
+        {
+          "value": 7.0,
+          "px": 222.0,
+          "py": 458.0,
+          "raw_text": "7"
+        },
+        {
+          "value": 8.0,
+          "px": 284.0000004,
+          "py": 458.0,
+          "raw_text": "8"
+        },
+        {
+          "value": 9.0,
+          "px": 345.5,
+          "py": 458.0,
+          "raw_text": "9"
+        },
+        {
+          "value": 10.0,
+          "px": 404.5,
+          "py": 458.0,
+          "raw_text": "10"
+        },
+        {
+          "value": 11.0,
+          "px": 470.0,
+          "py": 458.0,
+          "raw_text": "11"
+        },
+        {
+          "value": 12.0,
+          "px": 532.0,
+          "py": 458.0,
+          "raw_text": "12"
+        }
+      ],
+      "mapping": {
+        "slope": 0.01600725,
+        "intercept": 3.48172757,
+        "r2": 0.999881
+      },
+      "name": "post-surgery day",
+      "unit": null
+    },
+    "y": {
+      "axis": "y",
+      "label": "SNR (a.u.)",
+      "scale": "linear",
+      "ticks": [
+        {
+          "value": 6.0,
+          "px": 66.0,
+          "py": 112.0,
+          "raw_text": "6"
+        },
+        {
+          "value": 5.0,
+          "px": 66.0,
+          "py": 228.0,
+          "raw_text": "5"
+        },
+        {
+          "value": 3.0,
+          "px": 66.0,
+          "py": 460.0,
+          "raw_text": "3"
+        }
+      ],
+      "mapping": {
+        "slope": -0.00862069,
+        "intercept": 6.96551724,
+        "r2": 1.0
+      },
+      "name": "SNR",
+      "unit": "a.u."
+    }
+  },
+  "legends": [
+    {
+      "label": "first implant",
+      "color_rgb": [
+        30,
+        30,
+        30
+      ],
+      "bbox": [
+        403,
+        51,
+        562,
+        80
+      ]
+    },
+    {
+      "label": "re-implant",
+      "color_rgb": [
+        190,
+        190,
+        190
+      ],
+      "bbox": [
+        429,
+        85,
+        560,
+        110
+      ]
+    }
+  ],
+  "series": [
+    {
+      "series_id": "series_0",
+      "name": "first implant",
+      "legend_label": "first implant",
+      "color_rgb": [
+        30,
+        30,
+        30
+      ],
+      "line_style": "unknown",
+      "confidence": null,
+      "points": [
+        {
+          "x": 5.0264,
+          "y": 5.8793,
+          "x_val": 5.0264,
+          "y_val": 5.8793,
+          "x_px": 96.5,
+          "y_px": 126.0
+        },
+        {
+          "x": 6.0269,
+          "y": 5.0948,
+          "x_val": 6.0269,
+          "y_val": 5.0948,
+          "x_px": 159.0,
+          "y_px": 217.0
+        },
+        {
+          "x": 10.0447,
+          "y": 5.5862,
+          "x_val": 10.0447,
+          "y_val": 5.5862,
+          "x_px": 410.0,
+          "y_px": 160.0
+        },
+        {
+          "x": 11.0532,
+          "y": 5.069,
+          "x_val": 11.0532,
+          "y_val": 5.069,
+          "x_px": 473.0,
+          "y_px": 220.0
+        },
+        {
+          "x": 12.0616,
+          "y": 3.6724,
+          "x_val": 12.0616,
+          "y_val": 3.6724,
+          "x_px": 536.0,
+          "y_px": 382.0
+        }
+      ]
+    },
+    {
+      "series_id": "series_1",
+      "name": "re-implant",
+      "legend_label": "re-implant",
+      "color_rgb": [
+        190,
+        190,
+        190
+      ],
+      "line_style": "unknown",
+      "confidence": null,
+      "points": [
+        {
+          "x": 5.0264,
+          "y": 5.4138,
+          "x_val": 5.0264,
+          "y_val": 5.4138,
+          "x_px": 96.5,
+          "y_px": 180.0
+        },
+        {
+          "x": 6.0349,
+          "y": 4.5302,
+          "x_val": 6.0349,
+          "y_val": 4.5302,
+          "x_px": 159.5,
+          "y_px": 282.5
+        },
+        {
+          "x": 7.0353,
+          "y": 4.4569,
+          "x_val": 7.0353,
+          "y_val": 4.4569,
+          "x_px": 222.0,
+          "y_px": 291.0
+        },
+        {
+          "x": 8.0438,
+          "y": 4.9138,
+          "x_val": 8.0438,
+          "y_val": 4.9138,
+          "x_px": 285.0,
+          "y_px": 238.0
+        },
+        {
+          "x": 9.0442,
+          "y": 4.4138,
+          "x_val": 9.0442,
+          "y_val": 4.4138,
+          "x_px": 347.5,
+          "y_px": 296.0
+        }
+      ]
+    }
+  ],
+  "sample_id": "e47188_6e"
+}

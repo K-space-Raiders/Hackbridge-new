@@ -8,29 +8,26 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
+import tempfile
 from pathlib import Path
 from typing import Any, Dict, Optional
 
 import numpy as np
 from PIL import Image, ImageDraw
 
-
-import re
+from axis_calibrator import calibrate_axes, detect_plot_area, parse_numeric
+from curve_segmenter import extract_legends, segment_and_extract_curves
+from ocr_engine import OCREngine
 
 
 def _split_axis_name_unit(label: str) -> tuple[str, str | None]:
     """Split 'Accuracy (%)' into name 'Accuracy' and unit '%'."""
     text = (label or "").strip()
     m = re.search(r"^(.*?)\s*[\(（]([^\)）]+)[\)）]\s*$", text)
-    if m and m.group(1).strip():
+    if m and m.group(1).strip() and not m.group(2).startswith("normalized "):
         return m.group(1).strip(), m.group(2).strip()
     return text, None
-
-
-from axis_calibrator import calibrate_axes, detect_plot_area
-from curve_segmenter import extract_legends, segment_and_extract_curves
-from ocr_engine import OCREngine
-
 
 
 def _recover_rotated_ylabel(image_path: Path, img_rgb: np.ndarray, plot, ocr: OCREngine) -> str:
@@ -40,13 +37,13 @@ def _recover_rotated_ylabel(image_path: Path, img_rgb: np.ndarray, plot, ocr: OC
     the y tick labels, rotate it upright, and OCR that crop.
     """
     h, w = img_rgb.shape[:2]
-    x1 = max(8, int(plot.x_min) - 46)
+    x1 = max(int(plot.x_min * 0.55), plot.x_min - 46)
     if x1 <= 4:
         return ""
     crop = Image.fromarray(img_rgb[:, :x1])
     # Drop the outer rows so the title band stays, then upscale for OCR.
     crop = crop.crop((0, max(0, int(plot.y_min) - 8), crop.width, min(h, int(plot.y_max) + 8)))
-    upright = crop.rotate(90, expand=True)
+    upright = crop.rotate(-90, expand=True)
     upright = upright.resize((upright.width * 2, upright.height * 2), Image.Resampling.LANCZOS)
     tmp = image_path.parent / f".{image_path.stem}_ylabel_rot.png"
     try:
@@ -59,7 +56,6 @@ def _recover_rotated_ylabel(image_path: Path, img_rgb: np.ndarray, plot, ocr: OC
         t = b.text.strip()
         if not t:
             continue
-        from axis_calibrator import parse_numeric
         if parse_numeric(t) is not None:
             continue
         texts.append(t)
@@ -70,6 +66,7 @@ def extract_chart_data(
     image_path: str | Path,
     ocr_backend: str = "auto",
     num_curves: Optional[int] = None,
+    markers: bool = False,
 ) -> Dict[str, Any]:
     """
     End-to-end CV pipeline:
@@ -88,23 +85,60 @@ def extract_chart_data(
     ocr = OCREngine(backend=ocr_backend)
     ocr_boxes = ocr.recognize(img_path, plot_area=plot)
 
+    # Re-read the left margin without the spine if full-frame OCR missed labels.
+    y_numbers = [
+        b
+        for b in ocr_boxes
+        if b.x_max <= plot.x_min + 20
+        and plot.y_min - 10 <= b.cy <= plot.y_max + 10
+        and parse_numeric(b.text) is not None
+    ]
+    if len(y_numbers) < 3 and ocr.backend == "vision":
+        size = min(h, w)
+        left = max(0, plot.x_min - int(0.13 * size))
+        crop = img.crop((left, 0, plot.x_min - int(0.02 * size), min(h, plot.y_max + int(0.04 * size))))
+        padded = Image.new("RGB", (crop.width + 80, crop.height + 80), "white")
+        padded.paste(crop, (40, 40))
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "ticks.png"
+            padded.resize((2 * padded.width, 2 * padded.height)).save(path)
+            for box in ocr.recognize(path):
+                if parse_numeric(box.text) is None:
+                    continue
+                box.x_min, box.x_max = box.x_min / 2 + left - 40, box.x_max / 2 + left - 40
+                box.y_min, box.y_max = box.y_min / 2 - 40, box.y_max / 2 - 40
+                if all(abs(b.cy - box.cy) > box.height / 2 for b in y_numbers):
+                    ocr_boxes.append(box)
+
     x_cal, y_cal, extra_boxes = calibrate_axes(img_rgb, plot, ocr_boxes)
     if not (y_cal.label or "").strip():
         recovered = _recover_rotated_ylabel(img_path, img_rgb, plot, ocr)
         if recovered:
             y_cal.label = recovered
-    legends, exclusion_rects = extract_legends(img_rgb, plot, extra_boxes["legend"])
-    series = segment_and_extract_curves(
-        img_rgb,
-        plot,
-        x_cal,
-        y_cal,
-        legends,
-        exclusion_rects,
-        num_curves=num_curves,
-    )
+    if markers:
+        from marker_detector import detect_markers
+
+        legends, series = detect_markers(img_rgb, plot, x_cal, y_cal, ocr_boxes)
+    else:
+        legends, exclusion_rects = extract_legends(img_rgb, plot, extra_boxes["legend"])
+        series = segment_and_extract_curves(
+            img_rgb,
+            plot,
+            x_cal,
+            y_cal,
+            legends,
+            exclusion_rects,
+            num_curves=num_curves,
+        )
 
     title = " ".join(b.text for b in sorted(extra_boxes["title"], key=lambda b: (b.cy, b.cx)))
+
+    if markers:
+        title = " ".join(
+            b.text
+            for b in extra_boxes["title"]
+            if len(b.text) > 1 and b.text.lower() != "n.s." and all(b.text != lg.label for lg in legends)
+        )
 
     def _axis_public(cal) -> Dict[str, Any]:
         name, unit = _split_axis_name_unit(cal.label)
@@ -138,10 +172,7 @@ def extract_chart_data(
             "x": x_public,
             "y": y_public,
         },
-        "legends": [
-            {"label": lg.label, "color_rgb": lg.color_rgb, "bbox": lg.bbox}
-            for lg in legends
-        ],
+        "legends": [{"label": lg.label, "color_rgb": lg.color_rgb, "bbox": lg.bbox} for lg in legends],
         "series": [s.to_dict() for s in series],
     }
 
@@ -182,9 +213,10 @@ def main() -> None:
     parser.add_argument("--vis", help="Optional reprojection overlay PNG path", default=None)
     parser.add_argument("--ocr", help="OCR backend (auto|vision|paddle|tesseract|easyocr)", default="auto")
     parser.add_argument("--num-curves", type=int, default=None, help="Optional curve count if no legend")
+    parser.add_argument("--markers", action="store_true", help="Use discrete marker detection for paper charts")
     args = parser.parse_args()
 
-    res = extract_chart_data(args.image, ocr_backend=args.ocr, num_curves=args.num_curves)
+    res = extract_chart_data(args.image, ocr_backend=args.ocr, num_curves=args.num_curves, markers=args.markers)
     json_str = json.dumps(res, ensure_ascii=False, indent=2)
 
     if args.out:

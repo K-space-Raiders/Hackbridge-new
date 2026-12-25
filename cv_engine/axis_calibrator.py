@@ -9,12 +9,12 @@ from dataclasses import dataclass, asdict
 from typing import Dict, List, Optional, Tuple
 
 import numpy as np
+from scipy import ndimage
 
 from ocr_engine import OCRBox
 
 
 _NUM_RE = re.compile(r"^[\+\-−]?\d+(?:,\d{3})*(?:\.\d+)?(?:[eE][\+\-]?\d+)?%?$")
-
 
 
 def _looks_like_tick_fragment(text: str) -> bool:
@@ -31,7 +31,7 @@ def parse_numeric(text: str) -> Optional[float]:
     s = text.strip().replace("−", "-").replace("—", "-").replace("–", "-").replace(" ", "")
     # Vision/OCR often appends the tick mark itself, e.g. "90 -" or "0.9-".
     # Strip trailing dashes only; a leading minus is a negative sign.
-    s = s.rstrip("-")
+    s = s.rstrip("-•·+")
     if not _NUM_RE.match(s):
         return None
     is_pct = s.endswith("%")
@@ -141,7 +141,19 @@ def detect_plot_area(img_rgb: np.ndarray) -> PlotArea:
     else:
         y_min = int(0.08 * h)
 
-    # Refine to exact spine center if line is 1-3px thick
+    # Open frames still have measurable endpoints on the two visible spines.
+    ink = gray < 170
+    for line, vertical in [(ink[:, x_min], True), (ink[y_max], False)]:
+        runs = ndimage.find_objects(ndimage.label(line)[0])
+        if not runs:
+            continue
+        (span,) = max(runs, key=lambda run: run[0].stop - run[0].start)
+        if span.stop - span.start > 0.35 * len(line):
+            if vertical:
+                y_min = span.start
+            else:
+                x_max = span.stop - 1
+
     return PlotArea(x_min=x_min, y_min=y_min, x_max=x_max, y_max=y_max)
 
 
@@ -153,31 +165,26 @@ def _robust_linear_fit(coords: np.ndarray, values: np.ndarray) -> Tuple[float, f
     n = len(coords)
     if n < 2:
         raise ValueError(f"Need at least 2 ticks to calibrate axis, got {n}")
-    if n == 2:
-        slope = (values[1] - values[0]) / (coords[1] - coords[0] + 1e-12)
-        intercept = values[0] - slope * coords[0]
-        return float(slope), float(intercept), 1.0, np.array([True, True])
-
     best_inliers = None
-    best_score = -1
-    val_range = max(float(values.max() - values.min()), 1e-6)
-    tol = 0.03 * val_range
+    best_score = (0, 0.0)
+    # A merged label like "910" must not inflate the tolerance for every pair.
+    tol_px = max(3.0, 0.012 * np.ptp(coords))
 
     for i in range(n):
         for j in range(i + 1, n):
-            if abs(coords[j] - coords[i]) < 5:
+            if values[i] == values[j] or abs(coords[j] - coords[i]) < 5:
                 continue
             s = (values[j] - values[i]) / (coords[j] - coords[i])
             b = values[i] - s * coords[i]
             resid = np.abs(values - (s * coords + b))
-            inliers = resid <= tol
-            score = int(inliers.sum())
+            inliers = resid <= abs(s) * tol_px
+            score = (int(inliers.sum()), float(np.ptp(coords[inliers])))
             if score > best_score:
                 best_score = score
                 best_inliers = inliers
 
-    if best_inliers is None or best_inliers.sum() < 2:
-        best_inliers = np.ones(n, dtype=bool)
+    if best_inliers is None or (n >= 3 and best_score[0] < 3):
+        raise ValueError("No consistent linear tick mapping")
 
     c_in = coords[best_inliers]
     v_in = values[best_inliers]
@@ -199,22 +206,15 @@ def _refine_tick_position(
     """
     Snap tick coordinate to the actual tick mark pixel on the spine if visible.
     """
-    gray = img_rgb.mean(axis=2)
-    if axis == "x":
-        c0 = max(plot.x_min, int(approx_coord) - search_radius)
-        c1 = min(plot.x_max, int(approx_coord) + search_radius + 1)
-        # Check just below and just above bottom spine
-        strip = gray[max(0, plot.y_max - 4) : min(gray.shape[0], plot.y_max + 6), c0:c1]
-        darkness = (255.0 - strip).mean(axis=0)
-        if darkness.max() > 30:
-            return float(c0 + int(np.argmax(darkness)))
-    else:
-        r0 = max(plot.y_min, int(approx_coord) - search_radius)
-        r1 = min(plot.y_max, int(approx_coord) + search_radius + 1)
-        strip = gray[r0:r1, max(0, plot.x_min - 6) : min(gray.shape[1], plot.x_min + 4)]
-        darkness = (255.0 - strip).mean(axis=1)
-        if darkness.max() > 30:
-            return float(r0 + int(np.argmax(darkness)))
+    # Use the nearest local peak. A uniform spine has no tick evidence.
+    oriented = img_rgb if axis == "x" else img_rgb.transpose(1, 0, 2)
+    spine = plot.y_max if axis == "x" else plot.x_min
+    start = max(0, round(approx_coord) - search_radius)
+    strip = oriented[max(0, spine - 7) : spine + 8, start : round(approx_coord) + search_radius + 1]
+    density = (strip.mean(axis=2) < 160).sum(axis=0)
+    peaks = np.flatnonzero(density >= np.median(density) + 3)
+    if len(peaks):
+        return float(start + peaks[np.argmin(abs(start + peaks - approx_coord))])
     return float(approx_coord)
 
 
@@ -234,24 +234,51 @@ def calibrate_axes(
     title_boxes: List[OCRBox] = []
     legend_boxes: List[OCRBox] = []
 
+    margin = max(45, 0.08 * min(img_rgb.shape[:2]))
     for box in ocr_boxes:
         val = parse_numeric(box.text)
         # Below bottom spine -> X tick or X label
-        if box.y_min >= plot.y_max - 5 and box.x_max >= plot.x_min - 20 and box.x_min <= plot.x_max + 20:
-            if val is not None and box.y_min <= plot.y_max + 45:
-                px = _refine_tick_position(img_rgb, plot, "x", box.cx)
-                x_tick_candidates.append(AxisTick(value=val, px=px, py=float(plot.y_max), raw_text=box.text))
+        if (
+            box.cy > plot.y_max + 5
+            and box.y_min >= plot.y_max - 10
+            and box.x_max >= plot.x_min - 20
+            and box.x_min <= plot.x_max + 20
+        ):
+            if val is not None and box.y_min <= plot.y_max + margin:
+                # Vision sometimes returns several labels as a single word.
+                # Split only at wide blank gaps in the underlying ink.
+                left = max(0, int(box.x_min))
+                patch = img_rgb[max(plot.y_max + 8, int(box.y_min)) : round(box.y_max), left : round(box.x_max)]
+                cols = np.flatnonzero((patch.mean(axis=2) < 160).any(axis=0))
+                parts = np.split(cols, np.where(np.diff(cols) > max(5, box.height * 0.32))[0] + 1)
+                digits = box.text.replace(" ", "")
+                if len(parts) > 1 and digits.isdigit():
+                    widths = np.array([np.ptp(part) + 1 for part in parts])
+                    cuts = np.rint(widths.cumsum() * len(digits) / widths.sum()).astype(int)
+                    for part, a, b in zip(parts, [0, *cuts], cuts):
+                        if b > a:
+                            center = left + (part[0] + part[-1]) / 2
+                            x_tick_candidates.append(
+                                AxisTick(float(digits[a:b]), center, float(plot.y_max), digits[a:b])
+                            )
+                else:
+                    px = _refine_tick_position(img_rgb, plot, "x", box.cx)
+                    x_tick_candidates.append(AxisTick(val, px, float(plot.y_max), box.text))
             elif not _looks_like_tick_fragment(box.text):
                 x_label_boxes.append(box)
         # Left of left spine -> Y tick or Y label
-        elif box.x_max <= plot.x_min + 8 and box.y_max >= plot.y_min - 20 and box.y_min <= plot.y_max + 20:
-            if val is not None and box.x_max >= plot.x_min - 80:
+        elif (
+            box.x_max <= plot.x_min + max(8, min(20, box.height * 0.5))
+            and box.y_max >= plot.y_min - 20
+            and box.y_min <= plot.y_max + 20
+        ):
+            if val is not None and box.x_max >= plot.x_min - max(80, margin):
                 py = _refine_tick_position(img_rgb, plot, "y", box.cy)
                 y_tick_candidates.append(AxisTick(value=val, px=float(plot.x_min), py=py, raw_text=box.text))
-            elif not _looks_like_tick_fragment(box.text):
+            elif box.cy >= plot.y_min and not _looks_like_tick_fragment(box.text):
                 y_label_boxes.append(box)
         # Above top spine -> Title
-        elif box.y_max <= plot.y_min + 5:
+        elif box.y_max <= plot.y_min + 5 and any(c.isalnum() for c in box.text):
             title_boxes.append(box)
         # Inside plot area -> Legend candidates (non-numeric or text)
         elif (
