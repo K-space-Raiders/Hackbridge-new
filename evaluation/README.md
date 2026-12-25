@@ -30,3 +30,5 @@ python -m evaluation.benchmark \
 precision/recall/F1 按点数汇总（micro）；绝对坐标误差和归一化 y-MAE 先逐样本计算再取均值（macro）。容差优先使用真值坐标轴 value_range；旧样本未提供时，回退到真值点的数值跨度。若预测中提供 x_px/y_px，报告还会给出像素重投影误差；VLM 未提供像素坐标时该项为 null。
 
 建议先固定一份 test manifest 和随机种子；用 clean 作为基础集，再逐项比较 compression、occlusion、crossing，最后报告 combined。另用真实论文图表留出独立人工标注集，避免合成数据结果高估实际表现。
+
+七张论文图的新版 CV、VLM 和双路核验对比见 [逐图对比报告](seven_chart_comparison.md)。
