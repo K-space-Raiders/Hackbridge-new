@@ -1,0 +1,260 @@
+{
+  "schema_version": "1.0",
+  "chart_type": "line",
+  "source": "cv_path",
+  "image_path": "samples/liu_c.jpg",
+  "image_size": {
+    "width": 508,
+    "height": 455
+  },
+  "title": "",
+  "plot_area": {
+    "x_min": 158,
+    "y_min": 81,
+    "x_max": 483,
+    "y_max": 369
+  },
+  "x_axis": {
+    "name": "days",
+    "unit": null,
+    "scale": "linear"
+  },
+  "y_axis": {
+    "name": "tumor volume",
+    "unit": "mm3",
+    "scale": "linear"
+  },
+  "axes": {
+    "x": {
+      "axis": "x",
+      "label": "days",
+      "scale": "linear",
+      "ticks": [
+        {
+          "value": 10.0,
+          "px": 161.5,
+          "py": 369.0,
+          "raw_text": "10"
+        },
+        {
+          "value": 15.0,
+          "px": 207.5,
+          "py": 369.0,
+          "raw_text": "15"
+        },
+        {
+          "value": 20.0,
+          "px": 252.5,
+          "py": 369.0,
+          "raw_text": "20"
+        },
+        {
+          "value": 25.0,
+          "px": 298.5,
+          "py": 369.0,
+          "raw_text": "25"
+        },
+        {
+          "value": 30.0,
+          "px": 345.5,
+          "py": 369.0,
+          "raw_text": "30"
+        },
+        {
+          "value": 35.0,
+          "px": 390.0,
+          "py": 369.0,
+          "raw_text": "35"
+        },
+        {
+          "value": 40.0,
+          "px": 435.0,
+          "py": 369.0,
+          "raw_text": "40"
+        },
+        {
+          "value": 45.0,
+          "px": 479.5,
+          "py": 369.0,
+          "raw_text": "45"
+        }
+      ],
+      "mapping": {
+        "slope": 0.10985632,
+        "intercept": -7.79134339,
+        "r2": 0.999954
+      },
+      "name": "days",
+      "unit": null
+    },
+    "y": {
+      "axis": "y",
+      "label": "tumor volume (mm3)",
+      "scale": "linear",
+      "ticks": [
+        {
+          "value": 3000.0,
+          "px": 158.0,
+          "py": 83.0,
+          "raw_text": "3000"
+        },
+        {
+          "value": 2000.0,
+          "px": 158.0,
+          "py": 178.0,
+          "raw_text": "2000-"
+        },
+        {
+          "value": 1500.0,
+          "px": 158.0,
+          "py": 225.0,
+          "raw_text": "1500-"
+        },
+        {
+          "value": 1000.0,
+          "px": 158.0,
+          "py": 272.0,
+          "raw_text": "1000-"
+        },
+        {
+          "value": 0.0,
+          "px": 158.0,
+          "py": 367.0,
+          "raw_text": "0"
+        }
+      ],
+      "mapping": {
+        "slope": -10.57077728,
+        "intercept": 3878.42488714,
+        "r2": 0.999996
+      },
+      "name": "tumor volume",
+      "unit": "mm3"
+    }
+  },
+  "legends": [
+    {
+      "label": "AdUpf1",
+      "color_rgb": [
+        249,
+        136,
+        22
+      ],
+      "bbox": [
+        187,
+        75,
+        286,
+        106
+      ]
+    },
+    {
+      "label": "AdCas9",
+      "color_rgb": [
+        30,
+        30,
+        30
+      ],
+      "bbox": [
+        188,
+        109,
+        296,
+        144
+      ]
+    }
+  ],
+  "series": [
+    {
+      "series_id": "series_0",
+      "name": "AdUpf1",
+      "legend_label": "AdUpf1",
+      "color_rgb": [
+        249,
+        136,
+        22
+      ],
+      "line_style": "unknown",
+      "confidence": null,
+      "points": [
+        {
+          "x": 13.0264,
+          "y": 168.0821,
+          "x_val": 13.0264,
+          "y_val": 168.0821,
+          "x_px": 189.5,
+          "y_px": 351.0
+        },
+        {
+          "x": 22.0896,
+          "y": 337.2145,
+          "x_val": 22.0896,
+          "y_val": 337.2145,
+          "x_px": 272.0,
+          "y_px": 335.0
+        },
+        {
+          "x": 29.0105,
+          "y": 633.1963,
+          "x_val": 29.0105,
+          "y_val": 633.1963,
+          "x_px": 335.0,
+          "y_px": 307.0
+        },
+        {
+          "x": 36.0963,
+          "y": 1573.9954,
+          "x_val": 36.0963,
+          "y_val": 1573.9954,
+          "x_px": 399.5,
+          "y_px": 218.0
+        },
+        {
+          "x": 43.1271,
+          "y": 2773.7787,
+          "x_val": 43.1271,
+          "y_val": 2773.7787,
+          "x_px": 463.5,
+          "y_px": 104.5
+        }
+      ]
+    },
+    {
+      "series_id": "series_1",
+      "name": "AdCas9",
+      "legend_label": "AdCas9",
+      "color_rgb": [
+        30,
+        30,
+        30
+      ],
+      "line_style": "unknown",
+      "confidence": null,
+      "points": [
+        {
+          "x": 29.0655,
+          "y": 490.4908,
+          "x_val": 29.0655,
+          "y_val": 490.4908,
+          "x_px": 335.5,
+          "y_px": 320.5
+        },
+        {
+          "x": 36.0413,
+          "y": 1246.3013,
+          "x_val": 36.0413,
+          "y_val": 1246.3013,
+          "x_px": 399.0,
+          "y_px": 249.0
+        },
+        {
+          "x": 43.182,
+          "y": 2239.9544,
+          "x_val": 43.182,
+          "y_val": 2239.9544,
+          "x_px": 464.0,
+          "y_px": 155.0
+        }
+      ]
+    }
+  ],
+  "sample_id": "liu_c"
+}

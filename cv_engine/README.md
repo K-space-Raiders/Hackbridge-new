@@ -22,3 +22,19 @@
 # 对单张图表提取数据
 /opt/anaconda3/envs/QUANTAO_SHI_25339060/bin/python3 pipeline.py samples/chart_01_paper_ab.png --out out.json --vis overlay.png
 ```
+
+## 七图复测
+
+在仓库根目录使用已安装依赖的 macOS Python 环境运行。图像来自演示分支 867d909。脚本只读取索引中的 ID 和图像，不需要模型预测或真值文件。
+
+```bash
+mkdir -p /tmp/graph2sci-demo
+git archive 867d909 app/hill_b | tar -x -C /tmp/graph2sci-demo
+python cv_engine/run_seven.py /tmp/graph2sci-demo/app/hill_b cv-seven
+python cv_engine/pipeline.py app/hill_b/chart.png --markers --out hill_b.json
+(cd cv_engine && python -m unittest test_calibration)
+```
+
+批量结果保存在 `predictions/<id>.json` 和 `overlays/<id>.png`。图像路径相对演示目录。绿色为绘图区，黄色圆圈为预测位置。复测使用 macOS Vision，其他 OCR 后端的分词和识别率可能不同。
+
+`--markers` 启用实验性离散标记检测，适用于上部或右侧有英文图例的线性折线图。它根据图例色相、灰度和空心区域区分曲线，不按横轴刻度补点。线型和置信度尚未估计，分别输出 `unknown` 和 `null`。重叠标记、相近颜色和误差线可能造成漏检或误检。原有分割方式仍为单图默认选项。

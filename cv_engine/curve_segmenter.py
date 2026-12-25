@@ -38,7 +38,7 @@ class CurveSeries:
     color_rgb: List[int]
     line_style: str
     points: List[DataPoint]
-    confidence: float
+    confidence: Optional[float]
 
     def to_dict(self) -> dict:
         return {
@@ -47,7 +47,7 @@ class CurveSeries:
             "legend_label": self.legend_label,
             "color_rgb": self.color_rgb,
             "line_style": self.line_style,
-            "confidence": round(self.confidence, 4),
+            "confidence": round(self.confidence, 4) if self.confidence is not None else None,
             "points": [
                 {
                     "x": round(p.x_val, 4),

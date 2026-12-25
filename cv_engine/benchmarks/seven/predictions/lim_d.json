@@ -1,0 +1,262 @@
+{
+  "schema_version": "1.0",
+  "chart_type": "line",
+  "source": "cv_path",
+  "image_path": "samples/lim_d.jpg",
+  "image_size": {
+    "width": 1040,
+    "height": 486
+  },
+  "title": "",
+  "plot_area": {
+    "x_min": 153,
+    "y_min": 117,
+    "x_max": 725,
+    "y_max": 408
+  },
+  "x_axis": {
+    "name": "Days post-treatment",
+    "unit": null,
+    "scale": "linear"
+  },
+  "y_axis": {
+    "name": "Calcein AM Fluorescence (normalized to day 0 BioTracker)",
+    "unit": null,
+    "scale": "linear"
+  },
+  "axes": {
+    "x": {
+      "axis": "x",
+      "label": "Days post-treatment",
+      "scale": "linear",
+      "ticks": [
+        {
+          "value": 0.0,
+          "px": 154.0,
+          "py": 408.0,
+          "raw_text": "0"
+        },
+        {
+          "value": 4.0,
+          "px": 534.0,
+          "py": 408.0,
+          "raw_text": "4"
+        },
+        {
+          "value": 6.0,
+          "px": 723.0,
+          "py": 408.0,
+          "raw_text": "6"
+        }
+      ],
+      "mapping": {
+        "slope": 0.01054215,
+        "intercept": -1.62499157,
+        "r2": 0.999998
+      },
+      "name": "Days post-treatment",
+      "unit": null
+    },
+    "y": {
+      "axis": "y",
+      "label": "Calcein AM Fluorescence (normalized to day 0 BioTracker)",
+      "scale": "linear",
+      "ticks": [
+        {
+          "value": 1.0,
+          "px": 153.0,
+          "py": 179.0,
+          "raw_text": "1.0•"
+        },
+        {
+          "value": 0.5,
+          "px": 153.0,
+          "py": 294.0,
+          "raw_text": "0.5•"
+        },
+        {
+          "value": 0.0,
+          "px": 153.0,
+          "py": 409.0,
+          "raw_text": "0.0•"
+        }
+      ],
+      "mapping": {
+        "slope": -0.00434783,
+        "intercept": 1.77826087,
+        "r2": 1.0
+      },
+      "name": "Calcein AM Fluorescence (normalized to day 0 BioTracker)",
+      "unit": null
+    }
+  },
+  "legends": [
+    {
+      "label": "No treatment control",
+      "color_rgb": [
+        255,
+        255,
+        255
+      ],
+      "bbox": [
+        754,
+        129,
+        1028,
+        150
+      ]
+    },
+    {
+      "label": "Mock transfection",
+      "color_rgb": [
+        30,
+        30,
+        30
+      ],
+      "bbox": [
+        756,
+        167,
+        996,
+        190
+      ]
+    },
+    {
+      "label": "Mock + Staurosporine",
+      "color_rgb": [
+        240,
+        103,
+        33
+      ],
+      "bbox": [
+        805,
+        206,
+        1037,
+        230
+      ]
+    }
+  ],
+  "series": [
+    {
+      "series_id": "series_0",
+      "name": "No treatment control",
+      "legend_label": "No treatment control",
+      "color_rgb": [
+        255,
+        255,
+        255
+      ],
+      "line_style": "unknown",
+      "confidence": null,
+      "points": [
+        {
+          "x": 2.0068,
+          "y": 0.963,
+          "x_val": 2.0068,
+          "y_val": 0.963,
+          "x_px": 344.5,
+          "y_px": 187.5
+        },
+        {
+          "x": 2.9977,
+          "y": 0.9022,
+          "x_val": 2.9977,
+          "y_val": 0.9022,
+          "x_px": 438.5,
+          "y_px": 201.5
+        }
+      ]
+    },
+    {
+      "series_id": "series_1",
+      "name": "Mock transfection",
+      "legend_label": "Mock transfection",
+      "color_rgb": [
+        30,
+        30,
+        30
+      ],
+      "line_style": "unknown",
+      "confidence": null,
+      "points": [
+        {
+          "x": 1.0,
+          "y": 1.1087,
+          "x_val": 1.0,
+          "y_val": 1.1087,
+          "x_px": 249.0,
+          "y_px": 154.0
+        },
+        {
+          "x": 2.0015,
+          "y": 1.0,
+          "x_val": 2.0015,
+          "y_val": 1.0,
+          "x_px": 344.0,
+          "y_px": 179.0
+        },
+        {
+          "x": 3.003,
+          "y": 0.9522,
+          "x_val": 3.003,
+          "y_val": 0.9522,
+          "x_px": 439.0,
+          "y_px": 190.0
+        },
+        {
+          "x": 4.9955,
+          "y": 0.9261,
+          "x_val": 4.9955,
+          "y_val": 0.9261,
+          "x_px": 628.0,
+          "y_px": 196.0
+        }
+      ]
+    },
+    {
+      "series_id": "series_2",
+      "name": "Mock + Staurosporine",
+      "legend_label": "Mock + Staurosporine",
+      "color_rgb": [
+        240,
+        103,
+        33
+      ],
+      "line_style": "unknown",
+      "confidence": null,
+      "points": [
+        {
+          "x": 1.0,
+          "y": 0.2391,
+          "x_val": 1.0,
+          "y_val": 0.2391,
+          "x_px": 249.0,
+          "y_px": 354.0
+        },
+        {
+          "x": 2.0015,
+          "y": 0.0457,
+          "x_val": 2.0015,
+          "y_val": 0.0457,
+          "x_px": 344.0,
+          "y_px": 398.5
+        },
+        {
+          "x": 3.003,
+          "y": 0.0217,
+          "x_val": 3.003,
+          "y_val": 0.0217,
+          "x_px": 439.0,
+          "y_px": 404.0
+        },
+        {
+          "x": 4.9955,
+          "y": 0.0174,
+          "x_val": 4.9955,
+          "y_val": 0.0174,
+          "x_px": 628.0,
+          "y_px": 405.0
+        }
+      ]
+    }
+  ],
+  "sample_id": "lim_d"
+}
