@@ -1,0 +1,386 @@
+{
+  "chart_type": "line",
+  "source": "verification",
+  "tolerances": {
+    "x": 0.07,
+    "x_source": "calibration",
+    "y": 75.0,
+    "y_source": "calibration"
+  },
+  "warnings": [],
+  "sample_id": "e47188_6d",
+  "image_path": "samples/e47188_6d.jpg",
+  "image_size": {
+    "width": 646,
+    "height": 534
+  },
+  "x_axis": {
+    "name": "post-surgery day",
+    "unit": null,
+    "scale": "linear"
+  },
+  "y_axis": {
+    "name": "event rate",
+    "unit": "Hz",
+    "scale": "linear"
+  },
+  "series": [
+    {
+      "name": "first implant",
+      "points": [
+        {
+          "x": 4.9384,
+          "y": 1356.2635,
+          "x_px": 167.0,
+          "y_px": 145.0
+        },
+        {
+          "x": 5.9578,
+          "y": 1103.1748,
+          "x_px": 230.0,
+          "y_px": 203.5
+        },
+        {
+          "x": 10.0189,
+          "y": 1165.9062,
+          "x_px": 481.0,
+          "y_px": 189.0
+        },
+        {
+          "x": 11.0382,
+          "y": 1165.9062,
+          "x_px": 544.0,
+          "y_px": 189.0
+        },
+        {
+          "x": 12.0494,
+          "y": 227.0986,
+          "x_px": 606.5,
+          "y_px": 406.0
+        }
+      ],
+      "cv_index": 0,
+      "vlm_index": 0,
+      "match": "name"
+    },
+    {
+      "name": "re-implant",
+      "points": [
+        {
+          "x": 4.9465,
+          "y": 449.9031,
+          "x_px": 167.5,
+          "y_px": 354.5
+        },
+        {
+          "x": 5.9578,
+          "y": 276.8511,
+          "x_px": 230.0,
+          "y_px": 394.5
+        },
+        {
+          "x": 6.9771,
+          "y": 201.1408,
+          "x_px": 293.0,
+          "y_px": 412.0
+        },
+        {
+          "x": 7.9883,
+          "y": 291.9931,
+          "x_px": 355.5,
+          "y_px": 391.0
+        },
+        {
+          "x": 8.9995,
+          "y": 209.7934,
+          "x_px": 418.0,
+          "y_px": 410.0
+        }
+      ],
+      "cv_index": 1,
+      "vlm_index": 1,
+      "match": "name"
+    }
+  ],
+  "aligned_points": [
+    {
+      "series": "first implant",
+      "cv": {
+        "series_index": 0,
+        "point_index": 0,
+        "name": "first implant",
+        "x": 4.9384,
+        "x_px": 167.0,
+        "y": 1356.2635,
+        "y_px": 145.0
+      },
+      "vlm": {
+        "series_index": 0,
+        "point_index": 0,
+        "name": "first implant",
+        "x": 5.0,
+        "x_px": 170.8,
+        "y": 1353.025937,
+        "y_px": 145.75,
+        "projected": true
+      },
+      "delta": {
+        "x": 0.06160000000000032,
+        "y": -3.237562999999909
+      },
+      "match": "name"
+    },
+    {
+      "series": "first implant",
+      "cv": {
+        "series_index": 0,
+        "point_index": 1,
+        "name": "first implant",
+        "x": 5.9578,
+        "x_px": 230.0,
+        "y": 1103.1748,
+        "y_px": 203.5
+      },
+      "vlm": {
+        "series_index": 0,
+        "point_index": 1,
+        "name": "first implant",
+        "x": 6.002273,
+        "x_px": 232.75,
+        "y": 1097.982709,
+        "y_px": 204.7,
+        "projected": true
+      },
+      "delta": {
+        "x": 0.044472999999999985,
+        "y": -5.192090999999891
+      },
+      "match": "name"
+    },
+    {
+      "series": "first implant",
+      "cv": {
+        "series_index": 0,
+        "point_index": 2,
+        "name": "first implant",
+        "x": 10.0189,
+        "x_px": 481.0,
+        "y": 1165.9062,
+        "y_px": 189.0
+      },
+      "vlm": {
+        "series_index": 0,
+        "point_index": 2,
+        "name": "first implant",
+        "x": 9.995455,
+        "x_px": 479.55,
+        "y": 1167.146974,
+        "y_px": 188.71,
+        "projected": true
+      },
+      "delta": {
+        "x": -0.023445000000000604,
+        "y": 1.2407740000001013
+      },
+      "match": "name"
+    },
+    {
+      "series": "first implant",
+      "cv": {
+        "series_index": 0,
+        "point_index": 3,
+        "name": "first implant",
+        "x": 11.0382,
+        "x_px": 544.0,
+        "y": 1165.9062,
+        "y_px": 189.0
+      },
+      "vlm": {
+        "series_index": 0,
+        "point_index": 3,
+        "name": "first implant",
+        "x": 10.997727,
+        "x_px": 541.5,
+        "y": 1162.824207,
+        "y_px": 189.71,
+        "projected": true
+      },
+      "delta": {
+        "x": -0.040473000000000425,
+        "y": -3.0819930000000113
+      },
+      "match": "name"
+    },
+    {
+      "series": "first implant",
+      "cv": {
+        "series_index": 0,
+        "point_index": 4,
+        "name": "first implant",
+        "x": 12.0494,
+        "x_px": 606.5,
+        "y": 227.0986,
+        "y_px": 406.0
+      },
+      "vlm": {
+        "series_index": 0,
+        "point_index": 4,
+        "name": "first implant",
+        "x": 12.0,
+        "x_px": 603.45,
+        "y": 224.783862,
+        "y_px": 406.54,
+        "projected": true
+      },
+      "delta": {
+        "x": -0.04940000000000033,
+        "y": -2.3147380000000055
+      },
+      "match": "name"
+    },
+    {
+      "series": "re-implant",
+      "cv": {
+        "series_index": 1,
+        "point_index": 0,
+        "name": "re-implant",
+        "x": 4.9465,
+        "x_px": 167.5,
+        "y": 449.9031,
+        "y_px": 354.5
+      },
+      "vlm": {
+        "series_index": 1,
+        "point_index": 0,
+        "name": "re-implant",
+        "x": 5.0,
+        "x_px": 170.8,
+        "y": 449.567723,
+        "y_px": 354.58,
+        "projected": true
+      },
+      "delta": {
+        "x": 0.05349999999999966,
+        "y": -0.33537699999999404
+      },
+      "match": "name"
+    },
+    {
+      "series": "re-implant",
+      "cv": {
+        "series_index": 1,
+        "point_index": 1,
+        "name": "re-implant",
+        "x": 5.9578,
+        "x_px": 230.0,
+        "y": 276.8511,
+        "y_px": 394.5
+      },
+      "vlm": {
+        "series_index": 1,
+        "point_index": 1,
+        "name": "re-implant",
+        "x": 6.002273,
+        "x_px": 232.75,
+        "y": 276.657061,
+        "y_px": 394.54,
+        "projected": true
+      },
+      "delta": {
+        "x": 0.044472999999999985,
+        "y": -0.1940389999999752
+      },
+      "match": "name"
+    },
+    {
+      "series": "re-implant",
+      "cv": {
+        "series_index": 1,
+        "point_index": 2,
+        "name": "re-implant",
+        "x": 6.9771,
+        "x_px": 293.0,
+        "y": 201.1408,
+        "y_px": 412.0
+      },
+      "vlm": {
+        "series_index": 1,
+        "point_index": 2,
+        "name": "re-implant",
+        "x": 6.988636,
+        "x_px": 293.71,
+        "y": 198.847262,
+        "y_px": 412.53,
+        "projected": true
+      },
+      "delta": {
+        "x": 0.011535999999999547,
+        "y": -2.2935380000000123
+      },
+      "match": "name"
+    },
+    {
+      "series": "re-implant",
+      "cv": {
+        "series_index": 1,
+        "point_index": 3,
+        "name": "re-implant",
+        "x": 7.9883,
+        "x_px": 355.5,
+        "y": 291.9931,
+        "y_px": 391.0
+      },
+      "vlm": {
+        "series_index": 1,
+        "point_index": 3,
+        "name": "re-implant",
+        "x": 7.990909,
+        "x_px": 355.66,
+        "y": 293.948127,
+        "y_px": 390.55,
+        "projected": true
+      },
+      "delta": {
+        "x": 0.0026090000000005276,
+        "y": 1.9550269999999728
+      },
+      "match": "name"
+    },
+    {
+      "series": "re-implant",
+      "cv": {
+        "series_index": 1,
+        "point_index": 4,
+        "name": "re-implant",
+        "x": 8.9995,
+        "x_px": 418.0,
+        "y": 209.7934,
+        "y_px": 410.0
+      },
+      "vlm": {
+        "series_index": 1,
+        "point_index": 4,
+        "name": "re-implant",
+        "x": 9.009091,
+        "x_px": 418.59,
+        "y": 207.492795,
+        "y_px": 410.53,
+        "projected": true
+      },
+      "delta": {
+        "x": 0.00959100000000035,
+        "y": -2.3006049999999902
+      },
+      "match": "name"
+    }
+  ],
+  "disputed_points": [],
+  "summary": {
+    "cv_points": 10,
+    "vlm_points": 10,
+    "aligned": 10,
+    "disputed": 0,
+    "by_reason": {}
+  },
+  "vlm_mode": "assisted"
+}

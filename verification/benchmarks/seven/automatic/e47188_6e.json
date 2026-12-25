@@ -1,0 +1,436 @@
+{
+  "chart_type": "line",
+  "source": "verification",
+  "tolerances": {
+    "x": 0.07,
+    "x_source": "calibration",
+    "y": 0.15000000000000002,
+    "y_source": "calibration"
+  },
+  "warnings": [],
+  "sample_id": "e47188_6e",
+  "image_path": "samples/e47188_6e.jpg",
+  "image_size": {
+    "width": 570,
+    "height": 534
+  },
+  "x_axis": {
+    "name": "post-surgery day",
+    "unit": null,
+    "scale": "linear"
+  },
+  "y_axis": {
+    "name": "SNR",
+    "unit": "a.u.",
+    "scale": "linear"
+  },
+  "series": [
+    {
+      "name": "first implant",
+      "points": [
+        {
+          "x": 5.0264,
+          "y": 5.8793,
+          "x_px": 96.5,
+          "y_px": 126.0
+        },
+        {
+          "x": 6.0269,
+          "y": 5.0948,
+          "x_px": 159.0,
+          "y_px": 217.0
+        },
+        {
+          "x": 10.0447,
+          "y": 5.5862,
+          "x_px": 410.0,
+          "y_px": 160.0
+        },
+        {
+          "x": 12.0616,
+          "y": 3.6724,
+          "x_px": 536.0,
+          "y_px": 382.0
+        }
+      ],
+      "cv_index": 0,
+      "vlm_index": 0,
+      "match": "name"
+    }
+  ],
+  "aligned_points": [
+    {
+      "series": "first implant",
+      "cv": {
+        "series_index": 0,
+        "point_index": 0,
+        "name": "first implant",
+        "x": 5.0264,
+        "x_px": 96.5,
+        "y": 5.8793,
+        "y_px": 126.0
+      },
+      "vlm": {
+        "series_index": 0,
+        "point_index": 0,
+        "name": "first implant",
+        "x": 5,
+        "x_px": 94.85,
+        "y": 5.9,
+        "y_px": 123.6,
+        "projected": true
+      },
+      "delta": {
+        "x": -0.026399999999999757,
+        "y": 0.020700000000000607
+      },
+      "match": "name"
+    },
+    {
+      "series": "first implant",
+      "cv": {
+        "series_index": 0,
+        "point_index": 1,
+        "name": "first implant",
+        "x": 6.0269,
+        "x_px": 159.0,
+        "y": 5.0948,
+        "y_px": 217.0
+      },
+      "vlm": {
+        "series_index": 0,
+        "point_index": 1,
+        "name": "first implant",
+        "x": 6,
+        "x_px": 157.32,
+        "y": 5.2,
+        "y_px": 204.8,
+        "projected": true
+      },
+      "delta": {
+        "x": -0.026900000000000368,
+        "y": 0.10519999999999996
+      },
+      "match": "name"
+    },
+    {
+      "series": "first implant",
+      "cv": {
+        "series_index": 0,
+        "point_index": 2,
+        "name": "first implant",
+        "x": 10.0447,
+        "x_px": 410.0,
+        "y": 5.5862,
+        "y_px": 160.0
+      },
+      "vlm": {
+        "series_index": 0,
+        "point_index": 5,
+        "name": "first implant",
+        "x": 10,
+        "x_px": 407.21,
+        "y": 5.7,
+        "y_px": 146.8,
+        "projected": true
+      },
+      "delta": {
+        "x": -0.04470000000000063,
+        "y": 0.11380000000000035
+      },
+      "match": "name"
+    },
+    {
+      "series": "first implant",
+      "cv": {
+        "series_index": 0,
+        "point_index": 4,
+        "name": "first implant",
+        "x": 12.0616,
+        "x_px": 536.0,
+        "y": 3.6724,
+        "y_px": 382.0
+      },
+      "vlm": {
+        "series_index": 0,
+        "point_index": 7,
+        "name": "first implant",
+        "x": 12,
+        "x_px": 532.15,
+        "y": 3.8,
+        "y_px": 367.2,
+        "projected": true
+      },
+      "delta": {
+        "x": -0.06160000000000032,
+        "y": 0.1275999999999997
+      },
+      "match": "name"
+    }
+  ],
+  "disputed_points": [
+    {
+      "cv": {
+        "series_index": 0,
+        "point_index": 3,
+        "name": "first implant",
+        "x": 11.0532,
+        "x_px": 473.0,
+        "y": 5.069,
+        "y_px": 220.0
+      },
+      "vlm": {
+        "series_index": 0,
+        "point_index": 6,
+        "name": "first implant",
+        "x": 11,
+        "x_px": 469.68,
+        "y": 5.5,
+        "y_px": 170.0,
+        "projected": true
+      },
+      "reason_code": "y_conflict",
+      "reason": "同一曲线的横坐标已配对，纵坐标差超过容差",
+      "delta": {
+        "x": -0.05320000000000036,
+        "y": 0.43100000000000005
+      }
+    },
+    {
+      "cv": null,
+      "vlm": {
+        "series_index": 0,
+        "point_index": 2,
+        "name": "first implant",
+        "x": 7,
+        "x_px": 219.79,
+        "y": 4.8,
+        "y_px": 251.2,
+        "projected": true
+      },
+      "reason_code": "vlm_only",
+      "reason": "同一曲线在横坐标容差内缺少 CV 点"
+    },
+    {
+      "cv": null,
+      "vlm": {
+        "series_index": 0,
+        "point_index": 3,
+        "name": "first implant",
+        "x": 8,
+        "x_px": 282.26,
+        "y": 5.1,
+        "y_px": 216.4,
+        "projected": true
+      },
+      "reason_code": "vlm_only",
+      "reason": "同一曲线在横坐标容差内缺少 CV 点"
+    },
+    {
+      "cv": null,
+      "vlm": {
+        "series_index": 0,
+        "point_index": 4,
+        "name": "first implant",
+        "x": 9,
+        "x_px": 344.74,
+        "y": 5.3,
+        "y_px": 193.2,
+        "projected": true
+      },
+      "reason_code": "vlm_only",
+      "reason": "同一曲线在横坐标容差内缺少 CV 点"
+    },
+    {
+      "cv": {
+        "series_index": 1,
+        "point_index": 0,
+        "name": "re-implant",
+        "x": 5.0264,
+        "x_px": 96.5,
+        "y": 5.4138,
+        "y_px": 180.0
+      },
+      "vlm": {
+        "series_index": 1,
+        "point_index": 0,
+        "name": "re-implant",
+        "x": 5,
+        "x_px": 94.85,
+        "y": 5.9,
+        "y_px": 123.6,
+        "projected": true
+      },
+      "reason_code": "y_conflict",
+      "reason": "同一曲线的横坐标已配对，纵坐标差超过容差",
+      "delta": {
+        "x": -0.026399999999999757,
+        "y": 0.4862000000000002
+      }
+    },
+    {
+      "cv": {
+        "series_index": 1,
+        "point_index": 1,
+        "name": "re-implant",
+        "x": 6.0349,
+        "x_px": 159.5,
+        "y": 4.5302,
+        "y_px": 282.5
+      },
+      "vlm": {
+        "series_index": 1,
+        "point_index": 1,
+        "name": "re-implant",
+        "x": 6,
+        "x_px": 157.32,
+        "y": 5.2,
+        "y_px": 204.8,
+        "projected": true
+      },
+      "reason_code": "y_conflict",
+      "reason": "同一曲线的横坐标已配对，纵坐标差超过容差",
+      "delta": {
+        "x": -0.034900000000000375,
+        "y": 0.6698000000000004
+      }
+    },
+    {
+      "cv": {
+        "series_index": 1,
+        "point_index": 2,
+        "name": "re-implant",
+        "x": 7.0353,
+        "x_px": 222.0,
+        "y": 4.4569,
+        "y_px": 291.0
+      },
+      "vlm": {
+        "series_index": 1,
+        "point_index": 2,
+        "name": "re-implant",
+        "x": 7,
+        "x_px": 219.79,
+        "y": 4.8,
+        "y_px": 251.2,
+        "projected": true
+      },
+      "reason_code": "y_conflict",
+      "reason": "同一曲线的横坐标已配对，纵坐标差超过容差",
+      "delta": {
+        "x": -0.03530000000000033,
+        "y": 0.34309999999999974
+      }
+    },
+    {
+      "cv": {
+        "series_index": 1,
+        "point_index": 3,
+        "name": "re-implant",
+        "x": 8.0438,
+        "x_px": 285.0,
+        "y": 4.9138,
+        "y_px": 238.0
+      },
+      "vlm": {
+        "series_index": 1,
+        "point_index": 3,
+        "name": "re-implant",
+        "x": 8,
+        "x_px": 282.26,
+        "y": 5.1,
+        "y_px": 216.4,
+        "projected": true
+      },
+      "reason_code": "y_conflict",
+      "reason": "同一曲线的横坐标已配对，纵坐标差超过容差",
+      "delta": {
+        "x": -0.04379999999999917,
+        "y": 0.18619999999999948
+      }
+    },
+    {
+      "cv": {
+        "series_index": 1,
+        "point_index": 4,
+        "name": "re-implant",
+        "x": 9.0442,
+        "x_px": 347.5,
+        "y": 4.4138,
+        "y_px": 296.0
+      },
+      "vlm": {
+        "series_index": 1,
+        "point_index": 4,
+        "name": "re-implant",
+        "x": 9,
+        "x_px": 344.74,
+        "y": 5.3,
+        "y_px": 193.2,
+        "projected": true
+      },
+      "reason_code": "y_conflict",
+      "reason": "同一曲线的横坐标已配对，纵坐标差超过容差",
+      "delta": {
+        "x": -0.04420000000000002,
+        "y": 0.8861999999999997
+      }
+    },
+    {
+      "cv": null,
+      "vlm": {
+        "series_index": 1,
+        "point_index": 5,
+        "name": "re-implant",
+        "x": 10,
+        "x_px": 407.21,
+        "y": 5.7,
+        "y_px": 146.8,
+        "projected": true
+      },
+      "reason_code": "vlm_only",
+      "reason": "同一曲线在横坐标容差内缺少 CV 点"
+    },
+    {
+      "cv": null,
+      "vlm": {
+        "series_index": 1,
+        "point_index": 6,
+        "name": "re-implant",
+        "x": 11,
+        "x_px": 469.68,
+        "y": 5.5,
+        "y_px": 170.0,
+        "projected": true
+      },
+      "reason_code": "vlm_only",
+      "reason": "同一曲线在横坐标容差内缺少 CV 点"
+    },
+    {
+      "cv": null,
+      "vlm": {
+        "series_index": 1,
+        "point_index": 7,
+        "name": "re-implant",
+        "x": 12,
+        "x_px": 532.15,
+        "y": 3.8,
+        "y_px": 367.2,
+        "projected": true
+      },
+      "reason_code": "vlm_only",
+      "reason": "同一曲线在横坐标容差内缺少 CV 点"
+    }
+  ],
+  "summary": {
+    "cv_points": 10,
+    "vlm_points": 16,
+    "aligned": 4,
+    "disputed": 12,
+    "by_reason": {
+      "y_conflict": 6,
+      "vlm_only": 6
+    }
+  },
+  "vlm_mode": "automatic"
+}
