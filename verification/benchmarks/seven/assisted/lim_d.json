@@ -1,0 +1,427 @@
+{
+  "chart_type": "line",
+  "source": "verification",
+  "tolerances": {
+    "x": 0.06,
+    "x_source": "calibration",
+    "y": 0.05,
+    "y_source": "calibration"
+  },
+  "warnings": [],
+  "sample_id": "lim_d",
+  "image_path": "samples/lim_d.jpg",
+  "image_size": {
+    "width": 1040,
+    "height": 486
+  },
+  "x_axis": {
+    "name": "Days post-treatment",
+    "unit": null,
+    "scale": "linear"
+  },
+  "y_axis": {
+    "name": "Calcein AM Fluorescence (normalized to day 0 BioTracker)",
+    "unit": null,
+    "scale": "linear"
+  },
+  "series": [
+    {
+      "name": "No treatment control",
+      "points": [
+        {
+          "x": 2.0068,
+          "y": 0.963,
+          "x_px": 344.5,
+          "y_px": 187.5
+        },
+        {
+          "x": 2.9977,
+          "y": 0.9022,
+          "x_px": 438.5,
+          "y_px": 201.5
+        }
+      ],
+      "cv_index": 0,
+      "vlm_index": 0,
+      "match": "name"
+    },
+    {
+      "name": "Mock transfection",
+      "points": [
+        {
+          "x": 1.0,
+          "y": 1.1087,
+          "x_px": 249.0,
+          "y_px": 154.0
+        },
+        {
+          "x": 2.0015,
+          "y": 1.0,
+          "x_px": 344.0,
+          "y_px": 179.0
+        },
+        {
+          "x": 3.003,
+          "y": 0.9522,
+          "x_px": 439.0,
+          "y_px": 190.0
+        },
+        {
+          "x": 4.9955,
+          "y": 0.9261,
+          "x_px": 628.0,
+          "y_px": 196.0
+        }
+      ],
+      "cv_index": 1,
+      "vlm_index": 1,
+      "match": "name"
+    },
+    {
+      "name": "Mock + Staurosporine",
+      "points": [
+        {
+          "x": 1.0,
+          "y": 0.2391,
+          "x_px": 249.0,
+          "y_px": 354.0
+        },
+        {
+          "x": 2.0015,
+          "y": 0.0457,
+          "x_px": 344.0,
+          "y_px": 398.5
+        },
+        {
+          "x": 3.003,
+          "y": 0.0217,
+          "x_px": 439.0,
+          "y_px": 404.0
+        },
+        {
+          "x": 4.9955,
+          "y": 0.0174,
+          "x_px": 628.0,
+          "y_px": 405.0
+        }
+      ],
+      "cv_index": 2,
+      "vlm_index": 2,
+      "match": "name"
+    }
+  ],
+  "aligned_points": [
+    {
+      "series": "No treatment control",
+      "cv": {
+        "series_index": 0,
+        "point_index": 0,
+        "name": "No treatment control",
+        "x": 2.0068,
+        "x_px": 344.5,
+        "y": 0.963,
+        "y_px": 187.5
+      },
+      "vlm": {
+        "series_index": 0,
+        "point_index": 1,
+        "name": "No treatment control",
+        "x": 1.996479,
+        "x_px": 343.52,
+        "y": 0.952174,
+        "y_px": 190.0,
+        "projected": true
+      },
+      "delta": {
+        "x": -0.010321000000000247,
+        "y": -0.010826000000000002
+      },
+      "match": "name"
+    },
+    {
+      "series": "No treatment control",
+      "cv": {
+        "series_index": 0,
+        "point_index": 1,
+        "name": "No treatment control",
+        "x": 2.9977,
+        "x_px": 438.5,
+        "y": 0.9022,
+        "y_px": 201.5
+      },
+      "vlm": {
+        "series_index": 0,
+        "point_index": 2,
+        "name": "No treatment control",
+        "x": 2.989437,
+        "x_px": 437.71,
+        "y": 0.891304,
+        "y_px": 204.0,
+        "projected": true
+      },
+      "delta": {
+        "x": -0.00826299999999991,
+        "y": -0.010896000000000017
+      },
+      "match": "name"
+    },
+    {
+      "series": "Mock transfection",
+      "cv": {
+        "series_index": 1,
+        "point_index": 0,
+        "name": "Mock transfection",
+        "x": 1.0,
+        "x_px": 249.0,
+        "y": 1.1087,
+        "y_px": 154.0
+      },
+      "vlm": {
+        "series_index": 1,
+        "point_index": 0,
+        "name": "Mock transfection",
+        "x": 0.982394,
+        "x_px": 247.33,
+        "y": 1.113043,
+        "y_px": 153.0,
+        "projected": true
+      },
+      "delta": {
+        "x": -0.01760600000000001,
+        "y": 0.004342999999999986
+      },
+      "match": "name"
+    },
+    {
+      "series": "Mock transfection",
+      "cv": {
+        "series_index": 1,
+        "point_index": 1,
+        "name": "Mock transfection",
+        "x": 2.0015,
+        "x_px": 344.0,
+        "y": 1.0,
+        "y_px": 179.0
+      },
+      "vlm": {
+        "series_index": 1,
+        "point_index": 1,
+        "name": "Mock transfection",
+        "x": 1.996479,
+        "x_px": 343.52,
+        "y": 0.995652,
+        "y_px": 180.0,
+        "projected": true
+      },
+      "delta": {
+        "x": -0.005021000000000164,
+        "y": -0.0043480000000000185
+      },
+      "match": "name"
+    },
+    {
+      "series": "Mock transfection",
+      "cv": {
+        "series_index": 1,
+        "point_index": 2,
+        "name": "Mock transfection",
+        "x": 3.003,
+        "x_px": 439.0,
+        "y": 0.9522,
+        "y_px": 190.0
+      },
+      "vlm": {
+        "series_index": 1,
+        "point_index": 2,
+        "name": "Mock transfection",
+        "x": 3.0,
+        "x_px": 438.71,
+        "y": 0.943478,
+        "y_px": 192.0,
+        "projected": true
+      },
+      "delta": {
+        "x": -0.0030000000000001137,
+        "y": -0.008722000000000008
+      },
+      "match": "name"
+    },
+    {
+      "series": "Mock transfection",
+      "cv": {
+        "series_index": 1,
+        "point_index": 3,
+        "name": "Mock transfection",
+        "x": 4.9955,
+        "x_px": 628.0,
+        "y": 0.9261,
+        "y_px": 196.0
+      },
+      "vlm": {
+        "series_index": 1,
+        "point_index": 3,
+        "name": "Mock transfection",
+        "x": 4.996479,
+        "x_px": 628.09,
+        "y": 0.917391,
+        "y_px": 198.0,
+        "projected": true
+      },
+      "delta": {
+        "x": 0.0009790000000000632,
+        "y": -0.008709000000000078
+      },
+      "match": "name"
+    },
+    {
+      "series": "Mock + Staurosporine",
+      "cv": {
+        "series_index": 2,
+        "point_index": 0,
+        "name": "Mock + Staurosporine",
+        "x": 1.0,
+        "x_px": 249.0,
+        "y": 0.2391,
+        "y_px": 354.0
+      },
+      "vlm": {
+        "series_index": 2,
+        "point_index": 0,
+        "name": "Mock + Staurosporine",
+        "x": 1.003521,
+        "x_px": 249.33,
+        "y": 0.230435,
+        "y_px": 356.0,
+        "projected": true
+      },
+      "delta": {
+        "x": 0.0035210000000001074,
+        "y": -0.008665000000000006
+      },
+      "match": "name"
+    },
+    {
+      "series": "Mock + Staurosporine",
+      "cv": {
+        "series_index": 2,
+        "point_index": 1,
+        "name": "Mock + Staurosporine",
+        "x": 2.0015,
+        "x_px": 344.0,
+        "y": 0.0457,
+        "y_px": 398.5
+      },
+      "vlm": {
+        "series_index": 2,
+        "point_index": 1,
+        "name": "Mock + Staurosporine",
+        "x": 1.996479,
+        "x_px": 343.52,
+        "y": 0.03913,
+        "y_px": 400.0,
+        "projected": true
+      },
+      "delta": {
+        "x": -0.005021000000000164,
+        "y": -0.0065699999999999995
+      },
+      "match": "name"
+    },
+    {
+      "series": "Mock + Staurosporine",
+      "cv": {
+        "series_index": 2,
+        "point_index": 2,
+        "name": "Mock + Staurosporine",
+        "x": 3.003,
+        "x_px": 439.0,
+        "y": 0.0217,
+        "y_px": 404.0
+      },
+      "vlm": {
+        "series_index": 2,
+        "point_index": 2,
+        "name": "Mock + Staurosporine",
+        "x": 3.0,
+        "x_px": 438.71,
+        "y": 0.013043,
+        "y_px": 406.0,
+        "projected": true
+      },
+      "delta": {
+        "x": -0.0030000000000001137,
+        "y": -0.008657
+      },
+      "match": "name"
+    },
+    {
+      "series": "Mock + Staurosporine",
+      "cv": {
+        "series_index": 2,
+        "point_index": 3,
+        "name": "Mock + Staurosporine",
+        "x": 4.9955,
+        "x_px": 628.0,
+        "y": 0.0174,
+        "y_px": 405.0
+      },
+      "vlm": {
+        "series_index": 2,
+        "point_index": 3,
+        "name": "Mock + Staurosporine",
+        "x": 4.996479,
+        "x_px": 628.09,
+        "y": 0.004348,
+        "y_px": 408.0,
+        "projected": true
+      },
+      "delta": {
+        "x": 0.0009790000000000632,
+        "y": -0.013051999999999998
+      },
+      "match": "name"
+    }
+  ],
+  "disputed_points": [
+    {
+      "cv": null,
+      "vlm": {
+        "series_index": 0,
+        "point_index": 0,
+        "name": "No treatment control",
+        "x": 0.992958,
+        "x_px": 248.33,
+        "y": 1.104348,
+        "y_px": 155.0,
+        "projected": true
+      },
+      "reason_code": "vlm_only",
+      "reason": "同一曲线在横坐标容差内缺少 CV 点"
+    },
+    {
+      "cv": null,
+      "vlm": {
+        "series_index": 0,
+        "point_index": 3,
+        "name": "No treatment control",
+        "x": 5.007042,
+        "x_px": 629.1,
+        "y": 0.886957,
+        "y_px": 205.0,
+        "projected": true
+      },
+      "reason_code": "vlm_only",
+      "reason": "同一曲线在横坐标容差内缺少 CV 点"
+    }
+  ],
+  "summary": {
+    "cv_points": 10,
+    "vlm_points": 12,
+    "aligned": 10,
+    "disputed": 2,
+    "by_reason": {
+      "vlm_only": 2
+    }
+  },
+  "vlm_mode": "assisted"
+}

@@ -73,6 +73,18 @@ class VerificationTests(unittest.TestCase):
         self.assertEqual((row["vlm"]["x_px"], row["vlm"]["y_px"]), (7.5, 39))
         self.assertEqual(vlm, original)
 
+    def test_ocr_superscripts_and_case_sensitive_units(self):
+        cv = chart(("A", [(0, 2)]))
+        vlm = deepcopy(cv)
+        cv["y_axis"]["unit"], vlm["y_axis"]["unit"] = "mm3", "mm³"
+        report = verify(cv, vlm)
+        self.assertEqual(report["summary"]["aligned"], 1)
+        self.assertEqual(report["warnings"], [
+            {"axis": "y_axis", "cv_unit": "mm3", "vlm_unit": "mm³"},
+        ])
+        cv["y_axis"]["unit"], vlm["y_axis"]["unit"] = "mV", "MV"
+        self.assertEqual(verify(cv, vlm)["summary"]["by_reason"], {"unit_mismatch": 2})
+
     def test_conflicting_units_and_unusable_mapping_block_alignment(self):
         cv = chart(("A", [(0, 2)]))
         vlm = deepcopy(cv)

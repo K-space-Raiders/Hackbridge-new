@@ -277,7 +277,10 @@ def verify(cv, vlm, *, sample_id=None, tolerances=None):
         report[axis] = {field: b[field] or a[field] for field in b}
         if a["unit"] != b["unit"]:
             report["warnings"].append({"axis": axis, "cv_unit": a["unit"], "vlm_unit": b["unit"]})
-            if a["unit"] and b["unit"]:
+            # Keep the OCR spelling in warnings. Superscripts can be lost
+            # (mm³ -> mm3), but case is significant for SI prefixes.
+            units = {unicodedata.normalize("NFKC", u) for u in (a["unit"], b["unit"]) if u}
+            if len(units) == 2:
                 blocked = "unit_mismatch"
         geometry = axes.get(key, {})
         if not isinstance(geometry, dict):

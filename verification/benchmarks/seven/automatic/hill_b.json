@@ -1,0 +1,671 @@
+{
+  "chart_type": "line",
+  "source": "verification",
+  "tolerances": {
+    "x": 8.0,
+    "x_source": "calibration",
+    "y": 4.0,
+    "y_source": "calibration"
+  },
+  "warnings": [
+    {
+      "axis": "y_axis",
+      "cv_unit": null,
+      "vlm_unit": "spikes"
+    }
+  ],
+  "sample_id": "hill_b",
+  "image_path": "chart.png",
+  "image_size": {
+    "width": 472,
+    "height": 368
+  },
+  "x_axis": {
+    "name": "Injecteded current",
+    "unit": "pA",
+    "scale": "linear"
+  },
+  "y_axis": {
+    "name": "Spikes",
+    "unit": "spikes",
+    "scale": "linear"
+  },
+  "series": [],
+  "aligned_points": [],
+  "disputed_points": [
+    {
+      "cv": {
+        "series_index": 0,
+        "point_index": 1,
+        "name": "WT",
+        "x": 98.641,
+        "x_px": 135.0,
+        "y": 4.101,
+        "y_px": 277.0
+      },
+      "vlm": {
+        "series_index": 0,
+        "point_index": 0,
+        "name": "WT",
+        "x": 100,
+        "x_px": 135.6,
+        "y": 30,
+        "y_px": 201.1,
+        "projected": true
+      },
+      "reason_code": "y_conflict",
+      "reason": "同一曲线的横坐标已配对，纵坐标差超过容差",
+      "delta": {
+        "x": 1.3589999999999947,
+        "y": 25.899
+      }
+    },
+    {
+      "cv": {
+        "series_index": 0,
+        "point_index": 3,
+        "name": "WT",
+        "x": 198.6395,
+        "x_px": 179.0,
+        "y": 16.7271,
+        "y_px": 240.0
+      },
+      "vlm": {
+        "series_index": 0,
+        "point_index": 1,
+        "name": "WT",
+        "x": 200,
+        "x_px": 179.6,
+        "y": 40,
+        "y_px": 171.8,
+        "projected": true
+      },
+      "reason_code": "y_conflict",
+      "reason": "同一曲线的横坐标已配对，纵坐标差超过容差",
+      "delta": {
+        "x": 1.3605000000000018,
+        "y": 23.2729
+      }
+    },
+    {
+      "cv": {
+        "series_index": 0,
+        "point_index": 5,
+        "name": "WT",
+        "x": 298.6379,
+        "x_px": 223.0,
+        "y": 30.3769,
+        "y_px": 200.0
+      },
+      "vlm": {
+        "series_index": 0,
+        "point_index": 2,
+        "name": "WT",
+        "x": 300,
+        "x_px": 223.6,
+        "y": 50,
+        "y_px": 142.5,
+        "projected": true
+      },
+      "reason_code": "y_conflict",
+      "reason": "同一曲线的横坐标已配对，纵坐标差超过容差",
+      "delta": {
+        "x": 1.362099999999998,
+        "y": 19.6231
+      }
+    },
+    {
+      "cv": {
+        "series_index": 0,
+        "point_index": 7,
+        "name": "WT",
+        "x": 399.7727,
+        "x_px": 267.5,
+        "y": 35.4956,
+        "y_px": 185.0
+      },
+      "vlm": {
+        "series_index": 0,
+        "point_index": 3,
+        "name": "WT",
+        "x": 400,
+        "x_px": 267.6,
+        "y": 60,
+        "y_px": 113.19,
+        "projected": true
+      },
+      "reason_code": "y_conflict",
+      "reason": "同一曲线的横坐标已配对，纵坐标差超过容差",
+      "delta": {
+        "x": 0.22730000000001382,
+        "y": 24.504399999999997
+      }
+    },
+    {
+      "cv": {
+        "series_index": 0,
+        "point_index": 9,
+        "name": "WT",
+        "x": 497.4985,
+        "x_px": 310.5,
+        "y": 37.3724,
+        "y_px": 179.5
+      },
+      "vlm": {
+        "series_index": 0,
+        "point_index": 4,
+        "name": "WT",
+        "x": 500,
+        "x_px": 311.6,
+        "y": 70,
+        "y_px": 83.89,
+        "projected": true
+      },
+      "reason_code": "y_conflict",
+      "reason": "同一曲线的横坐标已配对，纵坐标差超过容差",
+      "delta": {
+        "x": 2.5015000000000214,
+        "y": 32.6276
+      }
+    },
+    {
+      "cv": {
+        "series_index": 0,
+        "point_index": 11,
+        "name": "WT",
+        "x": 597.4969,
+        "x_px": 354.5,
+        "y": 32.2537,
+        "y_px": 194.5
+      },
+      "vlm": {
+        "series_index": 0,
+        "point_index": 5,
+        "name": "WT",
+        "x": 600,
+        "x_px": 355.6,
+        "y": 80,
+        "y_px": 54.58,
+        "projected": true
+      },
+      "reason_code": "y_conflict",
+      "reason": "同一曲线的横坐标已配对，纵坐标差超过容差",
+      "delta": {
+        "x": 2.5031000000000176,
+        "y": 47.7463
+      }
+    },
+    {
+      "cv": {
+        "series_index": 0,
+        "point_index": 0,
+        "name": "WT",
+        "x": 48.6418,
+        "x_px": 113.0,
+        "y": 0.3473,
+        "y_px": 288.0
+      },
+      "vlm": null,
+      "reason_code": "cv_only",
+      "reason": "同一曲线在横坐标容差内缺少 VLM 点"
+    },
+    {
+      "cv": {
+        "series_index": 0,
+        "point_index": 2,
+        "name": "WT",
+        "x": 148.6403,
+        "x_px": 157.0,
+        "y": 9.5609,
+        "y_px": 261.0
+      },
+      "vlm": null,
+      "reason_code": "cv_only",
+      "reason": "同一曲线在横坐标容差内缺少 VLM 点"
+    },
+    {
+      "cv": {
+        "series_index": 0,
+        "point_index": 4,
+        "name": "WT",
+        "x": 248.6387,
+        "x_px": 201.0,
+        "y": 23.552,
+        "y_px": 220.0
+      },
+      "vlm": null,
+      "reason_code": "cv_only",
+      "reason": "同一曲线在横坐标容差内缺少 VLM 点"
+    },
+    {
+      "cv": {
+        "series_index": 0,
+        "point_index": 6,
+        "name": "WT",
+        "x": 348.6372,
+        "x_px": 245.0,
+        "y": 33.1068,
+        "y_px": 192.0
+      },
+      "vlm": null,
+      "reason_code": "cv_only",
+      "reason": "同一曲线在横坐标容差内缺少 VLM 点"
+    },
+    {
+      "cv": {
+        "series_index": 0,
+        "point_index": 8,
+        "name": "WT",
+        "x": 448.6356,
+        "x_px": 289.0,
+        "y": 36.1781,
+        "y_px": 183.0
+      },
+      "vlm": null,
+      "reason_code": "cv_only",
+      "reason": "同一曲线在横坐标容差内缺少 VLM 点"
+    },
+    {
+      "cv": {
+        "series_index": 0,
+        "point_index": 10,
+        "name": "WT",
+        "x": 547.4977,
+        "x_px": 332.5,
+        "y": 35.8368,
+        "y_px": 184.0
+      },
+      "vlm": null,
+      "reason_code": "cv_only",
+      "reason": "同一曲线在横坐标容差内缺少 VLM 点"
+    },
+    {
+      "cv": {
+        "series_index": 0,
+        "point_index": 12,
+        "name": "WT",
+        "x": 647.4962,
+        "x_px": 376.5,
+        "y": 34.4718,
+        "y_px": 188.0
+      },
+      "vlm": null,
+      "reason_code": "cv_only",
+      "reason": "同一曲线在横坐标容差内缺少 VLM 点"
+    },
+    {
+      "cv": {
+        "series_index": 1,
+        "point_index": 0,
+        "name": "Gfap Smo CKO",
+        "x": 48.6418,
+        "x_px": 113.0,
+        "y": 3.2479,
+        "y_px": 279.5
+      },
+      "vlm": null,
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": {
+        "series_index": 1,
+        "point_index": 1,
+        "name": "Gfap Smo CKO",
+        "x": 98.641,
+        "x_px": 135.0,
+        "y": 7.6841,
+        "y_px": 266.5
+      },
+      "vlm": null,
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": {
+        "series_index": 1,
+        "point_index": 2,
+        "name": "Gfap Smo CKO",
+        "x": 148.6403,
+        "x_px": 157.0,
+        "y": 20.822,
+        "y_px": 228.0
+      },
+      "vlm": null,
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": {
+        "series_index": 1,
+        "point_index": 3,
+        "name": "Gfap Smo CKO",
+        "x": 198.6395,
+        "x_px": 179.0,
+        "y": 29.6944,
+        "y_px": 202.0
+      },
+      "vlm": null,
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": {
+        "series_index": 1,
+        "point_index": 4,
+        "name": "Gfap Smo CKO",
+        "x": 248.6387,
+        "x_px": 201.0,
+        "y": 38.7374,
+        "y_px": 175.5
+      },
+      "vlm": null,
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": {
+        "series_index": 1,
+        "point_index": 5,
+        "name": "Gfap Smo CKO",
+        "x": 298.6379,
+        "x_px": 223.0,
+        "y": 45.7329,
+        "y_px": 155.0
+      },
+      "vlm": null,
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": {
+        "series_index": 1,
+        "point_index": 6,
+        "name": "Gfap Smo CKO",
+        "x": 348.6372,
+        "x_px": 245.0,
+        "y": 51.8753,
+        "y_px": 137.0
+      },
+      "vlm": null,
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": {
+        "series_index": 1,
+        "point_index": 7,
+        "name": "Gfap Smo CKO",
+        "x": 398.6364,
+        "x_px": 267.0,
+        "y": 57.3353,
+        "y_px": 121.0
+      },
+      "vlm": null,
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": {
+        "series_index": 1,
+        "point_index": 8,
+        "name": "Gfap Smo CKO",
+        "x": 448.6356,
+        "x_px": 289.0,
+        "y": 61.2596,
+        "y_px": 109.5
+      },
+      "vlm": null,
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": {
+        "series_index": 1,
+        "point_index": 9,
+        "name": "Gfap Smo CKO",
+        "x": 499.7712,
+        "x_px": 311.5,
+        "y": 64.1602,
+        "y_px": 101.0
+      },
+      "vlm": null,
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": {
+        "series_index": 1,
+        "point_index": 10,
+        "name": "Gfap Smo CKO",
+        "x": 547.4977,
+        "x_px": 332.5,
+        "y": 66.2076,
+        "y_px": 95.0
+      },
+      "vlm": null,
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": {
+        "series_index": 1,
+        "point_index": 11,
+        "name": "Gfap Smo CKO",
+        "x": 598.6333,
+        "x_px": 355.0,
+        "y": 68.0845,
+        "y_px": 89.5
+      },
+      "vlm": null,
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": {
+        "series_index": 1,
+        "point_index": 12,
+        "name": "Gfap Smo CKO",
+        "x": 647.4962,
+        "x_px": 376.5,
+        "y": 64.8427,
+        "y_px": 99.0
+      },
+      "vlm": null,
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": null,
+      "vlm": {
+        "series_index": 1,
+        "point_index": 0,
+        "name": "Gfap",
+        "x": 100,
+        "x_px": 135.6,
+        "y": 10,
+        "y_px": 259.71,
+        "projected": true
+      },
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": null,
+      "vlm": {
+        "series_index": 1,
+        "point_index": 1,
+        "name": "Gfap",
+        "x": 200,
+        "x_px": 179.6,
+        "y": 20,
+        "y_px": 230.41,
+        "projected": true
+      },
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": null,
+      "vlm": {
+        "series_index": 1,
+        "point_index": 2,
+        "name": "Gfap",
+        "x": 300,
+        "x_px": 223.6,
+        "y": 30,
+        "y_px": 201.1,
+        "projected": true
+      },
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": null,
+      "vlm": {
+        "series_index": 1,
+        "point_index": 3,
+        "name": "Gfap",
+        "x": 400,
+        "x_px": 267.6,
+        "y": 40,
+        "y_px": 171.8,
+        "projected": true
+      },
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": null,
+      "vlm": {
+        "series_index": 1,
+        "point_index": 4,
+        "name": "Gfap",
+        "x": 500,
+        "x_px": 311.6,
+        "y": 50,
+        "y_px": 142.5,
+        "projected": true
+      },
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": null,
+      "vlm": {
+        "series_index": 1,
+        "point_index": 5,
+        "name": "Gfap",
+        "x": 600,
+        "x_px": 355.6,
+        "y": 60,
+        "y_px": 113.19,
+        "projected": true
+      },
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": null,
+      "vlm": {
+        "series_index": 2,
+        "point_index": 0,
+        "name": "Smo CKO",
+        "x": 100,
+        "x_px": 135.6,
+        "y": 15,
+        "y_px": 245.06,
+        "projected": true
+      },
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": null,
+      "vlm": {
+        "series_index": 2,
+        "point_index": 1,
+        "name": "Smo CKO",
+        "x": 200,
+        "x_px": 179.6,
+        "y": 25,
+        "y_px": 215.76,
+        "projected": true
+      },
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": null,
+      "vlm": {
+        "series_index": 2,
+        "point_index": 2,
+        "name": "Smo CKO",
+        "x": 300,
+        "x_px": 223.6,
+        "y": 35,
+        "y_px": 186.45,
+        "projected": true
+      },
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": null,
+      "vlm": {
+        "series_index": 2,
+        "point_index": 3,
+        "name": "Smo CKO",
+        "x": 400,
+        "x_px": 267.6,
+        "y": 45,
+        "y_px": 157.15,
+        "projected": true
+      },
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": null,
+      "vlm": {
+        "series_index": 2,
+        "point_index": 4,
+        "name": "Smo CKO",
+        "x": 500,
+        "x_px": 311.6,
+        "y": 55,
+        "y_px": 127.84,
+        "projected": true
+      },
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    },
+    {
+      "cv": null,
+      "vlm": {
+        "series_index": 2,
+        "point_index": 5,
+        "name": "Smo CKO",
+        "x": 600,
+        "x_px": 355.6,
+        "y": 65,
+        "y_px": 98.54,
+        "projected": true
+      },
+      "reason_code": "series_unmatched",
+      "reason": "另一侧没有可确认的同名或同轨迹曲线"
+    }
+  ],
+  "summary": {
+    "cv_points": 26,
+    "vlm_points": 18,
+    "aligned": 0,
+    "disputed": 38,
+    "by_reason": {
+      "y_conflict": 6,
+      "cv_only": 7,
+      "series_unmatched": 25
+    }
+  },
+  "vlm_mode": "automatic"
+}
