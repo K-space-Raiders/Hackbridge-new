@@ -9,16 +9,18 @@ Supports:
 
 from __future__ import annotations
 
+import io
 import json
+import shutil
 import platform
 import subprocess
 import tempfile
 from dataclasses import dataclass, asdict
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Tuple
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 from scipy import ndimage
 
 from axis_calibrator_utils import find_font_path
@@ -272,7 +274,7 @@ class BuiltinChartOCR:
         return boxes
 
 
-_SWIFT_VISION_SCRIPT = r'''
+_SWIFT_VISION_SCRIPT = r"""
 import Foundation
 import Vision
 import AppKit
@@ -307,7 +309,7 @@ let handler = VNImageRequestHandler(cgImage: cgImage, options: [:])
 try handler.perform([request])
 let data = try JSONSerialization.data(withJSONObject: results, options: [])
 if let jsonStr = String(data: data, encoding: .utf8) { print(jsonStr) }
-'''
+"""
 
 
 class OCREngine:
@@ -325,7 +327,6 @@ class OCREngine:
             return backend
         for mod, name in [
             ("paddleocr", "paddle"),
-            ("pytesseract", "tesseract"),
             ("easyocr", "easyocr"),
         ]:
             try:
@@ -335,7 +336,7 @@ class OCREngine:
                 continue
         if platform.system() == "Darwin":
             return "vision"
-        return "builtin"
+        return "tesseract" if shutil.which("tesseract") else "builtin"
 
     def recognize(self, image_path: str | Path, plot_area=None) -> List[OCRBox]:
         image_path = str(Path(image_path).resolve())
@@ -348,7 +349,7 @@ class OCREngine:
         if self.backend == "paddle":
             return self._run_paddle(image_path)
         if self.backend == "tesseract":
-            return self._run_tesseract(image_path)
+            return self._run_tesseract(image_path, plot_area)
         if self.backend == "easyocr":
             return self._run_easyocr(image_path)
         if self.backend == "builtin":
@@ -412,35 +413,74 @@ class OCREngine:
             )
         return boxes
 
-    def _run_tesseract(self, image_path: str) -> List[OCRBox]:
-        import pytesseract
-
-        img = Image.open(image_path)
-        data = pytesseract.image_to_data(img, output_type=pytesseract.Output.DICT)
-        boxes: List[OCRBox] = []
-        for i, txt in enumerate(data["text"]):
-            txt = txt.strip()
-            if not txt:
+    def _run_tesseract(self, image_path: str, plot) -> List[OCRBox]:
+        # Use the executable directly so Python bindings are not needed.
+        rgb = np.array(Image.open(image_path).convert("RGB"))
+        gray = rgb.max(axis=2)
+        if plot:
+            # Suppress colored strokes and the two spines adjoining the labels.
+            gray[np.ptp(rgb, axis=2) > 55] = 255
+            x, y = plot.x_min, plot.y_max
+            gray[plot.y_min - 3 : y + 5, x - 4 : x + 4] = 255
+            gray[y - 4 : y + 10, x - 5 : plot.x_max + 3] = 255
+        image = Image.fromarray(gray)
+        buf = io.BytesIO()
+        image.resize((image.width * 2, image.height * 2)).save(buf, format="PNG")
+        args = ["tesseract", "stdin", "stdout", "--psm", "11" if plot else "6", "tsv"]
+        result = subprocess.run(args, input=buf.getvalue(), capture_output=True, check=True)
+        boxes = []
+        previous = None
+        for line in result.stdout.decode().splitlines()[1:]:
+            fields = line.split("\t", 11)
+            if fields[0] != "5" or not fields[11].strip():
                 continue
-            conf = float(data["conf"][i])
-            if conf < 0:
-                continue
-            x, y, w, h = (
-                data["left"][i],
-                data["top"][i],
-                data["width"][i],
-                data["height"][i],
-            )
-            boxes.append(
-                OCRBox(
-                    text=txt,
-                    x_min=float(x),
-                    y_min=float(y),
-                    x_max=float(x + w),
-                    y_max=float(y + h),
-                    confidence=conf / 100.0,
+            text = fields[11].strip()
+            x, y, w, h = [int(v) / 2 for v in fields[6:10]]
+            line_id = fields[1:5]
+            # Keep adjacent legend words together and numeric ticks separate.
+            if (
+                previous == line_id
+                and not text[0].isdigit()
+                and not boxes[-1].text[0].isdigit()
+                and h < 2 * boxes[-1].height
+                and x - boxes[-1].x_max < 1.5 * h
+            ):
+                box = boxes[-1]
+                box.text += " " + text
+                box.x_max = x + w
+                box.y_min = min(box.y_min, y)
+                box.y_max = max(box.y_max, y + h)
+            else:
+                boxes.append(OCRBox(text, x, y, x + w, y + h, float(fields[10]) / 100))
+            previous = line_id
+        # Re-read low-confidence single words beside a swatch without the axes.
+        if plot:
+            for box in boxes:
+                if box.confidence >= 0.65 or not box.text.isalpha() or box.width < 2 * box.height:
+                    continue
+                left, top = int(box.x_min), int(box.y_min)
+                margin = round(box.height / 6)
+                if (
+                    left < plot.x_min
+                    or not (
+                        np.ptp(rgb[top : round(box.y_max), max(0, left - 4 * margin) : left], axis=2) > 65
+                    ).any()
+                ):
+                    continue
+                word = Image.fromarray(rgb).crop(
+                    (left - margin, top - margin, round(box.x_max) + margin, round(box.y_max) + margin)
                 )
-            )
+                buf = io.BytesIO()
+                ImageOps.expand(word, 12, "white").save(buf, format="PNG")
+                reread = subprocess.run(
+                    ["tesseract", "stdin", "stdout", "--psm", "7"],
+                    input=buf.getvalue(),
+                    capture_output=True,
+                    check=True,
+                )
+                token = reread.stdout.decode().strip()
+                if token.isalnum():
+                    box.text = token
         return boxes
 
     def _run_easyocr(self, image_path: str) -> List[OCRBox]:

@@ -31,7 +31,7 @@ def parse_numeric(text: str) -> Optional[float]:
     s = text.strip().replace("−", "-").replace("—", "-").replace("–", "-").replace(" ", "")
     # Vision/OCR often appends the tick mark itself, e.g. "90 -" or "0.9-".
     # Strip trailing dashes only; a leading minus is a negative sign.
-    s = s.rstrip("-•·+")
+    s = s.rstrip("-•·+:=,")
     if not _NUM_RE.match(s):
         return None
     is_pct = s.endswith("%")
@@ -264,7 +264,7 @@ def calibrate_axes(
                 else:
                     px = _refine_tick_position(img_rgb, plot, "x", box.cx)
                     x_tick_candidates.append(AxisTick(val, px, float(plot.y_max), box.text))
-            elif not _looks_like_tick_fragment(box.text):
+            elif not _looks_like_tick_fragment(box.text) and re.search(r"[^\W\d_]{2}", box.text):
                 x_label_boxes.append(box)
         # Left of left spine -> Y tick or Y label
         elif (
