@@ -33,3 +33,16 @@ class CalibrationTests(unittest.TestCase):
     def test_flat_axis_is_invalid(self):
         with self.assertRaises(ValueError):
             _robust_linear_fit(np.array([10, 50]), np.array([1, 1]))
+
+    def test_open_swatch_prefix_and_numeric_label(self):
+        from marker_detector import detect_markers
+        from axis_calibrator import PlotArea
+
+        image = np.full((160, 240, 3), 255, np.uint8)
+        image[24:35, 140:151] = 0
+        image[26:33, 142:149] = 255
+        image[54:65, 140:151] = 0
+        image[54:65, 173:179] = 0
+        boxes = [OCRBox("-6- Control", 135, 20, 220, 39), OCRBox("6-week group", 135, 50, 225, 69)]
+        legends, _ = detect_markers(image, PlotArea(10, 20, 120, 150), None, None, boxes)
+        self.assertEqual([legend.label for legend in legends], ["Control", "6-week group"])

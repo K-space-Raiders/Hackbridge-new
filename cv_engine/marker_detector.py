@@ -21,7 +21,9 @@ def detect_markers(rgb, plot, x_cal, y_cal, boxes):
     legends, masks = [], []
     # Legend text may be outside an open frame or share a box with an axis tick.
     for box in sorted(boxes, key=lambda b: b.cy):
-        text = re.sub(r"^(?:\d+[-•]+|o |[-—©@®#•· ]+)", "", box.text)
+        text = re.sub(r"^(?:o |[-—©@®#•· ]+)", "", box.text)
+        if box.x_min < plot.x_min:
+            text = re.sub(r"^\d+[-•]+", "", text).strip()
         if not re.search(r"[a-zA-Z]{2}", text) or box.height > plot.height * 0.18:
             continue
         if (
@@ -60,6 +62,8 @@ def detect_markers(rgb, plot, x_cal, y_cal, boxes):
                 left > plot.x_max and holes[y0:y1, x0 : left + int(1.5 * box.height)].sum() >= 15
             ):
                 # White interiors surrounded by the dark outline of an open marker.
+                # OCR may fold a ring and its line into a leading digit and dash.
+                text = re.sub(r"^[0-9][-–—]+\s+", "", text)
                 mask = holes
                 color = [255] * 3
             elif np.median(intensity[intensity < 220]) > 100:
