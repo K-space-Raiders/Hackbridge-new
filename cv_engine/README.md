@@ -38,3 +38,15 @@ python cv_engine/pipeline.py app/hill_b/chart.png --markers --out hill_b.json
 批量结果保存在 `predictions/<id>.json` 和 `overlays/<id>.png`。图像路径相对演示目录。绿色为绘图区，黄色圆圈为预测位置。复测使用 macOS Vision，其他 OCR 后端的分词和识别率可能不同。
 
 `--markers` 启用实验性离散标记检测，适用于上部或右侧有英文图例的线性折线图。它根据图例色相、灰度和空心区域区分曲线，不按横轴刻度补点。线型和置信度尚未估计，分别输出 `unknown` 和 `null`。重叠标记、相近颜色和误差线可能造成漏检或误检。原有分割方式仍为单图默认选项。
+
+## Linux 与新版评测
+
+Ubuntu 安装 Tesseract 英文模型后可直接使用命令行后端。以下命令从仓库根目录运行。Python 依赖建议安装在虚拟环境内。
+
+```bash
+sudo apt-get install tesseract-ocr tesseract-ocr-eng
+python -m pip install -r cv_engine/requirements.txt
+python cv_engine/pipeline.py app/hill_b/chart.png --ocr tesseract --markers --out hill_b.json
+```
+
+七图批处理也支持 `--ocr tesseract`。明确指定后端可避免本地已有 PaddleOCR 或 EasyOCR 影响选择。Vision 仅适用于 macOS。见[新版预测与复现实验](benchmarks/portable/README.md)。原 `benchmarks/seven` 保留 #10 的结果，供 #11 使用同一批数据复现核验。

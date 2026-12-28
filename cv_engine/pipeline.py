@@ -30,7 +30,7 @@ def _split_axis_name_unit(label: str) -> tuple[str, str | None]:
     return text, None
 
 
-def _recover_rotated_ylabel(image_path: Path, img_rgb: np.ndarray, plot, ocr: OCREngine) -> str:
+def _recover_rotated_ylabel(img_rgb: np.ndarray, plot, ocr: OCREngine, y_numbers) -> str:
     """Read a vertical y-axis title that the first OCR pass skipped.
 
     macOS Vision often misses text rotated 90 degrees. Crop the margin left of
@@ -38,6 +38,8 @@ def _recover_rotated_ylabel(image_path: Path, img_rgb: np.ndarray, plot, ocr: OC
     """
     h, w = img_rgb.shape[:2]
     x1 = max(int(plot.x_min * 0.55), plot.x_min - 46)
+    if ocr.backend == "tesseract" and y_numbers:
+        x1 = int(min((b.x_min for b in y_numbers if b.x_min > 0.35 * plot.x_min), default=x1)) - 3
     if x1 <= 4:
         return ""
     crop = Image.fromarray(img_rgb[:, :x1])
@@ -45,12 +47,12 @@ def _recover_rotated_ylabel(image_path: Path, img_rgb: np.ndarray, plot, ocr: OC
     crop = crop.crop((0, max(0, int(plot.y_min) - 8), crop.width, min(h, int(plot.y_max) + 8)))
     upright = crop.rotate(-90, expand=True)
     upright = upright.resize((upright.width * 2, upright.height * 2), Image.Resampling.LANCZOS)
-    tmp = image_path.parent / f".{image_path.stem}_ylabel_rot.png"
-    try:
+    with tempfile.TemporaryDirectory() as folder:
+        tmp = Path(folder) / "ylabel.png"
         upright.save(tmp)
         boxes = ocr.recognize(tmp)
-    finally:
-        tmp.unlink(missing_ok=True)
+    if ocr.backend == "tesseract":
+        return " ".join(b.text for b in boxes)
     texts = []
     for b in sorted(boxes, key=lambda b: b.cx):
         t = b.text.strip()
@@ -93,7 +95,7 @@ def extract_chart_data(
         and plot.y_min - 10 <= b.cy <= plot.y_max + 10
         and parse_numeric(b.text) is not None
     ]
-    if len(y_numbers) < 3 and ocr.backend == "vision":
+    if len({parse_numeric(b.text) for b in y_numbers}) < 3 and ocr.backend in ("vision", "tesseract"):
         size = min(h, w)
         left = max(0, plot.x_min - int(0.13 * size))
         crop = img.crop((left, 0, plot.x_min - int(0.02 * size), min(h, plot.y_max + int(0.04 * size))))
@@ -109,10 +111,11 @@ def extract_chart_data(
                 box.y_min, box.y_max = box.y_min / 2 - 40, box.y_max / 2 - 40
                 if all(abs(b.cy - box.cy) > box.height / 2 for b in y_numbers):
                     ocr_boxes.append(box)
+                    y_numbers.append(box)
 
     x_cal, y_cal, extra_boxes = calibrate_axes(img_rgb, plot, ocr_boxes)
-    if not (y_cal.label or "").strip():
-        recovered = _recover_rotated_ylabel(img_path, img_rgb, plot, ocr)
+    if not y_cal.label.strip() or ocr.backend == "tesseract":
+        recovered = _recover_rotated_ylabel(img_rgb, plot, ocr, y_numbers)
         if recovered:
             y_cal.label = recovered
     if markers:
@@ -201,7 +204,9 @@ def render_reprojection_overlay(image_path: str | Path, result: Dict[str, Any], 
             py = (yv - ym["intercept"]) / ym["slope"]
             rad = 6
             draw.ellipse([px - rad, py - rad, px + rad, py + rad], outline=(0, 0, 0), width=2)
-            draw.ellipse([px - rad + 2, py - rad + 2, px + rad - 2, py + rad - 2], outline=(255, 255, 0), width=2)
+            draw.ellipse(
+                [px - rad + 2, py - rad + 2, px + rad - 2, py + rad - 2], outline=(255, 255, 0), width=2
+            )
 
     img.save(out_path)
 

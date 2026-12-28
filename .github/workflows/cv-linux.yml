@@ -1,0 +1,52 @@
+name: CV Linux
+on:
+  pull_request:
+    paths:
+      - 'cv_engine/**'
+      - '.github/workflows/cv-linux.yml'
+permissions:
+  contents: read
+jobs:
+  tesseract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install OCR and CV dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-eng
+          tesseract --version
+          python -m pip install -r cv_engine/requirements.txt
+      - name: Test calibration and verification
+        run: |
+          (cd cv_engine && python -m unittest test_calibration)
+          python -m unittest verification.test_align
+      - uses: actions/checkout@v4
+        with:
+          repository: K-space-Raiders/Hackbridge-new
+          ref: 867d909103467f11463246d8530c846d9446fbfc
+          path: demo
+          persist-credentials: false
+          sparse-checkout: app/hill_b
+      - name: Extract seven charts without macOS Vision
+        run: python cv_engine/run_seven.py demo/app/hill_b output --ocr tesseract
+      - uses: actions/checkout@v4
+        with:
+          repository: K-space-Raiders/Hackbridge-new
+          ref: 85678a283f4747fe14cd7af38c6ec072a1411922
+          path: scoring
+          persist-credentials: false
+          sparse-checkout: vlm_engine/benchmarks/automatic-seven
+      - name: Report per-chart hits and unmatched points
+        run: PYTHONPATH=. python cv_engine/score_seven.py demo/app/hill_b scoring/vlm_engine/benchmarks/automatic-seven output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-seven
+          path: output/
+          retention-days: 14
