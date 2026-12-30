@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Graph2Sci · 论文图表核验</title>
   <link rel="stylesheet" href="styles.css">
   <script src="demo.js" defer></script>
@@ -35,26 +37,33 @@
     <div class="workspace" id="workspace" hidden>
       <section class="evidence" aria-label="图表证据">
         <article class="panel">
-          <div class="panel-title"><h2>论文原图</h2><p>点击图中标记查看读数</p></div>
+          <div class="panel-title"><h2 id="source-title" tabindex="-1">论文原图</h2><p>有原图位置的记录会显示标记。</p>
+            <label class="overlay-control">图上标记 <select id="overlay-mode">
+              <option value="selected">仅当前点</option>
+              <option value="all">当前分组</option>
+              <option value="none">隐藏</option>
+            </select></label>
+            <a class="mobile-jump" href="#inspect-title">查看核验记录</a>
+          </div>
           <div class="source-frame" id="source-frame">
             <img id="source-image" alt="论文原图">
             <div id="markers" class="markers"></div>
           </div>
-          <div class="legend" aria-label="标记图例">
-            <span><i class="dot aligned"></i>两路对齐</span>
-            <span><i class="dot disputed"></i>待复核</span>
-            <span><i class="dot projected"></i>反投影位置</span>
+          <div class="legend marker-legend" aria-label="标记图例">
+            <span><i class="dot aligned" aria-hidden="true"></i>两路对齐</span>
+            <span><i class="dot disputed" aria-hidden="true"></i>待复核</span>
+            <span><i class="dot projected" aria-hidden="true"></i>反投影位置</span>
           </div>
         </article>
         <article class="panel">
-          <div class="panel-title"><h2>恢复曲线</h2><p>仅绘制两路对齐点</p></div>
+          <div class="panel-title"><h2>恢复曲线</h2><p>绘制已对齐的 CV 读数，待复核处留空。</p></div>
           <canvas id="recovered" role="img" aria-label="恢复曲线。可通过核验记录列表读取每个点。"></canvas>
           <p id="empty-curve" class="empty-state" hidden>本次没有两路对齐点。可在核验记录中查看单路读数和分歧原因。</p>
           <div class="legend" id="recovered-series"></div>
         </article>
       </section>
       <section class="panel inspection" aria-labelledby="inspect-title">
-        <div class="panel-title"><h2 id="inspect-title">核验记录</h2></div>
+        <div class="panel-title"><h2 id="inspect-title" tabindex="-1">核验记录</h2></div>
         <div id="details" class="details" aria-live="polite" aria-atomic="true"></div>
         <div class="filters" aria-label="筛选记录">
           <button type="button" data-filter="disputed" aria-pressed="true">待复核</button>

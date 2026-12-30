@@ -2,6 +2,18 @@
 
 Graph2Sci 是一个 AI for Science 黑客松项目。它从科研论文的折线图中恢复可计算的数据，把恢复值和原图位置关联起来，并标出需要人工复核的点。科研读者可以据此比较曲线、复核论文中的图表结论，并把核对过的数据带入后续分析。
 
+## 在线 Demo 与本地启动
+
+打开[在线 Demo](https://graph2sci-demo.edgedparsnip64.chatgpt.site/)，可以在 7 张论文图之间切换，点开核验记录对比 CV 与 VLM 的读数。
+
+评审期间可从 [PR #8](https://github.com/K-space-Raiders/Hackbridge-new/pull/8) 的 `feat/seven-chart-demo` 分支体验七图版。在仓库根目录启动本地服务。
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+然后打开 [http://127.0.0.1:8000/app/hill_b/](http://127.0.0.1:8000/app/hill_b/)。页面使用随仓库保存的图片和预先计算的结果，运行 Demo 只需要 Python 3 和浏览器。Windows 命令与复测步骤见 [Demo 说明](app/README.md)。
+
 ## 为什么做这个项目
 
 很多论文用一张图展示实验结果，读者想核对两条曲线在某个条件下的差距时，往往需要手动读数。计算机视觉（CV）可以利用刻度和像素位置恢复坐标，但容易受遮挡、重叠标记和误差条干扰。视觉语言模型（VLM）能利用轴标签和图例理解系列含义，也可能把刻度当成数据点，或者漏掉曲线上的标记。
@@ -31,7 +43,7 @@ Graph2Sci 是一个 AI for Science 黑客松项目。它从科研论文的折线
 | VLM 解析 | [vlm_engine](vlm_engine/) | 已合入 `main`，支持自动提示词、人工辅助标定、批量推理和逐点评测 |
 | 数据集与跨方法评测 | [datasets](datasets/) · [evaluation](evaluation/) | 合成图生成、共享 JSON Schema 和跨方法评测框架在 [PR #3](https://github.com/K-space-Raiders/Hackbridge-new/pull/3) |
 | 可信重建 | [verification](verification/) | 待完成双路配对、分歧标记和局部复核 |
-| 科研应用与演示 | [science](science/) · [app](app/) | 待完成结论复核示例和端到端界面 |
+| 科研应用与演示 | [science](science/) · [app](app/) | 已有 7 图核验 Demo，科研结论复核示例待完成 |
 
 ## 如何验证
 
